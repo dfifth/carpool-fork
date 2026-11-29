@@ -188,3 +188,67 @@ def test_cli_policy_and_rollout(tmp_path, capsys):
         main(["rollout", "run", str(tmp_path / "w.json"), "--workflow", "inv", "--backend", "anthropic:x",
               "--store", store, "--log", log])
     os.environ.pop(KILL_SWITCH, None)
+
+
+def test_guard_ignores_runs_from_an_earlier_policy_version(tmp_path):
+    bad = workload(200, mock={"large": {"overhead": 500, "error_rate": 0.3, "undetectable": 0.0}})
+    store = PolicyStore(str(tmp_path / "p.json"))
+    log = str(tmp_path / "r.jsonl")
+    store.set(Policy("inv", "plain", 50, min_records_for_guard=20, max_unresolved_rate=0.02))
+    run_workflow("inv", bad, mock_backends(bad), store, log)
+    assert not store.get("inv").enabled  # the bad plan tripped the guard
+    good = workload(200)
+    store.set(Policy("inv", "grouped:k=5", 50, min_records_for_guard=20, max_unresolved_rate=0.02))
+    out = run_workflow("inv", good, mock_backends(good), store, log)
+    assert out.events == [] and store.get("inv").enabled  # judged on its own runs only
+
+
+def test_claude_code_litellm_provider_maps_usage_and_cost(monkeypatch):
+    pytest.importorskip("litellm")
+    import importlib.util
+    import sys
+    from pathlib import Path
+
+    from carpool.types import Completion
+
+    path = Path(__file__).resolve().parents[1] / "integrations" / "litellm" / "claude_code_provider.py"
+    spec = importlib.util.spec_from_file_location("claude_code_provider", path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["claude_code_provider"] = mod
+    spec.loader.exec_module(mod)
+    seen = {}
+
+    class FakeCLI:
+        def __init__(self, model, extra=""):
+            seen["model"], seen["extra"] = model, extra
+
+        def __call__(self, prompt):
+            seen["prompt"] = prompt
+            return Completion("[]", input_tokens=120, cached_input_tokens=100, output_tokens=3, cost_usd=0.004,
+                              model="claude-sonnet-5-5")
+
+    monkeypatch.setattr(mod, "ClaudeCodeBackend", FakeCLI)
+    r = mod.handler.completion("claude-code/claude-sonnet-5-5",
+                               [{"role": "system", "content": "PREFIX"}, {"role": "user", "content": "SUFFIX"}])
+    assert seen["model"] == "claude-sonnet-5-5" and '--tools ""' in seen["extra"]
+    assert seen["prompt"] == "PREFIX\n\nSUFFIX"
+    assert r.choices[0].message.content == "[]" and r.usage.prompt_tokens == 120
+    assert r._hidden_params["response_cost"] == 0.004
+
+
+def test_rollout_costs_calls_with_a_price_table(tmp_path):
+    """A backend that reports no price (a raw API) is costed from the table, and the arm is marked complete."""
+    from carpool.pricing import Price, PriceTable
+    from carpool.rollout import _arm_cost
+    from carpool.types import Completion
+
+    class Led:
+        calls = [Completion(text="x", input_tokens=1_000_000, output_tokens=1_000_000, model="m")]
+
+    class Res:
+        ledger = Led()
+
+    usd, complete = _arm_cost(Res(), PriceTable({"m": Price(input=3.0, output=15.0)}))
+    assert complete and abs(usd - 18.0) < 1e-9
+    usd, complete = _arm_cost(Res(), None)
+    assert usd == 0.0 and not complete

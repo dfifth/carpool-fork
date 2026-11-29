@@ -11,7 +11,7 @@
   "provenance": {
     "carpool": "0.3.0",
     "python": "3.13.18",
-    "run_at": "2026-11-28T12:32:00Z",
+    "run_at": "2026-11-28T14:11:42Z",
     "workload_file": "bench/suite/data/agent-fanout/workload.json",
     "records_sha256": "bf2bc8e112ca5339abd312ac91116eb707d877f9c8eeb6d48c69652c4b8396e9",
     "dataset": {
@@ -88,8 +88,12 @@
       "max_elapsed_ratio": 3.0,
       "min_records": 30,
       "min_saving": 0.05,
-      "allow_warm": false
-    }
+      "allow_warm": false,
+      "use_bounds": false,
+      "max_regression_rate": null
+    },
+    "cache_isolation": "off",
+    "run_id": "3a8aa76de8"
   },
   "rows": [
     {
@@ -109,16 +113,25 @@
       "output_tokens": 998,
       "cost_usd": 3.963279,
       "cost_basis": "reported",
-      "local_seconds": 0.001,
+      "local_seconds": 0.0013,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.062909,
-      "wall_seconds": 0.01,
+      "wall_seconds": 0.008,
       "elapsed_seconds": 12.181,
       "tokens_estimated": true,
       "models": {
         "mock-large": 65
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.0,
+        0.0
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -143,7 +156,7 @@
       "local_seconds": 0.001,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.062969,
-      "wall_seconds": 0.008,
+      "wall_seconds": 0.007,
       "elapsed_seconds": 10.831,
       "tokens_estimated": true,
       "models": {
@@ -152,6 +165,15 @@
       "regressions": [
         "q-030",
         "q-048"
+      ],
+      "quality_ci": [
+        0.8914,
+        0.9913
+      ],
+      "regression_rate_upper": 0.1086,
+      "saving_ci": [
+        -0.0527,
+        0.0308
       ],
       "improvements": [],
       "calibration": {},
@@ -174,7 +196,7 @@
       "output_tokens": 671,
       "cost_usd": 0.441669,
       "cost_basis": "reported",
-      "local_seconds": 0.0009,
+      "local_seconds": 0.001,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.00724,
       "wall_seconds": 0.004,
@@ -186,6 +208,15 @@
       "regressions": [
         "q-003",
         "q-090"
+      ],
+      "quality_ci": [
+        0.8914,
+        0.9913
+      ],
+      "regression_rate_upper": 0.1086,
+      "saving_ci": [
+        0.879,
+        0.8886
       ],
       "improvements": [],
       "calibration": {},
@@ -208,16 +239,25 @@
       "output_tokens": 984,
       "cost_usd": 0.448068,
       "cost_basis": "reported",
-      "local_seconds": 0.0007,
+      "local_seconds": 0.001,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.007112,
-      "wall_seconds": 0.004,
+      "wall_seconds": 0.003,
       "elapsed_seconds": 2.801,
       "tokens_estimated": true,
       "models": {
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.8869,
+        0.8869
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -239,16 +279,25 @@
       "output_tokens": 1020,
       "cost_usd": 0.388818,
       "cost_basis": "reported",
-      "local_seconds": 0.0007,
+      "local_seconds": 0.0009,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.006172,
-      "wall_seconds": 0.004,
+      "wall_seconds": 0.003,
       "elapsed_seconds": 6.021,
       "tokens_estimated": true,
       "models": {
         "mock-large": 6
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.9019,
+        0.9019
+      ],
       "improvements": [],
       "calibration": {
         "tune_records": 33,
@@ -277,16 +326,25 @@
       "output_tokens": 984,
       "cost_usd": 0.448068,
       "cost_basis": "reported",
-      "local_seconds": 0.0007,
+      "local_seconds": 0.0009,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.007112,
-      "wall_seconds": 0.004,
+      "wall_seconds": 0.003,
       "elapsed_seconds": 2.801,
       "tokens_estimated": true,
       "models": {
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.8869,
+        0.8869
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -308,7 +366,7 @@
       "output_tokens": 984,
       "cost_usd": 0.136055,
       "cost_basis": "reported",
-      "local_seconds": 0.0007,
+      "local_seconds": 0.0009,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.00216,
       "wall_seconds": 0.003,
@@ -318,6 +376,15 @@
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.9657,
+        0.9657
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -339,7 +406,7 @@
       "output_tokens": 984,
       "cost_usd": 0.066382,
       "cost_basis": "reported",
-      "local_seconds": 0.0008,
+      "local_seconds": 0.001,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.001054,
       "wall_seconds": 0.003,
@@ -349,6 +416,15 @@
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.9833,
+        0.9833
+      ],
       "improvements": [],
       "calibration": {},
       "note": "same backend right after the cold run: the cache was already filled"
@@ -370,7 +446,7 @@
       "output_tokens": 984,
       "cost_usd": 0.224034,
       "cost_basis": "reported",
-      "local_seconds": 0.0007,
+      "local_seconds": 0.0008,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.003556,
       "wall_seconds": 0.002,
@@ -380,6 +456,15 @@
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.9435,
+        0.9435
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -401,10 +486,10 @@
       "output_tokens": 1087,
       "cost_usd": 0.464984,
       "cost_basis": "reported",
-      "local_seconds": 0.0009,
+      "local_seconds": 0.0011,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.007381,
-      "wall_seconds": 0.006,
+      "wall_seconds": 0.005,
       "elapsed_seconds": 2.513,
       "tokens_estimated": true,
       "models": {
@@ -412,6 +497,15 @@
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.8827,
+        0.8827
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""
@@ -433,7 +527,7 @@
       "output_tokens": 1087,
       "cost_usd": 0.464984,
       "cost_basis": "reported",
-      "local_seconds": 0.0009,
+      "local_seconds": 0.001,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.007381,
       "wall_seconds": 0.005,
@@ -444,6 +538,15 @@
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.8827,
+        0.8827
+      ],
       "improvements": [],
       "calibration": {
         "tune_records": 33,
@@ -471,16 +574,25 @@
       "output_tokens": 984,
       "cost_usd": 0.448068,
       "cost_basis": "reported",
-      "local_seconds": 0.001,
+      "local_seconds": 0.0008,
       "local_cost_usd": 0.0,
       "cost_per_correct": 0.007112,
-      "wall_seconds": 0.004,
+      "wall_seconds": 0.003,
       "elapsed_seconds": 2.801,
       "tokens_estimated": true,
       "models": {
         "mock-large": 7
       },
       "regressions": [],
+      "quality_ci": [
+        0.9425,
+        1.0
+      ],
+      "regression_rate_upper": 0.0575,
+      "saving_ci": [
+        0.8869,
+        0.8869
+      ],
       "improvements": [],
       "calibration": {},
       "note": ""

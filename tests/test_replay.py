@@ -203,3 +203,140 @@ def test_cli_replay(tmp_path, capsys):
     assert main(["replay", str(tmp_path / "w.json"), "--backend", "anthropic:claude-x", "--prices",
                  str(tmp_path / "p.json")]) == 2
     assert "estimated cost of this replay" in capsys.readouterr().out
+
+
+def test_carpool_compile_output_plugs_into_replay(tmp_path):
+    """compile_log on (record text, expected dict) pairs -> a promoted file -> +compiled plan."""
+    from carpool.compile import compile_log, render
+
+    w = workload(120)
+    code = ("```python\nimport re\ndef solve(text):\n"
+            "    m = re.search(r'Invoice from (\\S+)\\. Amount due: ([\\d.]+) EUR', text)\n"
+            "    return {'vendor': m.group(1), 'total': float(m.group(2))} if m else None\n```")
+
+    class Writer:  # stands in for the model that writes the function
+        def __call__(self, prompt):
+            return Completion(code, cost_usd=0.01)
+
+    tune, held = split(w.records, 0.7, 0)
+    pairs = [(r.text, r.expected) for r in tune]
+    res = compile_log(pairs, Writer(), "extract vendor and total", val_frac=0.9)
+    assert res.promoted, res.reason
+    path = tmp_path / "solve.py"
+    path.write_text(render(res))
+    rep = replay(w, [parse_plan("grouped+compiled")], mock_backends(w), compiled=load_compiled_fn(str(path)))
+    row = next(r for r in rep["rows"] if r["plan"] == "grouped+compiled")
+    assert row["requests"] == 0 and row["correct"] == row["n"]
+
+
+def test_direct_variants_do_not_replace_the_baseline():
+    w = workload(60)
+    rep = replay(w, [parse_plan("direct:retries=1"), parse_plan("grouped")], mock_backends(w),
+                 thresholds=Thresholds(min_records=10))
+    names = [r["plan"] for r in rep["rows"]]
+    assert names[0] == "direct" and "direct:retries=1" in names and rep["recommendation"]["plan"]
+
+
+def test_live_backends_get_a_cache_isolating_tag_per_plan():
+    w = workload(40)
+    seen = []
+    mb = mock_backends(w)
+
+    def factory():
+        inner = mb.primary()
+
+        def call(prompt):
+            seen.append(prompt.split("\n", 1)[0])
+            return inner(prompt)
+        return call
+
+    replay(w, [parse_plan("grouped")], Backends(primary=factory, describe={"kind": "live"}),
+           thresholds=Thresholds(min_records=5))
+    tags = {s for s in seen if s.startswith("[replay run ")}
+    assert len(tags) == 2  # one per plan (direct, grouped)
+    seen.clear()
+    replay(w, [parse_plan("grouped")], Backends(primary=factory, describe={"kind": "simulated (test)"}),
+           thresholds=Thresholds(min_records=5))
+    assert not any(s.startswith("[replay run ") for s in seen)
+
+
+def test_report_paths_are_relative(tmp_path, monkeypatch):
+    from carpool.replay import display_path
+
+    (tmp_path / "data").mkdir()
+    monkeypatch.chdir(tmp_path)
+    assert display_path(tmp_path / "data" / "w.json") == "data/w.json"
+    assert display_path("/elsewhere/dir/w.json") == "w.json"
+    assert display_path(None) is None
+
+
+def test_cache_minimums_table_and_note():
+    from carpool.cache_minimums import cache_note, min_cache_tokens
+    assert min_cache_tokens("claude-sonnet-5-5") == 512
+    assert min_cache_tokens("anthropic:claude-haiku-5-5") == 512
+    assert min_cache_tokens("claude-sonnet-5") == 1024
+    assert min_cache_tokens("claude-haiku-4-5-20251001") == 4096
+    assert min_cache_tokens("gpt-x") is None
+    assert "under" in cache_note("claude-sonnet-5-5", 300) and "prompt-caching" in cache_note("claude-sonnet-5-5", 300)
+    assert cache_note("claude-sonnet-5-5", 600) == "" and cache_note("gpt-x", 1) == ""
+
+
+def test_replay_notes_short_cache_prefix():
+    import dataclasses
+    from carpool import replay as R
+    from carpool.workload import load_workload
+    w = load_workload("bench/suite/data/tickets/workload.json")
+    b = R.mock_backends(w)
+    b = dataclasses.replace(b, describe={**b.describe, "primary": "anthropic:claude-sonnet-5-5"})
+    rep = R.replay(w, [R.parse_plan("grouped+cache")], b)
+    cache_rows = [r for r in rep["rows"] if r["cache_state"] in ("cold", "warm")]
+    assert cache_rows and all("minimum for prompt caching" in r["note"] for r in cache_rows)
+    assert "note: shared prefix" in R.render(rep)
+
+
+def test_anthropic_cache_breakpoint_is_on_the_shared_prefix():
+    from carpool.backends import anthropic_messages
+    from carpool.types import CachedPrompt
+    m = anthropic_messages(CachedPrompt("PREFIX", "SUFFIX"), "1h")
+    assert m["system"] == [{"type": "text", "text": "PREFIX", "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
+    assert m["messages"] == [{"role": "user", "content": "SUFFIX"}]
+    assert "system" not in anthropic_messages("plain")
+
+
+def _tickets():
+    from carpool.replay import mock_backends
+    from carpool.workload import load_workload
+
+    w = load_workload("bench/suite/data/tickets/workload.json")
+    return w, mock_backends(w)
+
+
+def test_routed_agree_needs_a_grouped_base():
+    import pytest
+
+    from carpool.replay import parse_plan
+
+    assert parse_plan("grouped+routed:agree").routed == "agree"
+    with pytest.raises(ValueError, match="grouped base"):
+        parse_plan("direct+routed:agree")
+    with pytest.raises(ValueError):
+        parse_plan("grouped+routed:nonsense")
+
+
+def test_routed_agree_escalates_disagreements_and_accounts_for_every_call():
+    from carpool.extract import score
+    from carpool.replay import parse_plan, run_plan
+
+    w, b = _tickets()
+    recs = w.records[:60]
+    res, _ = run_plan(parse_plan("grouped+routed:agree"), w, recs, b)
+    cheap, _ = run_plan(parse_plan("grouped+routed"), w, recs, b)
+    assert set(res.records) == {r.id for r in recs}
+    routes = {r.route for r in res}
+    assert routes <= {"agree", "escalated"} and "agree" in routes
+    esc = [r for r in res if r.route == "escalated"]
+    assert esc and all(r.tier == "strong" for r in esc)
+    # every call of the three passes is in the ledger, and passes are labelled
+    assert {q["pass"] for q in res.requests} <= {"a", "b", "c"} and "c" in {q["pass"] for q in res.requests}
+    exp = {r.id: w.expected[r.id] for r in recs if r.id in w.expected}
+    assert score(res, exp)["correct"] >= score(cheap, exp)["correct"]

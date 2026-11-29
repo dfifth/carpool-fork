@@ -16,8 +16,12 @@ Input formats (detected per line; see docs/AUDIT.md for every field):
 * OpenAI-style: {"request": {"model", "messages", "metadata"}, "response": {"usage": {...}}, ...}
 * Anthropic-style: {"request": {"model", "system", "messages"}, "response": {"usage": {...}}}
 * LiteLLM StandardLoggingPayload (what a LiteLLM callback or the proxy's spend logs give you)
+* OpenTelemetry GenAI spans (OTLP/JSON), Langfuse observations, Helicone requests, LangSmith runs
+  (carpool/importers.py)
 """
 from __future__ import annotations
+
+from .jsonl import lines as _jsonl_lines
 
 import hashlib
 import json
@@ -227,16 +231,20 @@ def load_calls(paths: Iterable[str]) -> tuple[list[Call], list[str]]:
     skipped and counted, not fatal."""
     calls, warnings = [], []
     for path in paths:
+        from .importers import convert
+
         text = Path(path).read_text()
         rows: list = []
-        if text.lstrip().startswith("["):
+        if text.lstrip().startswith(("[", "{")):  # a whole JSON document: a list, or an export object
             try:
-                rows = json.loads(text)
+                doc = json.loads(text)
+                conv = convert(doc)
+                rows = conv if conv is not None else (doc if isinstance(doc, list) else [])
             except json.JSONDecodeError:
                 rows = []
         if not rows:
             bad = 0
-            for line in text.splitlines():
+            for line in _jsonl_lines(text):
                 if not line.strip():
                     continue
                 try:
@@ -247,7 +255,9 @@ def load_calls(paths: Iterable[str]) -> tuple[list[Call], list[str]]:
                 warnings.append(f"{path}: skipped {bad} line(s) that are not JSON")
         for r in rows:
             if isinstance(r, dict):
-                calls.append(parse_line(r))
+                conv = convert(r)  # a JSONL line may itself be an export record (OTLP batch, LangSmith run...)
+                for x in (conv if conv is not None else [r]):
+                    calls.append(parse_line(x))
     for c in calls:
         if c._prompt is not None and c.prompt_hash is None:
             c.prompt_hash = _h(f"{c.model}\x00{c._prompt}")
@@ -500,15 +510,22 @@ def _candidates(wf, cs, pre, dup_groups, prices, k, burst_s, min_prefix) -> list
                 p is not None for p in prices_known) else None
             E = [max(0, (c.input_tokens or 0) - H) for c in members if c.input_tokens]
             e_med = sorted(E)[len(E) // 2] if E else None
+            known_costs = [c.cost_usd for c in members if c.cost_usd is not None]
+            share = (usd / sum(known_costs)) if usd and known_costs and len(known_costs) == len(members) \
+                and sum(known_costs) > 0 else None
             out.append(Candidate(
                 wf, "per-item fan-out", usd, tok_saved, "medium" if bursts else "low",
                 f"{len(members)} calls carry the same ~{H:,}-token prefix with one item each; grouping {kk} items per "
-                f"request removes (1 - 1/{kk}) of it per item. Upper bound before retries and quality loss",
+                f"request removes (1 - 1/{kk}) of it per item. Upper bound before retries and quality loss"
+                + (f"; about {share:.0%} of this workflow's spend" if share is not None else "")
+                + (" (small: the prefix is a minor part of each request, so expect grouping to matter little)"
+                   if share is not None and share < 0.15 else ""),
                 ["items are independent", "quality holds in groups of this size (replay to check)",
                  "overlaps with 'uncached repeated prefix' for the same workflow: both remove prefix tokens, do not add them",
                  f"group size {kk} (burst size observed: {burst_size:.1f})",
                  "USD needs a price file" if usd is None else "input price from the price file"],
                 {"calls": len(members), "prefix_tokens": H, "median_item_tokens": e_med,
+                 "share_of_workflow_spend": None if share is None else round(share, 3),
                  "bursts": bursts, "mean_burst_size": round(burst_size, 1), "already_cached_share": round(cached_share, 3)},
                 "carpool replay <workload> --plans direct,grouped,grouped+cache"))
     # model routing suggestion: no estimate without a replay
@@ -577,7 +594,7 @@ def render_text(rep: dict, top: int = 10, snippets: bool = False) -> str:
         L.append("Shared prefixes (first 120 characters, redacted):")
         for wf, p in rep.get("_prefixes", {}).items():
             if p.get("_text"):
-                L.append(f"  {wf}: {redact(p['_text'][:120])!r}")
+                L.append(f"  {wf}: {redact(p['_text'])[:120]!r}")
     L.append("")
     L.append("Read-only: nothing was sent anywhere. Reports contain no prompts or responses unless --show-snippets.")
     return "\n".join(L)
@@ -587,7 +604,7 @@ def public(rep: dict, snippets: bool = False) -> dict:
     """The report without in-memory fields (prompt text, member lists)."""
     out = {k: v for k, v in rep.items() if not k.startswith("_")}
     if snippets:
-        out["prefix_snippets"] = {wf: redact(p["_text"][:120]) for wf, p in rep.get("_prefixes", {}).items()
+        out["prefix_snippets"] = {wf: redact(p["_text"])[:120] for wf, p in rep.get("_prefixes", {}).items()
                                   if p.get("_text")}
     return out
 

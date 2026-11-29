@@ -44,6 +44,29 @@ print(res.summary())                           # requests, retries, tokens, cach
 Runnable version, offline: `python examples/bulk_extraction.py`. From the command line, with a workload
 file (format in `carpool/workload.py`): `carpool extract workload.json --backend mock --out results.jsonl`.
 
+## One line: `carpool.map` and `@carpool.task`
+
+For code that already loops over items, there is no workload file to write:
+
+```python
+import carpool
+
+labels = carpool.map(tickets, "Classify each ticket.", schema, backend, text=lambda t: t["body"])
+# one result per item, in order; None where an item stayed unresolved (strict=True raises carpool.Unresolved)
+
+@carpool.task("Extract the vendor and amount due.", schema=Invoice, backend=backend,
+              checks=[carpool.grounded("vendor", "total")], max_batch=10)
+def invoice(doc):          # turns one item into the text the model reads
+    return doc.text
+
+invoice(doc)               # one item -> dict, or raises carpool.Unresolved
+invoice.map(docs)          # many items, grouped and validated
+invoice.result(docs)       # the full ExtractionResult
+await invoice.amap(docs)   # from async code
+```
+
+Both use `extract` underneath, with the same rules as below.
+
 ## What it guarantees
 
 | step | rule |
@@ -59,6 +82,23 @@ file (format in `carpool/workload.py`): `carpool extract workload.json --backend
 
 `max_batch=1` is the per-record loop with the same validation and retries. Use it as the baseline when you
 compare (`carpool replay` does).
+
+## Checks a model suggests (`carpool suggest-checks`)
+
+```bash
+carpool suggest-checks workload.json --backend claude-lean:claude-sonnet-5-5 --yes --write
+```
+
+A model reads the schema, the instructions and a sample of records with known answers, and proposes checks.
+carpool then tests each one offline on every record with a known answer:
+
+- **False rejections:** a check that rejects even one correct answer is dropped.
+- **Catch rate:** the share of corrupted answers it rejects (a value not in the record, a value taken from
+  another record, an empty value). A check that catches nothing is dropped.
+
+`--write` adds the kept checks to the workload. Measured once, on invoices
+(`results/suite-live/suggest-checks/invoices.json`, $0.03): 5 proposed, 4 kept, none rejected any of the
+120 correct answers.
 
 ## Schema-valid is not correct
 

@@ -19,7 +19,7 @@ The example runs the whole workflow offline against a local mock gateway: no pro
 | `carpool.gateway.CarpoolUsageLogger(path)` | a LiteLLM callback that writes one carpool usage line per call (hashes, not prompts) for `carpool audit`. Works in the SDK (`litellm.callbacks = [...]`) and the proxy (`integrations/litellm/config.yaml`) |
 | `carpool mock-gateway workload.json` | a local OpenAI-compatible endpoint answering from a workload's known answers with the simulated model. It caches a system prompt only when it carries `cache_control` (explicit caching), or always with `auto_cache=True` |
 | `carpool policy ...` | per-workflow policies: plan, rollout share, guard limits, on/off |
-| `carpool rollout run / report / feedback` | runs a workflow under its policy, logs realized numbers per arm, reports them |
+| `carpool rollout run / report / feedback` | runs a workflow under its policy, logs realized numbers per arm, reports them (`--prices` costs calls on backends that report no price) |
 
 Portkey's [gateway](https://github.com/Portkey-AI/gateway) and other OpenAI-compatible gateways work through
 `--backend openai:<model>` with `OPENAI_BASE_URL` pointing at them; only LiteLLM has the logger and the
@@ -83,7 +83,9 @@ lines of `{"workflow", "id", "correct"}`).
 **7. Widen, or stop.** Raise `--rollout` when the report holds up. A guard disables the policy by itself
 when the policy arm's unresolved rate rises above `--max-unresolved`, or its check pass rate (or feedback
 accuracy) falls more than `--max-check-pass-drop` below the control arm's, once `--min-records-for-guard`
-records have gone through it. To stop by hand:
+records have gone through it. It counts only runs under the policy's current version: every
+`policy set` or `policy enable` starts a new version, so an earlier plan's record does not count against it.
+To stop by hand:
 
 ```bash
 carpool policy disable invoice-extract --reason "quality dip" --store policies.json
@@ -101,5 +103,8 @@ With the policy off, every record goes to direct calls and the log says why.
   proxy callback writing usage lines that `carpool audit` reads.
 - `examples/gateway/end_to_end.py`: the seven steps above.
 
-Not checked: a LiteLLM proxy in front of a real provider. The exact commands are in
-[BENCHMARKS.md](BENCHMARKS.md#still-to-run).
+Checked live: carpool → LiteLLM proxy → a real Claude model, using `integrations/litellm/claude_code_provider.py`
+(a LiteLLM custom provider that answers through the Claude Code CLI) with `config.claude-code.yaml`; run it
+with `bash integrations/litellm/proxy_live_claude_code.sh <workload.json> 30 --yes`. Results:
+[BENCHMARKS.md](BENCHMARKS.md#live-measurements-28-nov-2026). Not checked: the proxy in front of a provider
+API (Anthropic, OpenAI, Bedrock); commands in [BENCHMARKS.md](BENCHMARKS.md#still-to-run).
