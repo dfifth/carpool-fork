@@ -6,6 +6,11 @@
   carpool bench  [tasks.jsonl]          # offline: 24 calls vs 1 carpool, mock model
   carpool stats  results/run.json       # summarise a saved benchmark (bench/real.py output)
   carpool compile calls.jsonl --task "..." --out compiled/solve.py   # logged model calls -> a plain function
+  carpool extract workload.json --backend mock --out results.jsonl   # bulk structured extraction
+  carpool audit usage.jsonl --prices prices.json --json audit.json    # read-only spend audit
+  carpool replay workload.json --backend mock --plans direct,grouped,grouped+cache   # compare execution plans
+  carpool policy set|disable|enable|list ...  /  carpool rollout run|report|feedback ...   # gradual rollout
+  carpool mock-gateway workload.json --port 4010   # local OpenAI-compatible endpoint (simulated model)
 """
 from __future__ import annotations
 
@@ -83,9 +88,26 @@ def cmd_stats(a):
         rows.append(row)
     print(f"{d.get('tasks')} · {d.get('n')} tasks · backend {d.get('backend')}\n")
     _table(rows)
+    if a.card:
+        from .share_card import write_card
+
+        try:
+            write_card(d, a.card)
+        except (KeyError, OSError, TypeError, ValueError) as exc:
+            sys.exit(f"carpool stats: {exc}")
+        print(f"\nWrote {a.card}")
     spent = sum(r.get("usd") or 0 for r in runs)
     if spent:
         print(f"\ntotal spend in this file: ${spent:.2f} (list price)")
+
+
+def cmd_setup(a):
+    from .setup import setup_agents
+
+    try:
+        return setup_agents(a.agent, remove=a.remove, backup=not a.no_backup)
+    except (OSError, ValueError) as exc:
+        sys.exit(f"carpool setup: {exc}")
 
 
 def _compiled(a):
@@ -226,6 +248,229 @@ def cmd_bench(a):
         Path(a.json).write_text(json.dumps(out, indent=2))
 
 
+def cmd_extract(a):
+    from .extract import extract, score
+    from .workload import load_workload, make_extract_backend
+
+    try:
+        w = load_workload(a.workload, a.records)
+    except (OSError, ValueError, KeyError) as e:
+        sys.exit(f"carpool extract: {e}")
+    backend = make_extract_backend(a.backend, w)
+    res = extract(w.records, w.instructions, w.schema, backend, checks=w.checks, group_key=w.group_key,
+                  max_batch=a.max_batch, retries=a.retries, workers=a.workers, dedup=a.dedup, cache=a.cache)
+    lines = [json.dumps({"id": r.id, "status": r.status, "data": r.data, "route": r.route, "attempts": r.attempts,
+                         "errors": r.errors}, ensure_ascii=False) for r in res]
+    if a.out:
+        Path(a.out).write_text("\n".join(lines) + "\n")
+    else:
+        print("\n".join(lines))
+    s = res.summary()
+    est = " (estimated)" if s["tokens_estimated"] else ""
+    print(f"\n{s['records']} records: {s['ok']} ok, {s['unresolved']} unresolved; {s['requests']} requests "
+          f"({s['retry_requests']} retries), {s['input_tokens'] + s['output_tokens']:,} tokens{est}, "
+          f"${s['cost_usd']:.4f}", file=sys.stderr)
+    if w.expected:
+        sc = score(res, w.expected)
+        print(f"against expected answers: {sc['correct']}/{sc['n']} correct, {sc['schema_valid']} schema-valid "
+              "(schema-valid is not correct)", file=sys.stderr)
+    for r in res.unresolved:
+        print(f"UNRESOLVED {r.id}: {r.errors[-1] if r.errors else 'no answer'}", file=sys.stderr)
+    return 1 if res.unresolved else 0
+
+
+def cmd_audit(a):
+    from .audit import audit, export_workload, load_calls, public, render_text
+    from .pricing import PriceTable
+
+    try:
+        calls, warnings = load_calls(a.logs)
+        prices = PriceTable.load(a.prices) if a.prices else None
+    except (OSError, ValueError, TypeError) as e:
+        sys.exit(f"carpool audit: {e}")
+    for w in warnings:
+        print(f"warning: {w}", file=sys.stderr)
+    if not calls:
+        sys.exit("carpool audit: no calls found in the input")
+    rep = audit(calls, prices, group_size=a.group_size)
+    print(render_text(rep, top=a.top, snippets=a.show_snippets))
+    if a.json:
+        Path(a.json).write_text(json.dumps(public(rep, a.show_snippets), indent=2) + "\n")
+        print(f"\nwrote {a.json}", file=sys.stderr)
+    if a.export_workload:
+        if not a.out_dir:
+            sys.exit("carpool audit: --export-workload needs --out-dir")
+        try:
+            spec = export_workload(calls, a.export_workload, a.out_dir)
+        except ValueError as e:
+            sys.exit(f"carpool audit: {e}")
+        print(f"\nwrote {a.out_dir}/workload.json and records.jsonl ({spec['provenance']['records']} records). "
+              "These files contain prompt text from your logs. Expected answers are logged outputs: a replay "
+              "against them measures agreement with production, not accuracy.", file=sys.stderr)
+
+
+DEFAULT_PLANS = "direct,direct-unchecked,plain,grouped,grouped+cache,grouped+routed"
+
+
+def _model_of(spec):
+    return spec.split(":", 1)[1] if spec and ":" in spec else spec
+
+
+def cmd_replay(a):
+    from .pricing import PriceTable
+    from .replay import Backends, Thresholds, estimate, load_compiled_fn, mock_backends, parse_plan, render, replay
+    from .workload import load_workload
+
+    try:
+        w = load_workload(a.workload, a.records)
+        plans = [parse_plan(x, a.k) for x in a.plans.split(",") if x.strip()]
+        prices = PriceTable.load(a.prices) if a.prices else None
+    except (OSError, ValueError, KeyError) as e:
+        sys.exit(f"carpool replay: {e}")
+    mock = a.backend == "mock" or a.backend.startswith("mock:")
+    if a.estimate or not mock:
+        if prices is None:
+            if not mock and not a.yes:
+                sys.exit("carpool replay: real backends spend money. Give --prices to see an estimate first, "
+                         "then re-run with --yes.")
+        else:
+            try:
+                est = estimate(w, plans, prices, _model_of(a.backend), _model_of(a.cheap_backend),
+                               holdout=a.holdout, seed=a.seed, overhead=a.overhead)
+            except ValueError as e:
+                sys.exit(f"carpool replay: {e}")
+            print(f"estimated cost of this replay: ${est['total_usd']:.2f} for {est['held_out']} held-out records "
+                  f"(chars/4 tokens, {est['assumptions']['retry_rate']:.0%} retries assumed; prices: {prices.source})")
+            for x in est["plans"]:
+                print(f"  {x['plan']:28s} {x['requests']:5d} requests x{x['runs']}  ~${x['usd']:.4f}")
+            if a.estimate:
+                return 0
+            if not a.yes:
+                print("re-run with --yes to spend it")
+                return 2
+    if mock:
+        backends = mock_backends(w, sleep=a.sleep)
+    else:
+        from .backends import make_backend
+        from .workload import make_extract_backend
+
+        backends = Backends(primary=lambda: make_extract_backend(a.backend, w),
+                            cheap=(lambda: make_backend(a.cheap_backend)) if a.cheap_backend else None,
+                            batch=(lambda: make_backend(a.batch_backend)) if a.batch_backend else None,
+                            describe={"kind": "live", "primary": a.backend, "cheap": a.cheap_backend,
+                                      "batch": a.batch_backend})
+    compiled = load_compiled_fn(a.compiled, a.compiled_fn) if a.compiled else None
+    compressor = None
+    if any(p.compress for p in plans):
+        from .compress import extractive
+
+        compressor = extractive(a.compress_ratio)
+    t = Thresholds(min_quality=a.min_quality, max_quality_drop=a.max_quality_drop,
+                   max_regressions=a.max_regressions, max_unresolved_rate=a.max_unresolved,
+                   max_elapsed_s=a.max_elapsed, max_elapsed_ratio=a.max_elapsed_ratio, min_records=a.min_records,
+                   min_saving=a.min_saving, allow_warm=a.allow_warm)
+    try:
+        rep = replay(w, plans, backends, holdout=a.holdout, seed=a.seed, prices=prices, thresholds=t,
+                     compiled=compiled, compressor=compressor, local_usd_per_hour=a.local_usd_per_hour,
+                     workers=a.workers)
+    except ValueError as e:
+        sys.exit(f"carpool replay: {e}")
+    print(render(rep))
+    if mock:
+        print("\nSimulated backends: these numbers test the harness, not carpool's savings.")
+    if a.json:
+        Path(a.json).parent.mkdir(parents=True, exist_ok=True)
+        Path(a.json).write_text(json.dumps(rep, indent=2) + "\n")
+        print(f"wrote {a.json}", file=sys.stderr)
+    return 0
+
+
+def _rollout_backends(a, w):
+    if a.backend == "mock":
+        from .replay import mock_backends
+
+        return mock_backends(w)
+    from .replay import Backends
+    from .workload import make_extract_backend
+
+    return Backends(primary=lambda: make_extract_backend(a.backend, w),
+                    cheap=(lambda: make_extract_backend(a.cheap_backend, w)) if a.cheap_backend else None,
+                    batch=(lambda: make_extract_backend(a.batch_backend, w)) if a.batch_backend else None,
+                    describe={"primary": a.backend})
+
+
+def cmd_policy(a):
+    from .rollout import Policy, PolicyStore
+
+    store = PolicyStore(a.store)
+    try:
+        if a.action == "set":
+            p = store.set(Policy(a.workflow, a.plan, a.rollout, True, a.max_unresolved, a.max_check_pass_drop,
+                                 a.min_records_for_guard, a.source or ""))
+            print(f"{p.workflow}: {p.plan} for {p.rollout_pct:g}% of records (guard after "
+                  f"{p.min_records_for_guard} records)")
+        elif a.action == "disable":
+            store.disable(a.workflow, a.reason or "disabled by hand")
+            print(f"{a.workflow}: disabled; every record goes to direct calls")
+        elif a.action == "enable":
+            store.enable(a.workflow)
+            print(f"{a.workflow}: enabled")
+        else:
+            for p in store.all().values():
+                state = "on " if p.enabled else "OFF"
+                print(f"{state} {p.workflow:24s} {p.plan:24s} {p.rollout_pct:5.1f}%  {p.disabled_reason}")
+    except (KeyError, ValueError) as e:
+        sys.exit(f"carpool policy: {e}")
+
+
+def cmd_rollout(a):
+    from .rollout import PolicyStore, record_feedback, render_report, report, run_workflow
+    from .workload import load_workload
+
+    if a.action == "report":
+        rep = report(a.target)
+        print(render_report(rep))
+        if a.json:
+            Path(a.json).write_text(json.dumps(rep, indent=2) + "\n")
+        return 0
+    if a.action == "feedback":
+        rows = [json.loads(l) for l in Path(a.target).read_text().splitlines() if l.strip()]
+        for r in rows:
+            record_feedback(a.log, r["workflow"], str(r["id"]), bool(r["correct"]), r.get("note", ""))
+        print(f"recorded {len(rows)} feedback lines in {a.log}")
+        return 0
+    if not a.workflow:
+        sys.exit("carpool rollout run: --workflow is required")
+    if a.backend != "mock" and not a.yes:
+        sys.exit("carpool rollout run: real backends spend money; re-run with --yes")
+    w = load_workload(a.target, a.records)
+    res = run_workflow(a.workflow, w, _rollout_backends(a, w), PolicyStore(a.store), a.log, workers=a.workers)
+    for arm, s in res.arms.items():
+        print(f"{arm:28s} {s['records']:5d} records  ok {s['ok']}  unresolved {s['unresolved']}  "
+              f"requests {s['requests']}  ${s['cost_usd']:.4f}")
+    for e in res.events:
+        print(f"EVENT: {e['event']}: {e['reason']}")
+    if a.out:
+        Path(a.out).write_text("\n".join(json.dumps({"id": r.id, "status": r.status, "data": r.data})
+                                          for r in res.results.values()) + "\n")
+    return 0
+
+
+def cmd_mock_gateway(a):
+    import time as _time
+
+    from .mock_gateway import gateway_for_workload
+    from .workload import load_workload
+
+    gw = gateway_for_workload(load_workload(a.workload), port=a.port, log_path=a.log, host=a.host).start()
+    print(f"mock gateway on {gw.url} (models: mock-large, mock-small; simulated, no provider calls). Ctrl-C stops it.")
+    try:
+        while True:
+            _time.sleep(3600)
+    except KeyboardInterrupt:
+        gw.stop()
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="carpool", description="Many agent tasks, one ride.")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -254,7 +499,15 @@ def main(argv=None):
 
     s = sub.add_parser("stats", help="summarise a saved benchmark results file")
     s.add_argument("results")
+    s.add_argument("--card", type=Path, help="write a 1200 × 630 PNG share card")
     s.set_defaults(fn=cmd_stats)
+
+    s = sub.add_parser("setup", help="register carpool with installed agents")
+    s.add_argument("--agent", action="append", choices=["claude", "codex", "cursor", "gemini", "opencode"],
+                   help="configure this agent (repeatable; defaults to detected agents)")
+    s.add_argument("--remove", action="store_true", help="remove carpool configuration")
+    s.add_argument("--no-backup", action="store_true", help="skip .carpool.bak files")
+    s.set_defaults(fn=cmd_setup)
 
     s = sub.add_parser("compile", help="turn logged model calls into a plain function, behind a gate")
     s.add_argument("log", help='JSONL of logged calls: {"input": ..., "output": ...} per line')
@@ -280,6 +533,98 @@ def main(argv=None):
     s.add_argument("--call-cost", type=float, help="what one model call costs you, in USD, to estimate break-even")
     s.add_argument("--json", help="write the report here")
     s.set_defaults(fn=cmd_compile)
+
+    s = sub.add_parser("extract", help="bulk structured extraction from a workload file")
+    s.add_argument("workload", help="workload JSON (instructions, schema, checks, records); see carpool/workload.py")
+    s.add_argument("--records", help="use this records JSONL instead of the one the workload names")
+    s.add_argument("--backend", default="mock", help="mock | anthropic[:model] | openai:<model> | litellm:<model> | ...")
+    s.add_argument("--max-batch", type=int, default=16)
+    s.add_argument("--retries", type=int, default=2)
+    s.add_argument("--workers", type=int, default=8)
+    s.add_argument("--dedup", action="store_true", help="extract identical records once")
+    s.add_argument("--cache", action="store_true", help="mark the shared prefix for provider prompt caching")
+    s.add_argument("--out", help="write results JSONL here (default: stdout)")
+    s.set_defaults(fn=cmd_extract)
+
+    s = sub.add_parser("audit", help="read-only spend audit of usage logs or traces")
+    s.add_argument("logs", nargs="+", help="JSONL usage logs: carpool, OpenAI-style, Anthropic-style or LiteLLM payloads")
+    s.add_argument("--prices", help="price file (see carpool/pricing.py) for calls whose log has no cost")
+    s.add_argument("--json", help="also write the machine-readable report here")
+    s.add_argument("--top", type=int, default=10, help="candidates to show")
+    s.add_argument("--group-size", type=int, default=10, help="records per request assumed by fan-out estimates")
+    s.add_argument("--show-snippets", action="store_true", help="show the first 120 characters of shared prefixes, redacted")
+    s.add_argument("--export-workload", metavar="WORKFLOW", help="write this workflow's calls as a replay workload")
+    s.add_argument("--out-dir", help="directory for --export-workload")
+    s.set_defaults(fn=cmd_audit)
+
+    s = sub.add_parser("replay", help="compare execution plans on held-out records and recommend one")
+    s.add_argument("workload")
+    s.add_argument("--records", help="records JSONL instead of the workload's")
+    s.add_argument("--plans", default=DEFAULT_PLANS, help=f"comma-separated plans (default {DEFAULT_PLANS}); "
+                   "see carpool/replay.py for the grammar")
+    s.add_argument("--k", type=int, default=10, help="records per request for grouped plans")
+    s.add_argument("--backend", default="mock", help="mock | anthropic:<model> | openai:<model> | litellm:<model> | ...")
+    s.add_argument("--cheap-backend", help="cheaper model for routed plans")
+    s.add_argument("--batch-backend", help="batch API backend for +batch plans, e.g. anthropic-batch:<model>")
+    s.add_argument("--prices", help="price file; needed for an estimate and for backends that report no cost")
+    s.add_argument("--estimate", action="store_true", help="print the estimated cost and exit (sends nothing)")
+    s.add_argument("--overhead", type=int, default=0, help="fixed tokens per request assumed by --estimate")
+    s.add_argument("--yes", action="store_true", help="confirm spending money on a real backend")
+    s.add_argument("--holdout", type=float, default=0.7, help="share of records held out for the comparison")
+    s.add_argument("--seed", type=int, default=0)
+    s.add_argument("--workers", type=int, default=8)
+    s.add_argument("--min-quality", type=float)
+    s.add_argument("--max-quality-drop", type=float, default=0.0, help="allowed drop below direct (0.02 = 2 points)")
+    s.add_argument("--max-regressions", type=int)
+    s.add_argument("--max-unresolved", type=float, default=0.05)
+    s.add_argument("--max-elapsed", type=float, help="seconds")
+    s.add_argument("--max-elapsed-ratio", type=float, help="versus direct")
+    s.add_argument("--min-records", type=int, default=30)
+    s.add_argument("--min-saving", type=float, default=0.05)
+    s.add_argument("--allow-warm", action="store_true", help="let warm-cache rows be recommended")
+    s.add_argument("--compiled", help="compiled file for +compiled plans: solve(text) -> dict or JSON, or None")
+    s.add_argument("--compiled-fn", default="solve")
+    s.add_argument("--compress-ratio", type=float, default=0.5)
+    s.add_argument("--local-usd-per-hour", type=float, default=0.0, help="price of local processing time")
+    s.add_argument("--sleep", action="store_true", help="mock: really wait out simulated latency")
+    s.add_argument("--json", help="write the full report here")
+    s.set_defaults(fn=cmd_replay)
+
+    s = sub.add_parser("policy", help="per-workflow rollout policies")
+    s.add_argument("action", choices=["set", "disable", "enable", "list"])
+    s.add_argument("workflow", nargs="?")
+    s.add_argument("--store", default="carpool-policies.json")
+    s.add_argument("--plan", default="grouped")
+    s.add_argument("--rollout", type=float, default=10.0, help="percent of records in the policy arm")
+    s.add_argument("--max-unresolved", type=float, default=0.05)
+    s.add_argument("--max-check-pass-drop", type=float, default=0.02)
+    s.add_argument("--min-records-for-guard", type=int, default=50)
+    s.add_argument("--source", help="what justified it, e.g. the replay report path")
+    s.add_argument("--reason")
+    s.set_defaults(fn=cmd_policy)
+
+    s = sub.add_parser("rollout", help="run a workflow under its policy, or report realized results")
+    s.add_argument("action", choices=["run", "report", "feedback"])
+    s.add_argument("target", help="run: workload JSON · report: realized log · feedback: JSONL of {workflow, id, correct}")
+    s.add_argument("--workflow")
+    s.add_argument("--records")
+    s.add_argument("--store", default="carpool-policies.json")
+    s.add_argument("--log", default="carpool-realized.jsonl")
+    s.add_argument("--backend", default="mock")
+    s.add_argument("--cheap-backend")
+    s.add_argument("--batch-backend")
+    s.add_argument("--workers", type=int, default=8)
+    s.add_argument("--yes", action="store_true")
+    s.add_argument("--out", help="run: write results JSONL here")
+    s.add_argument("--json", help="report: also write JSON here")
+    s.set_defaults(fn=cmd_rollout)
+
+    s = sub.add_parser("mock-gateway", help="serve a simulated OpenAI-compatible endpoint for a workload")
+    s.add_argument("workload")
+    s.add_argument("--host", default="127.0.0.1")
+    s.add_argument("--port", type=int, default=4010)
+    s.add_argument("--log", help="append a usage line per request here (for carpool audit)")
+    s.set_defaults(fn=cmd_mock_gateway)
 
     s = sub.add_parser("bench", help="baseline vs carpool, paired")
     s.add_argument("tasks", nargs="?")

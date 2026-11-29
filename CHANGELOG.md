@@ -2,6 +2,48 @@
 
 Changelog started 27 November 2026.
 
+## Unreleased
+
+- `carpool.extract` and `carpool extract`: bulk structured extraction. Records with stable IDs, shared
+  instructions, a JSON Schema or Pydantic schema and per-record checks; compatible records are grouped, every
+  result is validated, only failures are retried (with the rejection reason), and unresolved records are
+  reported. `max_batch=1` is the per-record baseline with the same rules; `plain=True` is positional batch
+  prompting. Options for dedup, prompt caching, compression, compiled code and model escalation
+  (`docs/EXTRACT.md`).
+- `carpool audit`: read-only spend audit of usage logs or traces (carpool, OpenAI-style, Anthropic-style and
+  LiteLLM payloads). Spend by workflow with calls, tokens, cache use, latency, retries and errors; flags exact
+  duplicates, uncached repeated prefixes, costly retries, per-item fan-out and routing candidates; ranks
+  estimated savings with their basis, assumptions and evidence; keeps unknown costs unknown; writes no prompts,
+  responses or secrets by default. `--export-workload` turns a workflow's logs into a replay workload
+  (`docs/AUDIT.md`).
+- `carpool replay`: compares execution plans on the same held-out records: direct calls, unchecked direct
+  calls, plain positional batching, verified grouping (fixed or learned group size), exact dedup, provider
+  prompt caching (cold and warm rows), async batch APIs, cascade and threshold model routing, extractive or
+  LLMLingua compression and compiled code. Direct and grouped plans share one validation and retry policy.
+  Costs include retries, cache operations, every routed model and optional local time. Recommends the cheapest
+  plan per correct record that meets quality, regression, unresolved and latency thresholds, else direct calls.
+  Prints a cost estimate and waits for `--yes` before real calls (`docs/REPLAY.md`).
+- LiteLLM integration (`carpool.gateway`, optional `litellm` extra): `LiteLLMBackend` / `--backend litellm:<model>`
+  for the SDK and the proxy, with workflow metadata, explicit `cache_control` and LiteLLM-reported cost;
+  `CarpoolUsageLogger`, a LiteLLM callback that writes hash-only usage lines for `carpool audit`; a proxy
+  config and an offline proxy smoke test (`integrations/litellm/`).
+- Rollout (`carpool policy`, `carpool rollout`): per-workflow policies with a rollout share, stable hash
+  assignment to a policy arm and a direct-call control arm, realized cost, unresolved, check-pass, latency
+  and feedback-accuracy reports per arm, a guard that disables a policy that does worse, `policy disable`
+  and `CARPOOL_KILL_SWITCH` to return to direct calls.
+- `carpool mock-gateway`: a local OpenAI-compatible endpoint backed by the simulated model, and
+  `examples/gateway/end_to_end.py`, which runs audit, replay, rollout and switch-off through it
+  (`docs/GATEWAY.md`). OpenAI-compatible responses that report `usage.cost` now carry that cost.
+- Prompt caching in the Anthropic backends (`cache_control` on the shared prefix, cache writes reported) and
+  a separate system message for the shared prefix in OpenAI-compatible calls.
+- Benchmark suite (`bench/suite/`): five synthetic workloads with known answers (bulk extraction,
+  classification with duplicates, long-context extraction, agent fan-out, and a little-to-share control),
+  a runner for fixture and budget-capped live runs, fixture results in `results/suite-fixture/` (simulated,
+  labelled as such), the paid comparisons still to run with their estimates (`docs/BENCHMARKS.md`), and a
+  guide for evaluating carpool on your own application (`docs/EVALUATE.md`).
+- `carpool.mockllm`: a deterministic simulated model for extraction workloads, with every error and cost
+  assumption as a parameter. Fixture results from it are labelled as simulated.
+
 ## 0.3.0 — 27 Nov 2026
 
 - `carpool compile`: a model reads logged calls and writes a plain function that may abstain; it is kept only if it

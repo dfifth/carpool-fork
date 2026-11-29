@@ -8,10 +8,7 @@ Many independent LLM tasks, one verified request.
 
 [![CI](https://img.shields.io/github/actions/workflow/status/nmayp/carpool/ci.yml?style=flat-square&label=ci&labelColor=000000&color=1840ff)](https://github.com/nmayp/carpool/actions/workflows/ci.yml)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-1840ff?style=flat-square&labelColor=000000)
-![No dependencies](https://img.shields.io/badge/dependencies-none-1840ff?style=flat-square&labelColor=000000)
 ![MIT](https://img.shields.io/badge/license-MIT-1840ff?style=flat-square&labelColor=000000)
-
-<img alt="Terminal running carpool stats on 48 SQuAD questions with lean Claude calls: carpool uses 3 calls instead of 48, accepts 46 of 48 answers against 42, and costs 78 percent less per accepted answer on the first run, with 0 regressions." src="docs/assets/demo.svg" width="733">
 
 </div>
 
@@ -22,6 +19,18 @@ the cost per accepted answer by about 80% against one lean call per task, and by
 agent call per task, with no regressions.[^1]
 
 ## 1. Quick start
+
+Paste this into your agent:
+
+```text
+Install carpool: run `pip install carpool-agents`, then `carpool setup`.
+Tell me when to restart you.
+```
+
+`carpool setup` configures the MCP server and skill for Claude Code, Codex, Cursor, Gemini CLI, and OpenCode.
+Use `--agent` to select an agent, `--remove` to undo setup, or `--no-backup` to skip the first
+`.carpool.bak` copy of an existing file. Keep the installation environment available so the agent can launch
+the server. These setup instructions apply to builds that include `carpool setup`.
 
 In Claude Code:
 
@@ -59,12 +68,15 @@ A *lean call* is Claude through Claude Code with no tools and a one-line system 
 fixed setup); an *agent call* is a full Claude Code session (about 26,000). Repeat runs came out cheaper still
 because the provider cached the grouped prompt, so the table quotes first runs.
 
-<img alt="Cost per accepted answer in US cents. 24 ops tasks: 4.83 with one agent call per task, 1.17 with one lean call per task, 0.20 with carpool. 48 SQuAD questions: 6.12, 1.94 and 0.42." src="docs/assets/cost-per-answer.svg" width="760">
-
-<img alt="Cost per accepted answer by tasks per request on 48 SQuAD questions with agent calls: 8.56 cents at 1, 2.99 at 4, 2.06 at 12, 1.77 at 24 and 1.42 at 48, against 9.41 cents for one call per task." src="docs/assets/group-size.svg" width="760">
-
 Every raw JSON file, the ablation, the group-size sweep and the agent experiments are in
 [docs/RESULTS.md](docs/RESULTS.md).
+
+To generate a share card from a saved benchmark:
+
+```bash
+pip install 'carpool-agents[card]'
+carpool stats results/squad48-holdout-claude-lean.json --card out.png
+```
 
 What we measured:
 - The saving comes from sharing the request. Shortening evidence with one call per task saved 2.5% on the ops
@@ -75,8 +87,6 @@ What we measured:
   already reads everything in one go. When agents did spawn one subagent per file, it cost 4–6× more.
 
 ## 3. How it works
-
-<img alt="One call per task pays the fixed part H 24 times; carpool sends one request with 24 labelled tasks and pays H once, then checks each answer and redoes only the failures." src="docs/assets/how-it-works.svg" width="760">
 
 The four rules:
 
@@ -100,6 +110,55 @@ needed its own call, preflight-only compression saved 0.2%. The tokens are
 saved by sharing the request.
 
 ## 4. Other ways to use it
+
+### Bulk structured extraction
+
+Replace a per-record extraction loop: records with stable IDs, one schema, per-record checks. carpool groups
+records, validates each result, retries only failures and reports what stayed unresolved.
+
+```python
+from carpool.extract import extract, grounded
+
+res = extract(records, "Extract the vendor and amount due.", schema, backend, checks=[grounded("vendor", "total")])
+print(res.summary(), [r.id for r in res.unresolved])
+```
+
+Offline demo: `python examples/bulk_extraction.py`. Details: [docs/EXTRACT.md](docs/EXTRACT.md).
+
+### Find expensive workflows
+
+```bash
+carpool audit usage.jsonl --prices prices.json --json audit.json
+```
+
+Read-only. Spend by workflow, plus ranked candidate savings (duplicates, uncached prefixes, retries, one call
+per item) with the evidence and assumptions behind each estimate. Details: [docs/AUDIT.md](docs/AUDIT.md).
+
+### Test cheaper ways to run a workload
+
+```bash
+carpool replay workload.json --backend mock --plans direct,grouped,grouped+cache,grouped+routed
+```
+
+Runs each plan on the same held-out records with the same validation and retries, and recommends the
+cheapest plan per correct record that meets your quality and latency thresholds, or direct calls when none
+does. Real backends print a cost estimate and wait for `--yes`. Details: [docs/REPLAY.md](docs/REPLAY.md).
+
+### Roll out through a gateway
+
+`carpool.gateway` plugs into LiteLLM (SDK or proxy): a backend, and a callback that logs usage for the audit.
+`carpool policy` and `carpool rollout` put a replayed plan on a share of traffic, report realized cost and
+quality against a direct-call control arm, and switch back to direct calls by hand, by guard or with
+`CARPOOL_KILL_SWITCH=1`. Offline walk-through: `python examples/gateway/end_to_end.py`. Details:
+[docs/GATEWAY.md](docs/GATEWAY.md).
+
+### Benchmark it yourself
+
+`python bench/suite/run.py --mode fixture` runs five workloads (extraction, classification, long context,
+agent fan-out, and a control where grouping has little to share) through every plan on a simulated model.
+Those results test the harness, not the savings; the live runs still to do, with their cost estimates, are
+in [docs/BENCHMARKS.md](docs/BENCHMARKS.md). To evaluate carpool on your own application:
+[docs/EVALUATE.md](docs/EVALUATE.md).
 
 ### MCP server (Claude Code, Cursor, Windsurf, Cline, Codex, Gemini CLI, Claude Desktop)
 
@@ -159,7 +218,7 @@ gate, over a format mismatch in the log, and the write-up says what was changed 
 
 Paste the five rules in [`integrations/AGENTS.md`](integrations/AGENTS.md) into your `AGENTS.md`, `.cursorrules`, `GEMINI.md` or system prompt.
 
-### Python library / CLI (zero dependencies)
+### Python library / CLI
 
 ```bash
 pip install carpool-agents
@@ -269,6 +328,9 @@ fewer requests. They work on different costs, so you can use both.
 - [x] A hook that notices "N subagents for N tiny questions" and suggests a carpool (ships with the plugin)
 - [x] Measure whether the hook's note changes agent behaviour: it doesn't, because agents launch subagents in one batch before the note arrives ([results](docs/RESULTS.md#8-does-the-fan-out-hook-change-what-an-agent-does))
 - [x] A hook that acts before the first subagent launch, without overruling users who ask for subagents ([results](docs/RESULTS.md#9-a-hook-that-acts-before-the-first-launch))
+- [x] Bulk structured extraction API ([docs/EXTRACT.md](docs/EXTRACT.md))
+- [x] Read-only spend audit, replay planner, LiteLLM integration and gradual rollout (offline-tested; [docs/BENCHMARKS.md](docs/BENCHMARKS.md))
+- [ ] Live measurements of the extraction API, replay and rollout on real providers ([commands and budgets](docs/BENCHMARKS.md#still-to-run))
 - [ ] Find out why plugins with any hook on the subagent tool fanned out in 1 of 14 runs (against 6 of 8 without), even a hook that does nothing ([results](docs/RESULTS.md#10-is-it-just-having-a-hook-registered))
 
 ## 8. Contributing

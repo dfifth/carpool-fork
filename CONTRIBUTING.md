@@ -17,6 +17,8 @@ model. Results from other clients and models are the most valuable thing you can
 
    Other backends: `gemini-cli`, `ollama:<model>`, `openai:<model>` (any OpenAI-compatible endpoint, set
    `OPENAI_BASE_URL`), `anthropic`.
+   For the extraction suite: `python bench/suite/run.py --mode live --backend <spec> --prices <file>` (it
+   prints its cost estimate first and needs `--yes`; see `docs/BENCHMARKS.md`).
 3. Open a pull request that adds the JSON file under `results/`, and fill in the "Benchmark result" issue form or
    the PR template. Bad results are as welcome as good ones; `docs/RESULTS.md` reports failures too.
 
@@ -27,8 +29,8 @@ model's reply: those cases improve the checker.
 
 ## Change code
 
-- Python 3.10+, no runtime dependencies. Keep it that way: the library, CLI, MCP server and hooks use only the
-  standard library.
+- Python 3.10+. Keep the core library, MCP server and hooks on the standard library. Setup uses
+  `tomli` on Python 3.10, and share-card rendering uses the optional `card` extra.
 - Run `pytest -q` before opening a PR. CI runs it on Python 3.10, 3.12 and 3.14.
 - A change to the checker or the prompts must say how it was evaluated. If you tuned it on a task set, test it on
   a different one (`bench/make_squad.py` and `bench/make_fixtures.py` can generate fresh, disjoint sets).
