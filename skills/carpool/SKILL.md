@@ -1,6 +1,6 @@
 ---
 name: carpool
-description: Cut agent token spend without losing quality. Use whenever a task contains several independent questions, lookups, files, records or sub-tasks that need answers — before spawning subagents, looping one model call per item, or reading a big table into context. Run exact operations as code, carpool independent reasoning into one request with stable IDs, send compact evidence only when one source clearly wins, verify every answer, and retry only the failures.
+description: Cut agent token spend without losing quality. Use whenever a task contains several independent questions, lookups, files, records or sub-tasks that need answers — before spawning subagents, looping one model call per item, or reading a big table into context. Also use it when several related coding tasks (bug fixes, functions to implement) would each get their own helper. Run exact operations as code, carpool independent reasoning into one request with stable IDs, send compact evidence only when one source clearly wins, verify every answer, and retry only the failures.
 ---
 
 # carpool: many tasks, one ride
@@ -80,9 +80,42 @@ attempts and retries, with a shared call counted once. A change only counts as a
 win if no task that used to pass now fails. Report any such regression even
 when savings elsewhere make up for it.
 
+## 6. Several coding tasks: do them yourself, or give one helper all of them
+
+On small fixes, the cheapest way to do several related coding tasks was to do them yourself, in order, in
+your own conversation. Handing them to helpers cost more (numbers below). Delegate when you have a reason:
+long or parallel work, keeping your own context small, or the user asked for helpers.
+
+When you would hand several related coding tasks to helpers (bug fixes or functions in the same project,
+each with its own tests), don't launch one helper per task. Every new helper pays its launch and the
+harness's reminders again, and starts with nothing read. Give up to 6 tasks to one helper instead:
+
+1. Launch one general-purpose helper with `effort: low` and exactly this prompt, followed by the tasks:
+
+   ```
+   You are a coding helper. Do the coding tasks below in order. For each task, work only where the task says and run its tests until they pass. When all are done, reply with one short line per task.
+   ```
+
+   After it, number the tasks, each with where to work and its test command. Start every helper's prompt
+   with this text, byte for byte, so a later helper reuses the cached start.
+2. Wait for its one reply. Don't send the tasks one at a time: every message to the helper costs your own
+   conversation another round trip.
+3. Then run every task's tests yourself, in one command if you can. If a task's tests fail, send the helper
+   "The tests for task N still fail. Continue until they pass." with SendMessage, at most twice per task,
+   then report the task as failed.
+4. With more than 6 tasks, give each further group of 6 tasks to a new helper with the same opening text.
+
+Measured in Claude Code 2.1.341 with Opus 5.5 on 12 public SWE-bench Verified issues (Django 3.0 and 3.1, small
+fixes) that were not used to design this schedule, six per session and every call counted, with 44 of 48 resolved in
+every arm. Cost per resolved issue at list prices (cache reads included): $0.0435 doing the issues in the main
+conversation, $0.0654 with one helper given every task at launch, $0.1267 with the tasks sent to the helper one at a
+time, $0.1443 with one subagent per issue. So one helper for all the tasks cuts the cost of delegating by 54.7%, and
+still costs 50% more than not delegating on these issues. Asked only to fix the issues, Claude Code launched no
+helper, with or without this plugin.
+
 ## When not to carpool
 
-- Tasks that depend on each other, or open-ended work where each item needs a long conversation.
+- Tasks that depend on each other, or open-ended work where each item needs a long conversation, in one request. For related coding tasks, use section 6 instead.
 - A single task: there is nothing to share.
 - Groups so large that one bad answer could drag the rest down. Split into groups of about 10–48. Small local models need smaller groups.
 
