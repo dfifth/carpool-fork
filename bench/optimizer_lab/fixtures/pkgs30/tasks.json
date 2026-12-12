@@ -1,0 +1,194 @@
+{
+ "einops_einops_a": {
+  "issue": "The einops.einops module of the einops package (940 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/einops.py",
+  "testfile": "einops/tests/test_ops.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "einops_einops_b": {
+  "issue": "The einops.einops module of the einops package (940 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/einops.py",
+  "testfile": "einops/tests/test_ops.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "einops_einops_c": {
+  "issue": "The einops.einops module of the einops package (940 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/einops.py",
+  "testfile": "einops/tests/test_ops.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "einops_parsing_a": {
+  "issue": "The einops.parsing module of the einops package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/parsing.py",
+  "testfile": "einops/tests/test_parsing.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "einops_parsing_b": {
+  "issue": "The einops.parsing module of the einops package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/parsing.py",
+  "testfile": "einops/tests/test_parsing.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "einops_parsing_c": {
+  "issue": "The einops.parsing module of the einops package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "einops",
+  "module": "einops/parsing.py",
+  "testfile": "einops/tests/test_parsing.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "jeepney_low_level_a": {
+  "issue": "The jeepney.low_level module of the jeepney package (609 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/low_level.py",
+  "testfile": "jeepney/tests/test_low_level.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jeepney_low_level_b": {
+  "issue": "The jeepney.low_level module of the jeepney package (609 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/low_level.py",
+  "testfile": "jeepney/tests/test_low_level.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jeepney_low_level_c": {
+  "issue": "The jeepney.low_level module of the jeepney package (609 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/low_level.py",
+  "testfile": "jeepney/tests/test_low_level.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "jeepney_bus_messages_a": {
+  "issue": "The jeepney.bus_messages module of the jeepney package (239 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/bus_messages.py",
+  "testfile": "jeepney/tests/test_bus_messages.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jeepney_bus_messages_b": {
+  "issue": "The jeepney.bus_messages module of the jeepney package (239 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/bus_messages.py",
+  "testfile": "jeepney/tests/test_bus_messages.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jeepney_bus_messages_c": {
+  "issue": "The jeepney.bus_messages module of the jeepney package (239 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jeepney",
+  "module": "jeepney/bus_messages.py",
+  "testfile": "jeepney/tests/test_bus_messages.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "networkx_generic_a": {
+  "issue": "The networkx.algorithms.shortest_paths.generic module of the networkx package (719 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/shortest_paths/generic.py",
+  "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "networkx_generic_b": {
+  "issue": "The networkx.algorithms.shortest_paths.generic module of the networkx package (719 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/shortest_paths/generic.py",
+  "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "networkx_generic_c": {
+  "issue": "The networkx.algorithms.shortest_paths.generic module of the networkx package (719 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/shortest_paths/generic.py",
+  "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "networkx_dag_a": {
+  "issue": "The networkx.algorithms.dag module of the networkx package (1463 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/dag.py",
+  "testfile": "networkx/algorithms/tests/test_dag.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "networkx_dag_b": {
+  "issue": "The networkx.algorithms.dag module of the networkx package (1463 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/dag.py",
+  "testfile": "networkx/algorithms/tests/test_dag.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "networkx_dag_c": {
+  "issue": "The networkx.algorithms.dag module of the networkx package (1463 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "networkx",
+  "module": "networkx/algorithms/dag.py",
+  "testfile": "networkx/algorithms/tests/test_dag.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "referencing__core_a": {
+  "issue": "The referencing._core module of the referencing package (740 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/_core.py",
+  "testfile": "referencing/tests/test_core.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "referencing__core_b": {
+  "issue": "The referencing._core module of the referencing package (740 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/_core.py",
+  "testfile": "referencing/tests/test_core.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "referencing__core_c": {
+  "issue": "The referencing._core module of the referencing package (740 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/_core.py",
+  "testfile": "referencing/tests/test_core.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "referencing_jsonschema_a": {
+  "issue": "The referencing.jsonschema module of the referencing package (643 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/jsonschema.py",
+  "testfile": "referencing/tests/test_jsonschema.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "referencing_jsonschema_b": {
+  "issue": "The referencing.jsonschema module of the referencing package (643 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/jsonschema.py",
+  "testfile": "referencing/tests/test_jsonschema.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "referencing_jsonschema_c": {
+  "issue": "The referencing.jsonschema module of the referencing package (643 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "referencing",
+  "module": "referencing/jsonschema.py",
+  "testfile": "referencing/tests/test_jsonschema.py",
+  "kind": "fix",
+  "variant": "fix1"
+ }
+}

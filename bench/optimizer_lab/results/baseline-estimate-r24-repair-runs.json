@@ -1,0 +1,107 @@
+{
+ "batches": {
+  "F": {
+   "fixture": "confirm3",
+   "rows": [
+    {
+     "accepted": true,
+     "continues": 0,
+     "cr": 292053,
+     "ctx1": 72182,
+     "ctx2": 84477,
+     "ctx_last": 88961,
+     "cw": 40938,
+     "cw1": 24161,
+     "cw2": 12297,
+     "gap_max": 2,
+     "inp": 8,
+     "k": 4,
+     "kind": "fresh",
+     "label": "rfix0",
+     "misses": 0,
+     "models": [
+      "claude-sonnet-5-5"
+     ],
+     "out": 1050,
+     "pos": null,
+     "session": null,
+     "task": "to_binary_r3"
+    },
+    {
+     "accepted": true,
+     "continues": 0,
+     "cr": 207070,
+     "ctx1": 72177,
+     "ctx2": 86876,
+     "ctx_last": 88535,
+     "cw": 40512,
+     "cw1": 24156,
+     "cw2": 14701,
+     "gap_max": 2,
+     "inp": 6,
+     "k": 3,
+     "kind": "fresh",
+     "label": "rfix1",
+     "misses": 0,
+     "models": [
+      "claude-sonnet-5-5"
+     ],
+     "out": 982,
+     "pos": null,
+     "session": null,
+     "task": "to_binary_r3"
+    },
+    {
+     "accepted": true,
+     "continues": 0,
+     "cr": 290990,
+     "ctx1": 72179,
+     "ctx2": 84997,
+     "ctx_last": 87378,
+     "cw": 39355,
+     "cw1": 24158,
+     "cw2": 12820,
+     "gap_max": 2,
+     "inp": 8,
+     "k": 4,
+     "kind": "fresh",
+     "label": "rfix2",
+     "misses": 0,
+     "models": [
+      "claude-sonnet-5-5"
+     ],
+     "out": 902,
+     "pos": null,
+     "session": null,
+     "task": "to_binary_r3"
+    },
+    {
+     "accepted": true,
+     "continues": 0,
+     "cr": 293955,
+     "ctx1": 72176,
+     "ctx2": 86534,
+     "ctx_last": 88778,
+     "cw": 40755,
+     "cw1": 24155,
+     "cw2": 14360,
+     "gap_max": 2,
+     "inp": 8,
+     "k": 4,
+     "kind": "fresh",
+     "label": "rfix3",
+     "misses": 0,
+     "models": [
+      "claude-sonnet-5-5"
+     ],
+     "out": 1009,
+     "pos": null,
+     "session": null,
+     "task": "to_binary_r3"
+    }
+   ]
+  }
+ },
+ "label": "round 24 (addendum Y), Deviation 1: four warm one-task runs that replace the cold-start reference of one task; aggregates per run, no text",
+ "model": "claude-sonnet-5-5"
+}

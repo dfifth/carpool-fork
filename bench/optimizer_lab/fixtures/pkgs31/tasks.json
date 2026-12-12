@@ -1,0 +1,386 @@
+{
+ "glom_matching_a": {
+  "issue": "The glom.matching module of the glom package (1055 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/matching.py",
+  "testfile": "glom/test/test_match.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_matching_b": {
+  "issue": "The glom.matching module of the glom package (1055 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/matching.py",
+  "testfile": "glom/test/test_match.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_matching_c": {
+  "issue": "The glom.matching module of the glom package (1055 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/matching.py",
+  "testfile": "glom/test/test_match.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "glom_mutation_a": {
+  "issue": "The glom.mutation module of the glom package (375 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/mutation.py",
+  "testfile": "glom/test/test_mutation.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_mutation_b": {
+  "issue": "The glom.mutation module of the glom package (375 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/mutation.py",
+  "testfile": "glom/test/test_mutation.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_mutation_c": {
+  "issue": "The glom.mutation module of the glom package (375 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/mutation.py",
+  "testfile": "glom/test/test_mutation.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "glom_streaming_a": {
+  "issue": "The glom.streaming module of the glom package (386 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/streaming.py",
+  "testfile": "glom/test/test_streaming.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_streaming_b": {
+  "issue": "The glom.streaming module of the glom package (386 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/streaming.py",
+  "testfile": "glom/test/test_streaming.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_streaming_c": {
+  "issue": "The glom.streaming module of the glom package (386 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/streaming.py",
+  "testfile": "glom/test/test_streaming.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_reduction_a": {
+  "issue": "The glom.reduction module of the glom package (349 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/reduction.py",
+  "testfile": "glom/test/test_reduction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_reduction_b": {
+  "issue": "The glom.reduction module of the glom package (349 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/reduction.py",
+  "testfile": "glom/test/test_reduction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "glom_reduction_c": {
+  "issue": "The glom.reduction module of the glom package (349 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "glom",
+  "module": "glom/reduction.py",
+  "testfile": "glom/test/test_reduction.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pint_util_a": {
+  "issue": "The pint.util module of the pint package (1197 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/util.py",
+  "testfile": "pint/testsuite/test_util.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_util_b": {
+  "issue": "The pint.util module of the pint package (1197 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/util.py",
+  "testfile": "pint/testsuite/test_util.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_util_c": {
+  "issue": "The pint.util module of the pint package (1197 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/util.py",
+  "testfile": "pint/testsuite/test_util.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pint_pint_eval_a": {
+  "issue": "The pint.pint_eval module of the pint package (611 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/pint_eval.py",
+  "testfile": "pint/testsuite/test_pint_eval.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_pint_eval_b": {
+  "issue": "The pint.pint_eval module of the pint package (611 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/pint_eval.py",
+  "testfile": "pint/testsuite/test_pint_eval.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_pint_eval_c": {
+  "issue": "The pint.pint_eval module of the pint package (611 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/pint_eval.py",
+  "testfile": "pint/testsuite/test_pint_eval.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pint_objects_a": {
+  "issue": "The pint.facets.system.objects module of the pint package (213 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/system/objects.py",
+  "testfile": "pint/testsuite/test_systems.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_objects_b": {
+  "issue": "The pint.facets.system.objects module of the pint package (213 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/system/objects.py",
+  "testfile": "pint/testsuite/test_systems.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_objects_c": {
+  "issue": "The pint.facets.system.objects module of the pint package (213 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/system/objects.py",
+  "testfile": "pint/testsuite/test_systems.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pint_definitions_a": {
+  "issue": "The pint.facets.plain.definitions module of the pint package (303 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/plain/definitions.py",
+  "testfile": "pint/testsuite/test_definitions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_definitions_b": {
+  "issue": "The pint.facets.plain.definitions module of the pint package (303 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/plain/definitions.py",
+  "testfile": "pint/testsuite/test_definitions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pint_definitions_c": {
+  "issue": "The pint.facets.plain.definitions module of the pint package (303 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pint",
+  "module": "pint/facets/plain/definitions.py",
+  "testfile": "pint/testsuite/test_definitions.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "simplejson_encoder_a": {
+  "issue": "The simplejson.encoder module of the simplejson package (868 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/encoder.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_encoder_b": {
+  "issue": "The simplejson.encoder module of the simplejson package (868 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/encoder.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_encoder_c": {
+  "issue": "The simplejson.encoder module of the simplejson package (868 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/encoder.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "simplejson___init___a": {
+  "issue": "The simplejson.__init__ module of the simplejson package (572 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/__init__.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson___init___b": {
+  "issue": "The simplejson.__init__ module of the simplejson package (572 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/__init__.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson___init___c": {
+  "issue": "The simplejson.__init__ module of the simplejson package (572 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/__init__.py",
+  "testfile": "simplejson/tests/test_dump.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "simplejson_errors_a": {
+  "issue": "The simplejson.errors module of the simplejson package (54 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/errors.py",
+  "testfile": "simplejson/tests/test_errors.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_errors_b": {
+  "issue": "The simplejson.errors module of the simplejson package (54 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/errors.py",
+  "testfile": "simplejson/tests/test_errors.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_errors_c": {
+  "issue": "The simplejson.errors module of the simplejson package (54 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/errors.py",
+  "testfile": "simplejson/tests/test_errors.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "simplejson_tool_a": {
+  "issue": "The simplejson.tool module of the simplejson package (42 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/tool.py",
+  "testfile": "simplejson/tests/test_tool.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_tool_b": {
+  "issue": "The simplejson.tool module of the simplejson package (42 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/tool.py",
+  "testfile": "simplejson/tests/test_tool.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "simplejson_decoder_a": {
+  "issue": "The simplejson.decoder module of the simplejson package (431 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "simplejson",
+  "module": "simplejson/decoder.py",
+  "testfile": "simplejson/tests/test_decode.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_itertoolz_a": {
+  "issue": "The toolz.itertoolz module of the toolz package (1063 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/itertoolz.py",
+  "testfile": "toolz/tests/test_itertoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_itertoolz_b": {
+  "issue": "The toolz.itertoolz module of the toolz package (1063 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/itertoolz.py",
+  "testfile": "toolz/tests/test_itertoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_itertoolz_c": {
+  "issue": "The toolz.itertoolz module of the toolz package (1063 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/itertoolz.py",
+  "testfile": "toolz/tests/test_itertoolz.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "toolz_dicttoolz_a": {
+  "issue": "The toolz.dicttoolz module of the toolz package (340 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/dicttoolz.py",
+  "testfile": "toolz/tests/test_dicttoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_dicttoolz_b": {
+  "issue": "The toolz.dicttoolz module of the toolz package (340 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/dicttoolz.py",
+  "testfile": "toolz/tests/test_dicttoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_dicttoolz_c": {
+  "issue": "The toolz.dicttoolz module of the toolz package (340 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/dicttoolz.py",
+  "testfile": "toolz/tests/test_dicttoolz.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "toolz_functoolz_a": {
+  "issue": "The toolz.functoolz module of the toolz package (1142 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/functoolz.py",
+  "testfile": "toolz/tests/test_functoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_functoolz_b": {
+  "issue": "The toolz.functoolz module of the toolz package (1142 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/functoolz.py",
+  "testfile": "toolz/tests/test_functoolz.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz_functoolz_c": {
+  "issue": "The toolz.functoolz module of the toolz package (1142 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/functoolz.py",
+  "testfile": "toolz/tests/test_functoolz.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "toolz__signatures_a": {
+  "issue": "The toolz._signatures module of the toolz package (788 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/_signatures.py",
+  "testfile": "toolz/tests/test_inspect_args.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz__signatures_b": {
+  "issue": "The toolz._signatures module of the toolz package (788 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/_signatures.py",
+  "testfile": "toolz/tests/test_inspect_args.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "toolz__signatures_c": {
+  "issue": "The toolz._signatures module of the toolz package (788 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "toolz",
+  "module": "toolz/_signatures.py",
+  "testfile": "toolz/tests/test_inspect_args.py",
+  "kind": "fix",
+  "variant": "fix2"
+ }
+}

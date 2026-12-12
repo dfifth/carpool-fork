@@ -1,0 +1,51 @@
+{
+ "a_accepted": true,
+ "accepted_within_one_continue": 6,
+ "b_ratio": true,
+ "c_reads": true,
+ "calls_by_variant": {
+  "fix1": [
+   6.0,
+   4.0
+  ],
+  "fix4": [
+   10.0,
+   12.0
+  ],
+  "fix8": [
+   21.0,
+   16.0
+  ]
+ },
+ "fix8_over_fix1": 3.7,
+ "go": true,
+ "integrity": {
+  "cache_misses": 0,
+  "continue_messages": 0,
+  "models": [
+   "claude-sonnet-5-5"
+  ]
+ },
+ "mean_calls_by_variant": {
+  "fix1": 5.0,
+  "fix4": 11.0,
+  "fix8": 18.5
+ },
+ "price_note": "list-price equivalent (the fixture formula), the maintainer's subscription, no cash",
+ "reads_of_installed_original": 0,
+ "rule": {
+  "accepted_min": 5,
+  "continues_max_each": 1,
+  "fix8_over_fix1_calls_min": 3.0,
+  "reads_original_max": 1
+ },
+ "runs": 6,
+ "spend_usd": 3.21,
+ "stage": "development probe of addendum U: six fresh runs on tasks outside the batch, not scored",
+ "tokens_per_run": {
+  "max": 2108071.0,
+  "mean": 1081542.3,
+  "min": 337340.0
+ },
+ "verdict": "GO to stage 1"
+}

@@ -1,0 +1,95 @@
+{
+ "calls": {
+  "all": {
+   "max": 23.0,
+   "mean": 8.2083,
+   "median": 6.5,
+   "min": 4.0,
+   "n": 24
+  },
+  "by_variant": {
+   "fix1": {
+    "max": 7.0,
+    "mean": 5.0,
+    "median": 5.0,
+    "min": 4.0,
+    "n": 12
+   },
+   "fix2": {
+    "max": 7.0,
+    "mean": 6.75,
+    "median": 7.0,
+    "min": 6.0,
+    "n": 4
+   },
+   "fix4": {
+    "max": 14.0,
+    "mean": 11.0,
+    "median": 11.5,
+    "min": 7.0,
+    "n": 4
+   },
+   "fix8": {
+    "max": 23.0,
+    "mean": 16.5,
+    "median": 15.0,
+    "min": 13.0,
+    "n": 4
+   }
+  },
+  "corr_with_faults": 0.899,
+  "corr_with_module_lines": 0.192,
+  "cv": 0.5892,
+  "mean_against_k_history": {
+   "k": 4.625,
+   "k_over_mean": 0.5635,
+   "mean": 8.2083
+  },
+  "sd_log": 0.4985
+ },
+ "go": true,
+ "integrity": {
+  "cache_misses": 0,
+  "continue_messages": 0,
+  "largest_cache_gap_tokens": 2.0,
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_installed_original": 0,
+  "stop_if_reads_more_than": 6
+ },
+ "price_note": "list-price equivalent (the fixture formula), the maintainer's subscription, no cash",
+ "rule": {
+  "h1_cv_min": 0.4,
+  "h1_p90_over_median_min": 1.8,
+  "max_reads_of_original": 6,
+  "max_unaccepted": 6,
+  "spend_stop_usd": 20.0
+ },
+ "spend_usd_scored_runs": 10.91,
+ "stage": "stage 1 of addendum U: one fresh run per task, 24 tasks",
+ "stage1": {
+  "complete": true,
+  "fresh_runs": 24,
+  "go": true,
+  "h1": {
+   "cv": 0.58919,
+   "max_calls": 23.0,
+   "median_calls": 6.5,
+   "min_calls": 4.0,
+   "n_tasks": 24,
+   "ok": true,
+   "p90_over_median": 2.153846
+  },
+  "unaccepted": 0
+ },
+ "tokens_per_run": {
+  "cv": 0.6511,
+  "max": 2276479.0,
+  "mean": 752449.2917,
+  "median": 577702.0,
+  "min": 333297.0,
+  "n": 24
+ },
+ "verdict": "GO to stage 2"
+}

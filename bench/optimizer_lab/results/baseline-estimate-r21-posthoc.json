@@ -1,0 +1,157 @@
+{
+ "from_local_logs_not_recomputable_from_the_repository": {
+  "call_class_split": {
+   "confirm3": {
+    "fresh_per_task": {
+     "calls": 4.448,
+     "edit_tool_uses": 1.0,
+     "explore": 1.771,
+     "n": 96,
+     "non_explore": 2.677,
+     "read_tool_uses": 1.667,
+     "sd_explore": 0.732,
+     "sd_non_explore": 0.657,
+     "search_tool_uses": 0.896,
+     "shell_tool_uses": 0.281,
+     "test_tool_uses": 1.094
+    },
+    "grouped_later_task_turns": {
+     "calls": 3.3,
+     "edit_tool_uses": 1.0,
+     "explore": 0.883,
+     "n": 60,
+     "non_explore": 2.417,
+     "read_tool_uses": 0.133,
+     "sd_explore": 0.454,
+     "sd_non_explore": 0.497,
+     "search_tool_uses": 1.467,
+     "shell_tool_uses": 0.167,
+     "test_tool_uses": 1.083
+    },
+    "ratio_grouped_over_fresh": {
+     "calls": 0.742,
+     "edit_tool_uses": 1.0,
+     "explore": 0.499,
+     "non_explore": 0.903,
+     "read_tool_uses": 0.08,
+     "search_tool_uses": 1.637,
+     "shell_tool_uses": 0.594,
+     "test_tool_uses": 0.99
+    }
+   },
+   "spread20": {
+    "fresh_per_task": {
+     "calls": 8.396,
+     "edit_tool_uses": 1.562,
+     "explore": 2.167,
+     "n": 48,
+     "non_explore": 6.229,
+     "read_tool_uses": 1.917,
+     "sd_explore": 2.587,
+     "sd_non_explore": 4.127,
+     "search_tool_uses": 0.792,
+     "shell_tool_uses": 1.625,
+     "test_tool_uses": 3.375
+    },
+    "grouped_later_task_turns": {
+     "calls": 8.55,
+     "edit_tool_uses": 2.05,
+     "explore": 3.25,
+     "n": 20,
+     "non_explore": 5.3,
+     "read_tool_uses": 2.3,
+     "sd_explore": 2.971,
+     "sd_non_explore": 3.181,
+     "search_tool_uses": 1.45,
+     "shell_tool_uses": 1.0,
+     "test_tool_uses": 3.25
+    },
+    "ratio_grouped_over_fresh": {
+     "calls": 1.018,
+     "edit_tool_uses": 1.312,
+     "explore": 1.5,
+     "non_explore": 0.851,
+     "read_tool_uses": 1.2,
+     "search_tool_uses": 1.831,
+     "shell_tool_uses": 0.615,
+     "test_tool_uses": 0.963
+    }
+   }
+  },
+  "label": "counts from local model logs: each model call classed by the tools it used (explore = only Read, Grep or Glob; mixed; work = edits, test runs or shell; final = no tool). Aggregates only; the logs are not in the repository, so these numbers cannot be recomputed from it. Post hoc, seen after the registered result. Ratios here are plain ratios of per-task-turn means (grouped later task-turns over all fresh runs), not matched by task, so the calls ratio differs a little from the registered task-matched ratios in baseline-estimate-r21.json.",
+  "post_hoc_estimator_check": {
+   "confirm3_session_error_median_p90": {
+    "K2_registered_unpaired_ratio": [
+     0.14,
+     0.281
+    ],
+    "work_plus_holdout_exploration": [
+     0.124,
+     0.221
+    ]
+   },
+   "reading": "a small gain in confirm3 that still misses the 10% and 20% limits, none in spread20",
+   "spread20_session_error_median_p90": {
+    "K2_registered_unpaired_ratio": [
+     0.176,
+     0.462
+    ],
+    "work_plus_holdout_exploration": [
+     0.198,
+     0.483
+    ]
+   },
+   "what": "work calls of the grouped task-turn plus the mean fresh exploration calls of 9 holdout tasks, scored on the same sessions with its own 200 random calibration draws per session (seed 22022, so K2 differs slightly from the registered run); never registered, same data that suggested it, so not an independent test"
+  },
+  "session_log_ratio_vs_reads_per_later_task_turn": {
+   "n_sessions": 16,
+   "pearson": 0.735,
+   "pearson_confirm3_only": 0.676
+  }
+ },
+ "label": "round 21 post hoc diagnostics (descriptive only; nothing registered, nothing gated; no estimator was changed)",
+ "recomputable_from_the_repository": {
+  "confirm3": {
+   "excess_sd_log": 0.13182789297777744,
+   "fixture_ratio": 0.7429643527204502,
+   "oracle_fixture_ratio_error": {
+    "median": 0.10762385762385757,
+    "n_sessions": 12,
+    "p90": 0.21798443668171885
+   },
+   "ratio_by_session": {
+    "A:s1c": 0.909,
+    "A:s2": 0.857,
+    "A:s3": 0.682,
+    "A:s4": 0.659,
+    "B:b1r": 0.69,
+    "B:b2r": 0.714,
+    "B:b3r": 0.619,
+    "B:b4r": 0.667,
+    "C:c1": 0.667,
+    "C:c2": 0.667,
+    "C:c3": 0.964,
+    "C:c4": 0.851
+   },
+   "sd_log_ratio_between_sessions": 0.14901954323210972,
+   "sd_log_ratio_from_task_noise_alone": 0.06948547256906493
+  },
+  "spread20": {
+   "excess_sd_log": 0.0,
+   "fixture_ratio": 1.0822784810126582,
+   "oracle_fixture_ratio_error": {
+    "median": 0.027547355708110954,
+    "n_sessions": 4,
+    "p90": 0.04570097520566262
+   },
+   "ratio_by_session": {
+    "D:d1": 1.032,
+    "D:d2": 1.13,
+    "D:d3": 1.094,
+    "D:d4": 1.075
+   },
+   "sd_log_ratio_between_sessions": 0.03784105627484381,
+   "sd_log_ratio_from_task_noise_alone": 0.11072155076197297
+  }
+ }
+}

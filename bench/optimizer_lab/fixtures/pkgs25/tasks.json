@@ -1,0 +1,146 @@
+{
+ "joblib_hashing_a": {
+  "issue": "The joblib.hashing module of the joblib package (271 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/hashing.py",
+  "testfile": "joblib/test/test_hashing.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "joblib_hashing_b": {
+  "issue": "The joblib.hashing module of the joblib package (271 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/hashing.py",
+  "testfile": "joblib/test/test_hashing.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "joblib_hashing_c": {
+  "issue": "The joblib.hashing module of the joblib package (271 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/hashing.py",
+  "testfile": "joblib/test/test_hashing.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "joblib_func_inspect_a": {
+  "issue": "The joblib.func_inspect module of the joblib package (432 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/func_inspect.py",
+  "testfile": "joblib/test/test_func_inspect.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "joblib_func_inspect_b": {
+  "issue": "The joblib.func_inspect module of the joblib package (432 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/func_inspect.py",
+  "testfile": "joblib/test/test_func_inspect.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "joblib_func_inspect_c": {
+  "issue": "The joblib.func_inspect module of the joblib package (432 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "joblib",
+  "module": "joblib/func_inspect.py",
+  "testfile": "joblib/test/test_func_inspect.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "jsonschema_validators_a": {
+  "issue": "The jsonschema.validators module of the jsonschema package (1411 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/validators.py",
+  "testfile": "jsonschema/tests/test_validators.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jsonschema_validators_b": {
+  "issue": "The jsonschema.validators module of the jsonschema package (1411 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/validators.py",
+  "testfile": "jsonschema/tests/test_validators.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jsonschema_validators_c": {
+  "issue": "The jsonschema.validators module of the jsonschema package (1411 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/validators.py",
+  "testfile": "jsonschema/tests/test_validators.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "jsonschema_cli_a": {
+  "issue": "The jsonschema.cli module of the jsonschema package (293 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/cli.py",
+  "testfile": "jsonschema/tests/test_cli.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jsonschema_cli_b": {
+  "issue": "The jsonschema.cli module of the jsonschema package (293 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/cli.py",
+  "testfile": "jsonschema/tests/test_cli.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "jsonschema_cli_c": {
+  "issue": "The jsonschema.cli module of the jsonschema package (293 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "jsonschema",
+  "module": "jsonschema/cli.py",
+  "testfile": "jsonschema/tests/test_cli.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "mpmath_linalg_a": {
+  "issue": "The mpmath.matrices.linalg module of the mpmath package (791 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/matrices/linalg.py",
+  "testfile": "mpmath/tests/test_linalg.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "mpmath_linalg_b": {
+  "issue": "The mpmath.matrices.linalg module of the mpmath package (791 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/matrices/linalg.py",
+  "testfile": "mpmath/tests/test_linalg.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "mpmath_linalg_c": {
+  "issue": "The mpmath.matrices.linalg module of the mpmath package (791 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/matrices/linalg.py",
+  "testfile": "mpmath/tests/test_linalg.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "mpmath_functions_a": {
+  "issue": "The mpmath.functions.functions module of the mpmath package (646 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/functions/functions.py",
+  "testfile": "mpmath/tests/test_functions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "mpmath_functions_b": {
+  "issue": "The mpmath.functions.functions module of the mpmath package (646 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/functions/functions.py",
+  "testfile": "mpmath/tests/test_functions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "mpmath_functions_c": {
+  "issue": "The mpmath.functions.functions module of the mpmath package (646 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "mpmath",
+  "module": "mpmath/functions/functions.py",
+  "testfile": "mpmath/tests/test_functions.py",
+  "kind": "fix",
+  "variant": "fix2"
+ }
+}

@@ -1,0 +1,2741 @@
+{
+ "label": "live measurement (Claude Code subagents of one session, no key), fixtures/confirm3; U excludes the first call's cache write (fixed_write)",
+ "per_run": [
+  {
+   "task": "common_items_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24280,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17307,
+   "cache_read": 295322,
+   "output": 1134,
+   "thinking": 52,
+   "U": 18449
+  },
+  {
+   "task": "common_items_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24273,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16117,
+   "cache_read": 292340,
+   "output": 1149,
+   "thinking": 78,
+   "U": 17274
+  },
+  {
+   "task": "common_items_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 18828,
+   "cache_read": 298515,
+   "output": 1079,
+   "thinking": 42,
+   "U": 19915
+  },
+  {
+   "task": "common_items_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24274,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14743,
+   "cache_read": 206150,
+   "output": 479,
+   "thinking": 0,
+   "U": 15228
+  },
+  {
+   "task": "common_items_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24280,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14671,
+   "cache_read": 290521,
+   "output": 889,
+   "thinking": 0,
+   "U": 15568
+  },
+  {
+   "task": "common_items_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15372,
+   "cache_read": 291613,
+   "output": 965,
+   "thinking": 44,
+   "U": 16345
+  },
+  {
+   "task": "compress_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24273,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17002,
+   "cache_read": 382027,
+   "output": 1169,
+   "thinking": 0,
+   "U": 18181
+  },
+  {
+   "task": "compress_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24273,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17001,
+   "cache_read": 382029,
+   "output": 1171,
+   "thinking": 0,
+   "U": 18182
+  },
+  {
+   "task": "compress_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15980,
+   "cache_read": 294216,
+   "output": 849,
+   "thinking": 20,
+   "U": 16837
+  },
+  {
+   "task": "compress_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 13734,
+   "cache_read": 290561,
+   "output": 880,
+   "thinking": 0,
+   "U": 14622
+  },
+  {
+   "task": "compress_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24273,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14545,
+   "cache_read": 290540,
+   "output": 851,
+   "thinking": 0,
+   "U": 15404
+  },
+  {
+   "task": "compress_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17783,
+   "cache_read": 382976,
+   "output": 1289,
+   "thinking": 0,
+   "U": 19082
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16360,
+   "cache_read": 294858,
+   "output": 963,
+   "thinking": 90,
+   "U": 17331
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24281,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16387,
+   "cache_read": 293823,
+   "output": 894,
+   "thinking": 0,
+   "U": 17289
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16996,
+   "cache_read": 295061,
+   "output": 1057,
+   "thinking": 0,
+   "U": 18061
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14686,
+   "cache_read": 290611,
+   "output": 837,
+   "thinking": 0,
+   "U": 15531
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24281,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14672,
+   "cache_read": 290568,
+   "output": 874,
+   "thinking": 0,
+   "U": 15554
+  },
+  {
+   "task": "digit_sum_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24272,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15029,
+   "cache_read": 291237,
+   "output": 805,
+   "thinking": 0,
+   "U": 15842
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24284,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15321,
+   "cache_read": 291473,
+   "output": 1026,
+   "thinking": 118,
+   "U": 16355
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16940,
+   "cache_read": 294904,
+   "output": 1028,
+   "thinking": 0,
+   "U": 17976
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24291,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16853,
+   "cache_read": 294742,
+   "output": 1094,
+   "thinking": 60,
+   "U": 17955
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14212,
+   "cache_read": 205325,
+   "output": 718,
+   "thinking": 0,
+   "U": 14936
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14124,
+   "cache_read": 205259,
+   "output": 670,
+   "thinking": 0,
+   "U": 14800
+  },
+  {
+   "task": "first_unique_char_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24284,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16860,
+   "cache_read": 294775,
+   "output": 1109,
+   "thinking": 19,
+   "U": 17977
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16516,
+   "cache_read": 293949,
+   "output": 940,
+   "thinking": 0,
+   "U": 17464
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24289,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16725,
+   "cache_read": 382372,
+   "output": 1092,
+   "thinking": 14,
+   "U": 17827
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15285,
+   "cache_read": 291537,
+   "output": 944,
+   "thinking": 0,
+   "U": 16237
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14566,
+   "cache_read": 290596,
+   "output": 899,
+   "thinking": 0,
+   "U": 15473
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14991,
+   "cache_read": 291557,
+   "output": 704,
+   "thinking": 0,
+   "U": 15703
+  },
+  {
+   "task": "interleave_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16506,
+   "cache_read": 293938,
+   "output": 931,
+   "thinking": 0,
+   "U": 17445
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24308,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 16528,
+   "cache_read": 207577,
+   "output": 942,
+   "thinking": 83,
+   "U": 17476
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24314,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 18879,
+   "cache_read": 298873,
+   "output": 992,
+   "thinking": 0,
+   "U": 19879
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24316,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16944,
+   "cache_read": 295325,
+   "output": 1184,
+   "thinking": 107,
+   "U": 18136
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24305,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14511,
+   "cache_read": 290569,
+   "output": 854,
+   "thinking": 0,
+   "U": 15373
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24310,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 13709,
+   "cache_read": 290537,
+   "output": 878,
+   "thinking": 0,
+   "U": 14595
+  },
+  {
+   "task": "invert_dict_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24317,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 16536,
+   "cache_read": 207647,
+   "output": 917,
+   "thinking": 30,
+   "U": 17459
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24287,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17078,
+   "cache_read": 383500,
+   "output": 1038,
+   "thinking": 13,
+   "U": 18126
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24290,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16934,
+   "cache_read": 295145,
+   "output": 989,
+   "thinking": 0,
+   "U": 17931
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24296,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16696,
+   "cache_read": 382460,
+   "output": 995,
+   "thinking": 0,
+   "U": 17701
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14802,
+   "cache_read": 290739,
+   "output": 857,
+   "thinking": 0,
+   "U": 15667
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24296,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14726,
+   "cache_read": 290666,
+   "output": 845,
+   "thinking": 0,
+   "U": 15579
+  },
+  {
+   "task": "is_anagram_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24292,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16966,
+   "cache_read": 383182,
+   "output": 1014,
+   "thinking": 0,
+   "U": 17990
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15436,
+   "cache_read": 293332,
+   "output": 1222,
+   "thinking": 0,
+   "U": 16666
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17341,
+   "cache_read": 292992,
+   "output": 1113,
+   "thinking": 0,
+   "U": 18462
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16882,
+   "cache_read": 382500,
+   "output": 1126,
+   "thinking": 0,
+   "U": 18018
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14792,
+   "cache_read": 290336,
+   "output": 976,
+   "thinking": 0,
+   "U": 15776
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24287,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14501,
+   "cache_read": 205442,
+   "output": 833,
+   "thinking": 0,
+   "U": 15340
+  },
+  {
+   "task": "is_balanced_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16965,
+   "cache_read": 380550,
+   "output": 1141,
+   "thinking": 0,
+   "U": 18116
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17266,
+   "cache_read": 295282,
+   "output": 1028,
+   "thinking": 0,
+   "U": 18302
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24291,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17091,
+   "cache_read": 383537,
+   "output": 1128,
+   "thinking": 53,
+   "U": 18229
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17283,
+   "cache_read": 295293,
+   "output": 1043,
+   "thinking": 20,
+   "U": 18334
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14352,
+   "cache_read": 290509,
+   "output": 561,
+   "thinking": 0,
+   "U": 14921
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14194,
+   "cache_read": 205288,
+   "output": 678,
+   "thinking": 0,
+   "U": 14878
+  },
+  {
+   "task": "is_sorted_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16465,
+   "cache_read": 295056,
+   "output": 915,
+   "thinking": 21,
+   "U": 17388
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24275,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16567,
+   "cache_read": 382127,
+   "output": 991,
+   "thinking": 0,
+   "U": 17568
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16842,
+   "cache_read": 295008,
+   "output": 1219,
+   "thinking": 144,
+   "U": 18069
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24275,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17233,
+   "cache_read": 382854,
+   "output": 1275,
+   "thinking": 55,
+   "U": 18518
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24274,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 13764,
+   "cache_read": 290479,
+   "output": 847,
+   "thinking": 0,
+   "U": 14619
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14533,
+   "cache_read": 290426,
+   "output": 839,
+   "thinking": 0,
+   "U": 15380
+  },
+  {
+   "task": "last_word_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24274,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 15298,
+   "cache_read": 377344,
+   "output": 1078,
+   "thinking": 36,
+   "U": 16386
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24272,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 15278,
+   "cache_read": 380756,
+   "output": 1088,
+   "thinking": 0,
+   "U": 16376
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16566,
+   "cache_read": 294146,
+   "output": 881,
+   "thinking": 0,
+   "U": 17455
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16718,
+   "cache_read": 382360,
+   "output": 1039,
+   "thinking": 0,
+   "U": 17767
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14080,
+   "cache_read": 290775,
+   "output": 850,
+   "thinking": 0,
+   "U": 14938
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 13690,
+   "cache_read": 205572,
+   "output": 759,
+   "thinking": 0,
+   "U": 14455
+  },
+  {
+   "task": "lcm_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24278,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17308,
+   "cache_read": 383838,
+   "output": 1040,
+   "thinking": 31,
+   "U": 18358
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24274,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 18998,
+   "cache_read": 388812,
+   "output": 1090,
+   "thinking": 126,
+   "U": 20098
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17355,
+   "cache_read": 382416,
+   "output": 1408,
+   "thinking": 245,
+   "U": 18773
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24280,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17409,
+   "cache_read": 382592,
+   "output": 1570,
+   "thinking": 325,
+   "U": 18989
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24274,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14656,
+   "cache_read": 290994,
+   "output": 757,
+   "thinking": 151,
+   "U": 15421
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24276,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14492,
+   "cache_read": 205855,
+   "output": 509,
+   "thinking": 39,
+   "U": 15007
+  },
+  {
+   "task": "most_common_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24277,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16949,
+   "cache_read": 294587,
+   "output": 1205,
+   "thinking": 199,
+   "U": 18162
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24297,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17106,
+   "cache_read": 382429,
+   "output": 1229,
+   "thinking": 0,
+   "U": 18345
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24292,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17135,
+   "cache_read": 382423,
+   "output": 1159,
+   "thinking": 0,
+   "U": 18304
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 16517,
+   "cache_read": 207583,
+   "output": 913,
+   "thinking": 61,
+   "U": 17436
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14168,
+   "cache_read": 205296,
+   "output": 699,
+   "thinking": 25,
+   "U": 14873
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24300,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 13791,
+   "cache_read": 205308,
+   "output": 465,
+   "thinking": 0,
+   "U": 14262
+  },
+  {
+   "task": "moving_average_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24297,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16796,
+   "cache_read": 294683,
+   "output": 1044,
+   "thinking": 61,
+   "U": 17848
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24300,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16872,
+   "cache_read": 294854,
+   "output": 1036,
+   "thinking": 0,
+   "U": 17916
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24307,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17098,
+   "cache_read": 382534,
+   "output": 1231,
+   "thinking": 0,
+   "U": 18339
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24300,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17923,
+   "cache_read": 298507,
+   "output": 1141,
+   "thinking": 55,
+   "U": 19072
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24307,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14187,
+   "cache_read": 205344,
+   "output": 682,
+   "thinking": 0,
+   "U": 14875
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24303,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14775,
+   "cache_read": 290713,
+   "output": 827,
+   "thinking": 0,
+   "U": 15610
+  },
+  {
+   "task": "normalize_scores_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 16577,
+   "cache_read": 207640,
+   "output": 901,
+   "thinking": 41,
+   "U": 17484
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24306,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16646,
+   "cache_read": 383735,
+   "output": 1159,
+   "thinking": 14,
+   "U": 17815
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24313,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15412,
+   "cache_read": 291821,
+   "output": 851,
+   "thinking": 0,
+   "U": 16271
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24307,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15705,
+   "cache_read": 292218,
+   "output": 894,
+   "thinking": 0,
+   "U": 16607
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24309,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14232,
+   "cache_read": 205332,
+   "output": 694,
+   "thinking": 0,
+   "U": 14932
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24307,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14244,
+   "cache_read": 205327,
+   "output": 735,
+   "thinking": 0,
+   "U": 14985
+  },
+  {
+   "task": "parse_int_list_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24312,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 15554,
+   "cache_read": 378634,
+   "output": 906,
+   "thinking": 0,
+   "U": 16470
+  },
+  {
+   "task": "percent_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17749,
+   "cache_read": 384198,
+   "output": 1160,
+   "thinking": 0,
+   "U": 18919
+  },
+  {
+   "task": "percent_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24292,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17017,
+   "cache_read": 382250,
+   "output": 1172,
+   "thinking": 0,
+   "U": 18199
+  },
+  {
+   "task": "percent_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24280,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16981,
+   "cache_read": 383198,
+   "output": 970,
+   "thinking": 0,
+   "U": 17961
+  },
+  {
+   "task": "percent_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 13775,
+   "cache_read": 290502,
+   "output": 878,
+   "thinking": 0,
+   "U": 14661
+  },
+  {
+   "task": "percent_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14738,
+   "cache_read": 290603,
+   "output": 845,
+   "thinking": 0,
+   "U": 15591
+  },
+  {
+   "task": "percent_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 6,
+   "input": 12,
+   "cache_write": 17543,
+   "cache_read": 472781,
+   "output": 1151,
+   "thinking": 0,
+   "U": 18706
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16868,
+   "cache_read": 294913,
+   "output": 976,
+   "thinking": 0,
+   "U": 17852
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 18688,
+   "cache_read": 298483,
+   "output": 975,
+   "thinking": 0,
+   "U": 19671
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24289,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16861,
+   "cache_read": 383073,
+   "output": 1006,
+   "thinking": 0,
+   "U": 17877
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 13982,
+   "cache_read": 205480,
+   "output": 406,
+   "thinking": 0,
+   "U": 14394
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24280,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14758,
+   "cache_read": 290654,
+   "output": 838,
+   "thinking": 0,
+   "U": 15604
+  },
+  {
+   "task": "range_sum_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16421,
+   "cache_read": 294014,
+   "output": 836,
+   "thinking": 0,
+   "U": 17265
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 6,
+   "input": 12,
+   "cache_write": 17279,
+   "cache_read": 470661,
+   "output": 1503,
+   "thinking": 214,
+   "U": 18794
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24273,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 17158,
+   "cache_read": 294879,
+   "output": 1236,
+   "thinking": 186,
+   "U": 18402
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 15653,
+   "cache_read": 377894,
+   "output": 1257,
+   "thinking": 141,
+   "U": 16920
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24285,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14216,
+   "cache_read": 205272,
+   "output": 723,
+   "thinking": 0,
+   "U": 14945
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14196,
+   "cache_read": 205258,
+   "output": 705,
+   "thinking": 0,
+   "U": 14907
+  },
+  {
+   "task": "round_half_up_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 33 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24279,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 6,
+   "input": 12,
+   "cache_write": 19211,
+   "cache_read": 478853,
+   "output": 1420,
+   "thinking": 199,
+   "U": 20643
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24297,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16948,
+   "cache_read": 383276,
+   "output": 1088,
+   "thinking": 30,
+   "U": 18046
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 16907,
+   "cache_read": 383192,
+   "output": 1231,
+   "thinking": 93,
+   "U": 18148
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24297,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 6,
+   "input": 12,
+   "cache_write": 16858,
+   "cache_read": 471020,
+   "output": 1578,
+   "thinking": 37,
+   "U": 18448
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24298,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14647,
+   "cache_read": 290655,
+   "output": 913,
+   "thinking": 0,
+   "U": 15568
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24298,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14660,
+   "cache_read": 290573,
+   "output": 898,
+   "thinking": 0,
+   "U": 15566
+  },
+  {
+   "task": "snake_to_camel_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24297,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15587,
+   "cache_read": 291801,
+   "output": 1014,
+   "thinking": 102,
+   "U": 16609
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24300,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16778,
+   "cache_read": 295479,
+   "output": 1173,
+   "thinking": 72,
+   "U": 17959
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24298,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15128,
+   "cache_read": 291197,
+   "output": 968,
+   "thinking": 39,
+   "U": 16104
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24298,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17288,
+   "cache_read": 384086,
+   "output": 1037,
+   "thinking": 0,
+   "U": 18335
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24304,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14755,
+   "cache_read": 290708,
+   "output": 900,
+   "thinking": 0,
+   "U": 15663
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24303,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 13909,
+   "cache_read": 290705,
+   "output": 909,
+   "thinking": 0,
+   "U": 14826
+  },
+  {
+   "task": "strip_prefix_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24303,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17223,
+   "cache_read": 383896,
+   "output": 1092,
+   "thinking": 0,
+   "U": 18325
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72291,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16564,
+   "cache_read": 246225,
+   "output": 972,
+   "thinking": 0,
+   "U": 17544
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72295,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 6,
+   "input": 12,
+   "cache_write": 16774,
+   "cache_read": 421533,
+   "output": 1172,
+   "thinking": 0,
+   "U": 17958
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72298,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16668,
+   "cache_read": 246300,
+   "output": 1079,
+   "thinking": 0,
+   "U": 17755
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72300,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 14156,
+   "cache_read": 157232,
+   "output": 685,
+   "thinking": 0,
+   "U": 14847
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72294,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14586,
+   "cache_read": 242493,
+   "output": 878,
+   "thinking": 0,
+   "U": 15472
+  },
+  {
+   "task": "to_binary_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 72292,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16586,
+   "cache_read": 246272,
+   "output": 999,
+   "thinking": 0,
+   "U": 17593
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24286,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15396,
+   "cache_read": 291681,
+   "output": 968,
+   "thinking": 34,
+   "U": 16372
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16570,
+   "cache_read": 294004,
+   "output": 955,
+   "thinking": 24,
+   "U": 17533
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16469,
+   "cache_read": 294063,
+   "output": 950,
+   "thinking": 34,
+   "U": 17427
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14633,
+   "cache_read": 290612,
+   "output": 863,
+   "thinking": 0,
+   "U": 15504
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24289,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14635,
+   "cache_read": 290630,
+   "output": 891,
+   "thinking": 0,
+   "U": 15534
+  },
+  {
+   "task": "transpose_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24283,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 18837,
+   "cache_read": 388528,
+   "output": 1086,
+   "thinking": 0,
+   "U": 19933
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 15532,
+   "cache_read": 294152,
+   "output": 1255,
+   "thinking": 86,
+   "U": 16795
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24284,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 3,
+   "input": 6,
+   "cache_write": 16512,
+   "cache_read": 207469,
+   "output": 1004,
+   "thinking": 121,
+   "U": 17522
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24288,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17167,
+   "cache_read": 383739,
+   "output": 1195,
+   "thinking": 153,
+   "U": 18372
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24290,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14075,
+   "cache_read": 290611,
+   "output": 880,
+   "thinking": 0,
+   "U": 14963
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14659,
+   "cache_read": 290556,
+   "output": 856,
+   "thinking": 0,
+   "U": 15523
+  },
+  {
+   "task": "truncate_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24290,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16897,
+   "cache_read": 295139,
+   "output": 1198,
+   "thinking": 110,
+   "U": 18103
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "default",
+   "label": "default0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24287,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17732,
+   "cache_read": 383057,
+   "output": 1431,
+   "thinking": 41,
+   "U": 19173
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "default",
+   "label": "default1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 16868,
+   "cache_read": 295127,
+   "output": 1151,
+   "thinking": 117,
+   "U": 18027
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "default",
+   "label": "default2",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24287,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17063,
+   "cache_read": 383339,
+   "output": 1106,
+   "thinking": 89,
+   "U": 18179
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "low",
+   "label": "low0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24284,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14194,
+   "cache_read": 290653,
+   "output": 883,
+   "thinking": 0,
+   "U": 15085
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "low",
+   "label": "low1",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24282,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 4,
+   "input": 8,
+   "cache_write": 14660,
+   "cache_read": 290600,
+   "output": 853,
+   "thinking": 0,
+   "U": 15521
+  },
+  {
+   "task": "wrap_index_r3",
+   "arm": "repeat",
+   "label": "repeat0",
+   "accepted": true,
+   "tests": "================================== 32 passed ===================================",
+   "continues": 0,
+   "fixed_write": 24287,
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "calls": 5,
+   "input": 10,
+   "cache_write": 17801,
+   "cache_read": 383277,
+   "output": 1412,
+   "thinking": 55,
+   "U": 19223
+  }
+ ]
+}

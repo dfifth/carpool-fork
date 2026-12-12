@@ -1,0 +1,418 @@
+{
+ "python": "3.13.18",
+ "seed_base": 20264321,
+ "tasks": {
+  "colorsys_a": {
+   "module": "colorsys",
+   "variant": "fix1",
+   "lines": 167,
+   "tests": 20,
+   "failing_at_start": 2,
+   "changes": [
+    {
+     "function": "yiq_to_rgb",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "colorsys_b": {
+   "module": "colorsys",
+   "variant": "fix2",
+   "lines": 167,
+   "tests": 20,
+   "failing_at_start": 5,
+   "changes": [
+    {
+     "function": "rgb_to_hls",
+     "kind": "arithmetic",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "hls_to_rgb",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "bisect_a": {
+   "module": "bisect",
+   "variant": "fix1",
+   "lines": 114,
+   "tests": 20,
+   "failing_at_start": 3,
+   "changes": [
+    {
+     "function": "bisect_left",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "bisect_b": {
+   "module": "bisect",
+   "variant": "fix1",
+   "lines": 114,
+   "tests": 20,
+   "failing_at_start": 2,
+   "changes": [
+    {
+     "function": "bisect_right",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "fnmatch_a": {
+   "module": "fnmatch",
+   "variant": "fix1",
+   "lines": 193,
+   "tests": 21,
+   "failing_at_start": 3,
+   "changes": [
+    {
+     "function": "_translate",
+     "kind": "comparison",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "fnmatch_b": {
+   "module": "fnmatch",
+   "variant": "fix2",
+   "lines": 193,
+   "tests": 21,
+   "failing_at_start": 3,
+   "changes": [
+    {
+     "function": "_join_translated_parts",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "_translate",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "shlex_a": {
+   "module": "shlex",
+   "variant": "fix2",
+   "lines": 346,
+   "tests": 31,
+   "failing_at_start": 4,
+   "changes": [
+    {
+     "function": "shlex.read_token",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "quote",
+     "kind": "arithmetic",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "shlex_b": {
+   "module": "shlex",
+   "variant": "fix3",
+   "lines": 346,
+   "tests": 31,
+   "failing_at_start": 6,
+   "changes": [
+    {
+     "function": "shlex.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "shlex.error_leader",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "shlex.read_token",
+     "kind": "boolean",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "textwrap_a": {
+   "module": "textwrap",
+   "variant": "fix2",
+   "lines": 498,
+   "tests": 23,
+   "failing_at_start": 2,
+   "changes": [
+    {
+     "function": "TextWrapper._wrap_chunks",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "TextWrapper._handle_long_word",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "textwrap_b": {
+   "module": "textwrap",
+   "variant": "implement",
+   "lines": 498,
+   "tests": 23,
+   "failing_at_start": 17,
+   "changes": [
+    {
+     "function": "TextWrapper._wrap_chunks",
+     "kind": "removed body"
+    }
+   ]
+  },
+  "fractions_a": {
+   "module": "fractions",
+   "variant": "fix1",
+   "lines": 1044,
+   "tests": 31,
+   "failing_at_start": 1,
+   "changes": [
+    {
+     "function": "Fraction._add",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "fractions_b": {
+   "module": "fractions",
+   "variant": "implement",
+   "lines": 1044,
+   "tests": 31,
+   "failing_at_start": 5,
+   "changes": [
+    {
+     "function": "Fraction.limit_denominator",
+     "kind": "removed body"
+    }
+   ]
+  },
+  "statistics_a": {
+   "module": "statistics",
+   "variant": "fix2",
+   "lines": 1813,
+   "tests": 32,
+   "failing_at_start": 2,
+   "changes": [
+    {
+     "function": "quantiles",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "harmonic_mean",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "statistics_b": {
+   "module": "statistics",
+   "variant": "fix3",
+   "lines": 1813,
+   "tests": 32,
+   "failing_at_start": 4,
+   "changes": [
+    {
+     "function": "NormalDist.overlap",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "correlation",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "median",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "ntpath_a": {
+   "module": "ntpath",
+   "variant": "fix1",
+   "lines": 890,
+   "tests": 47,
+   "failing_at_start": 1,
+   "changes": [
+    {
+     "function": "basename",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "ntpath_b": {
+   "module": "ntpath",
+   "variant": "fix2",
+   "lines": 890,
+   "tests": 47,
+   "failing_at_start": 4,
+   "changes": [
+    {
+     "function": "relpath",
+     "kind": "comparison",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "normpath",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "calendar_a": {
+   "module": "calendar",
+   "variant": "fix1",
+   "lines": 814,
+   "tests": 30,
+   "failing_at_start": 1,
+   "changes": [
+    {
+     "function": "timegm",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "calendar_b": {
+   "module": "calendar",
+   "variant": "fix3",
+   "lines": 814,
+   "tests": 30,
+   "failing_at_start": 3,
+   "changes": [
+    {
+     "function": "TextCalendar.formatmonth",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "Calendar.monthdays2calendar",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "isleap",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "difflib_a": {
+   "module": "difflib",
+   "variant": "fix2",
+   "lines": 2059,
+   "tests": 22,
+   "failing_at_start": 3,
+   "changes": [
+    {
+     "function": "context_diff",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "unified_diff",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "difflib_b": {
+   "module": "difflib",
+   "variant": "implement",
+   "lines": 2059,
+   "tests": 22,
+   "failing_at_start": 4,
+   "changes": [
+    {
+     "function": "get_close_matches",
+     "kind": "removed body"
+    }
+   ]
+  },
+  "ipaddress_a": {
+   "module": "ipaddress",
+   "variant": "fix2",
+   "lines": 2445,
+   "tests": 39,
+   "failing_at_start": 4,
+   "changes": [
+    {
+     "function": "_BaseNetwork.address_exclude",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "_BaseV4",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "ipaddress_b": {
+   "module": "ipaddress",
+   "variant": "implement",
+   "lines": 2445,
+   "tests": 39,
+   "failing_at_start": 5,
+   "changes": [
+    {
+     "function": "summarize_address_range",
+     "kind": "removed body"
+    }
+   ]
+  },
+  "string_a": {
+   "module": "string",
+   "variant": "fix1",
+   "lines": 315,
+   "tests": 23,
+   "failing_at_start": 1,
+   "changes": [
+    {
+     "function": "Formatter._vformat",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "string_b": {
+   "module": "string",
+   "variant": "fix3",
+   "lines": 315,
+   "tests": 23,
+   "failing_at_start": 6,
+   "changes": [
+    {
+     "function": "Formatter.convert_field",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "Template.__init_subclass__",
+     "kind": "boolean",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "Template.safe_substitute.convert",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  }
+ }
+}

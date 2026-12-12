@@ -1,0 +1,467 @@
+{
+ "python": "3.13.18",
+ "seed_base": 30000100,
+ "packages": {
+  "einops": {
+   "version": "0.8.2",
+   "tree_hash": "aa344c30e9e3f40ddb8544bd6a37f2cdde7b670ec9518d2ba18bfb9043e45578"
+  },
+  "jeepney": {
+   "version": "0.9.0",
+   "tree_hash": "d1b5fc5f9965382960687845075ba9635f1e04dc7aa05490ba9b61c822de1d31"
+  },
+  "networkx": {
+   "version": "3.7",
+   "tree_hash": "43db7d3c770d7da72ece76d946aaf775144eed575dcb51e021b00dd881c2dc97"
+  },
+  "referencing": {
+   "version": "0.37.0",
+   "tree_hash": "d7cc9dec184b5f51b20c6e662d8d384b6f128a2112e06a2042be05d465d05e8b"
+  }
+ },
+ "tasks": {
+  "einops_einops_a": {
+   "package": "einops",
+   "module": "einops/einops.py",
+   "testfile": "einops/tests/test_ops.py",
+   "variant": "fix1",
+   "lines": 940,
+   "tests": 23,
+   "failing_at_start": 4,
+   "module_sha256": "be6c7921675efde3eeceb3c32d9655c3ffb442c6ab7b593c61145a2ade592fef",
+   "changes": [
+    {
+     "function": "_reconstruct_from_shape_uncached",
+     "kind": "boolean",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "einops_einops_b": {
+   "package": "einops",
+   "module": "einops/einops.py",
+   "testfile": "einops/tests/test_ops.py",
+   "variant": "fix1",
+   "lines": 940,
+   "tests": 23,
+   "failing_at_start": 5,
+   "module_sha256": "be6c7921675efde3eeceb3c32d9655c3ffb442c6ab7b593c61145a2ade592fef",
+   "changes": [
+    {
+     "function": "_prepare_transformation_recipe",
+     "kind": "comparison",
+     "tests_killed_alone": 5
+    }
+   ]
+  },
+  "einops_einops_c": {
+   "package": "einops",
+   "module": "einops/einops.py",
+   "testfile": "einops/tests/test_ops.py",
+   "variant": "fix2",
+   "lines": 940,
+   "tests": 23,
+   "failing_at_start": 2,
+   "module_sha256": "be6c7921675efde3eeceb3c32d9655c3ffb442c6ab7b593c61145a2ade592fef",
+   "changes": [
+    {
+     "function": "_enumerate_directions",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "reduce",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "einops_parsing_a": {
+   "package": "einops",
+   "module": "einops/parsing.py",
+   "testfile": "einops/tests/test_parsing.py",
+   "variant": "fix1",
+   "lines": 159,
+   "tests": 4,
+   "failing_at_start": 2,
+   "module_sha256": "bcd3d8700b39e3e28b5f546d6e4ca91a9b12a6e8f35648ff7509199548a72d8c",
+   "changes": [
+    {
+     "function": "ParsedExpression.__init__",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "einops_parsing_b": {
+   "package": "einops",
+   "module": "einops/parsing.py",
+   "testfile": "einops/tests/test_parsing.py",
+   "variant": "fix1",
+   "lines": 159,
+   "tests": 4,
+   "failing_at_start": 2,
+   "module_sha256": "bcd3d8700b39e3e28b5f546d6e4ca91a9b12a6e8f35648ff7509199548a72d8c",
+   "changes": [
+    {
+     "function": "ParsedExpression.__init__.add_axis_name",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "einops_parsing_c": {
+   "package": "einops",
+   "module": "einops/parsing.py",
+   "testfile": "einops/tests/test_parsing.py",
+   "variant": "fix2",
+   "lines": 159,
+   "tests": 4,
+   "failing_at_start": 3,
+   "module_sha256": "bcd3d8700b39e3e28b5f546d6e4ca91a9b12a6e8f35648ff7509199548a72d8c",
+   "changes": [
+    {
+     "function": "ParsedExpression.check_axis_name_return_reason",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "AnonymousAxis.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "jeepney_low_level_a": {
+   "package": "jeepney",
+   "module": "jeepney/low_level.py",
+   "testfile": "jeepney/tests/test_low_level.py",
+   "variant": "fix1",
+   "lines": 609,
+   "tests": 8,
+   "failing_at_start": 4,
+   "module_sha256": "9b8c0663eaae3e7cf29602a505d05c72692e39717f850d606ed4f6e6a3d7d863",
+   "changes": [
+    {
+     "function": "FixedType.parse_data",
+     "kind": "arithmetic",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "jeepney_low_level_b": {
+   "package": "jeepney",
+   "module": "jeepney/low_level.py",
+   "testfile": "jeepney/tests/test_low_level.py",
+   "variant": "fix1",
+   "lines": 609,
+   "tests": 8,
+   "failing_at_start": 3,
+   "module_sha256": "9b8c0663eaae3e7cf29602a505d05c72692e39717f850d606ed4f6e6a3d7d863",
+   "changes": [
+    {
+     "function": "FixedType.serialise",
+     "kind": "arithmetic",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "jeepney_low_level_c": {
+   "package": "jeepney",
+   "module": "jeepney/low_level.py",
+   "testfile": "jeepney/tests/test_low_level.py",
+   "variant": "fix2",
+   "lines": 609,
+   "tests": 8,
+   "failing_at_start": 4,
+   "module_sha256": "9b8c0663eaae3e7cf29602a505d05c72692e39717f850d606ed4f6e6a3d7d863",
+   "changes": [
+    {
+     "function": "BufferPipe._read_iter",
+     "kind": "comparison",
+     "tests_killed_alone": 4
+    },
+    {
+     "function": "calc_msg_size",
+     "kind": "constant",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "jeepney_bus_messages_a": {
+   "package": "jeepney",
+   "module": "jeepney/bus_messages.py",
+   "testfile": "jeepney/tests/test_bus_messages.py",
+   "variant": "fix1",
+   "lines": 239,
+   "tests": 5,
+   "failing_at_start": 1,
+   "module_sha256": "b9409cff55e5973b61e05f796a08690cb9a5bf91b3d1aaded85a4a83b0ff82a7",
+   "changes": [
+    {
+     "function": "MatchRule.matches",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "jeepney_bus_messages_b": {
+   "package": "jeepney",
+   "module": "jeepney/bus_messages.py",
+   "testfile": "jeepney/tests/test_bus_messages.py",
+   "variant": "fix1",
+   "lines": 239,
+   "tests": 5,
+   "failing_at_start": 1,
+   "module_sha256": "b9409cff55e5973b61e05f796a08690cb9a5bf91b3d1aaded85a4a83b0ff82a7",
+   "changes": [
+    {
+     "function": "MatchRule.add_arg_condition",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "jeepney_bus_messages_c": {
+   "package": "jeepney",
+   "module": "jeepney/bus_messages.py",
+   "testfile": "jeepney/tests/test_bus_messages.py",
+   "variant": "fix2",
+   "lines": 239,
+   "tests": 5,
+   "failing_at_start": 2,
+   "module_sha256": "b9409cff55e5973b61e05f796a08690cb9a5bf91b3d1aaded85a4a83b0ff82a7",
+   "changes": [
+    {
+     "function": "MatchRule.matches",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "MatchRule.add_arg_condition",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "networkx_generic_a": {
+   "package": "networkx",
+   "module": "networkx/algorithms/shortest_paths/generic.py",
+   "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "variant": "fix1",
+   "lines": 719,
+   "tests": 29,
+   "failing_at_start": 8,
+   "module_sha256": "856bbb664aa700d7e0366423ce803da6252659a8c3563075809c00572b5f9919",
+   "changes": [
+    {
+     "function": "average_shortest_path_length",
+     "kind": "comparison",
+     "tests_killed_alone": 8
+    }
+   ]
+  },
+  "networkx_generic_b": {
+   "package": "networkx",
+   "module": "networkx/algorithms/shortest_paths/generic.py",
+   "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "variant": "fix1",
+   "lines": 719,
+   "tests": 29,
+   "failing_at_start": 1,
+   "module_sha256": "856bbb664aa700d7e0366423ce803da6252659a8c3563075809c00572b5f9919",
+   "changes": [
+    {
+     "function": "shortest_path",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "networkx_generic_c": {
+   "package": "networkx",
+   "module": "networkx/algorithms/shortest_paths/generic.py",
+   "testfile": "networkx/algorithms/shortest_paths/tests/test_generic.py",
+   "variant": "fix2",
+   "lines": 719,
+   "tests": 29,
+   "failing_at_start": 7,
+   "module_sha256": "856bbb664aa700d7e0366423ce803da6252659a8c3563075809c00572b5f9919",
+   "changes": [
+    {
+     "function": "average_shortest_path_length.path_length",
+     "kind": "comparison",
+     "tests_killed_alone": 4
+    },
+    {
+     "function": "single_source_all_shortest_paths",
+     "kind": "comparison",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "networkx_dag_a": {
+   "package": "networkx",
+   "module": "networkx/algorithms/dag.py",
+   "testfile": "networkx/algorithms/tests/test_dag.py",
+   "variant": "fix1",
+   "lines": 1463,
+   "tests": 77,
+   "failing_at_start": 29,
+   "module_sha256": "ad85461cecc35edf8ea2973836932a812fb433452597abfa8448fce02f3afdf5",
+   "changes": [
+    {
+     "function": "topological_generations",
+     "kind": "constant",
+     "tests_killed_alone": 29
+    }
+   ]
+  },
+  "networkx_dag_b": {
+   "package": "networkx",
+   "module": "networkx/algorithms/dag.py",
+   "testfile": "networkx/algorithms/tests/test_dag.py",
+   "variant": "fix1",
+   "lines": 1463,
+   "tests": 77,
+   "failing_at_start": 6,
+   "module_sha256": "ad85461cecc35edf8ea2973836932a812fb433452597abfa8448fce02f3afdf5",
+   "changes": [
+    {
+     "function": "dag_longest_path",
+     "kind": "constant",
+     "tests_killed_alone": 6
+    }
+   ]
+  },
+  "networkx_dag_c": {
+   "package": "networkx",
+   "module": "networkx/algorithms/dag.py",
+   "testfile": "networkx/algorithms/tests/test_dag.py",
+   "variant": "fix2",
+   "lines": 1463,
+   "tests": 77,
+   "failing_at_start": 12,
+   "module_sha256": "ad85461cecc35edf8ea2973836932a812fb433452597abfa8448fce02f3afdf5",
+   "changes": [
+    {
+     "function": "all_topological_sorts",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "is_aperiodic",
+     "kind": "comparison",
+     "tests_killed_alone": 11
+    }
+   ]
+  },
+  "referencing__core_a": {
+   "package": "referencing",
+   "module": "referencing/_core.py",
+   "testfile": "referencing/tests/test_core.py",
+   "variant": "fix1",
+   "lines": 740,
+   "tests": 110,
+   "failing_at_start": 6,
+   "module_sha256": "d923c67da4efcc0dec46a6e3ff8476c02fbe7e25e8942515a4b14b249eb3759f",
+   "changes": [
+    {
+     "function": "Resource.pointer",
+     "kind": "constant",
+     "tests_killed_alone": 6
+    }
+   ]
+  },
+  "referencing__core_b": {
+   "package": "referencing",
+   "module": "referencing/_core.py",
+   "testfile": "referencing/tests/test_core.py",
+   "variant": "fix1",
+   "lines": 740,
+   "tests": 110,
+   "failing_at_start": 1,
+   "module_sha256": "d923c67da4efcc0dec46a6e3ff8476c02fbe7e25e8942515a4b14b249eb3759f",
+   "changes": [
+    {
+     "function": "Registry.remove",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "referencing__core_c": {
+   "package": "referencing",
+   "module": "referencing/_core.py",
+   "testfile": "referencing/tests/test_core.py",
+   "variant": "fix2",
+   "lines": 740,
+   "tests": 110,
+   "failing_at_start": 4,
+   "module_sha256": "d923c67da4efcc0dec46a6e3ff8476c02fbe7e25e8942515a4b14b249eb3759f",
+   "changes": [
+    {
+     "function": "Registry.resolver_with_root",
+     "kind": "boolean",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "Resolver._evolve",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "referencing_jsonschema_a": {
+   "package": "referencing",
+   "module": "referencing/jsonschema.py",
+   "testfile": "referencing/tests/test_jsonschema.py",
+   "variant": "fix1",
+   "lines": 643,
+   "tests": 57,
+   "failing_at_start": 1,
+   "module_sha256": "8d767ab7ac7da13bd31cc202d2d4726858d6e6bdaa78739b62ebbb52149f2b74",
+   "changes": [
+    {
+     "function": "lookup_recursive_ref",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "referencing_jsonschema_b": {
+   "package": "referencing",
+   "module": "referencing/jsonschema.py",
+   "testfile": "referencing/tests/test_jsonschema.py",
+   "variant": "fix1",
+   "lines": 643,
+   "tests": 57,
+   "failing_at_start": 4,
+   "module_sha256": "8d767ab7ac7da13bd31cc202d2d4726858d6e6bdaa78739b62ebbb52149f2b74",
+   "changes": [
+    {
+     "function": "_legacy_dollar_id",
+     "kind": "boolean",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "referencing_jsonschema_c": {
+   "package": "referencing",
+   "module": "referencing/jsonschema.py",
+   "testfile": "referencing/tests/test_jsonschema.py",
+   "variant": "fix1",
+   "lines": 643,
+   "tests": 57,
+   "failing_at_start": 2,
+   "module_sha256": "8d767ab7ac7da13bd31cc202d2d4726858d6e6bdaa78739b62ebbb52149f2b74",
+   "changes": [
+    {
+     "function": "lookup_recursive_ref",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  }
+ }
+}

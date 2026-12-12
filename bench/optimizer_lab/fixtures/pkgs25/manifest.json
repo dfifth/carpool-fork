@@ -1,0 +1,356 @@
+{
+ "python": "3.13.18",
+ "seed_base": 25000100,
+ "packages": {
+  "joblib": {
+   "version": "1.6.0",
+   "tree_hash": "b9f03ba9363afabe471ad235934052563f275e977c60165b3ada05df527a64f0"
+  },
+  "jsonschema": {
+   "version": "4.26.0",
+   "tree_hash": "2e9c4ee072728dd185489e04645735429fe6c4b24e3556a5a6c3d07517eb251b"
+  },
+  "mpmath": {
+   "version": "1.3.0",
+   "tree_hash": "37e0f81c43a3aeffe98d83a0c3b600ce3907987cc3740974d52007a32083015b"
+  }
+ },
+ "tasks": {
+  "joblib_hashing_a": {
+   "package": "joblib",
+   "module": "joblib/hashing.py",
+   "testfile": "joblib/test/test_hashing.py",
+   "variant": "fix1",
+   "lines": 271,
+   "tests": 513,
+   "failing_at_start": 1,
+   "module_sha256": "8d09189202936cf99ed9b26720e061ffad73d37b09dc97cc3b6965e0a8be68ce",
+   "changes": [
+    {
+     "function": "NumpyHasher.save",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "joblib_hashing_b": {
+   "package": "joblib",
+   "module": "joblib/hashing.py",
+   "testfile": "joblib/test/test_hashing.py",
+   "variant": "fix1",
+   "lines": 271,
+   "tests": 513,
+   "failing_at_start": 1,
+   "module_sha256": "8d09189202936cf99ed9b26720e061ffad73d37b09dc97cc3b6965e0a8be68ce",
+   "changes": [
+    {
+     "function": "Hasher.hash",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "joblib_hashing_c": {
+   "package": "joblib",
+   "module": "joblib/hashing.py",
+   "testfile": "joblib/test/test_hashing.py",
+   "variant": "fix2",
+   "lines": 271,
+   "tests": 513,
+   "failing_at_start": 7,
+   "module_sha256": "8d09189202936cf99ed9b26720e061ffad73d37b09dc97cc3b6965e0a8be68ce",
+   "changes": [
+    {
+     "function": "Hasher.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 5
+    },
+    {
+     "function": "NumpyHasher.save",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "joblib_func_inspect_a": {
+   "package": "joblib",
+   "module": "joblib/func_inspect.py",
+   "testfile": "joblib/test/test_func_inspect.py",
+   "variant": "fix1",
+   "lines": 432,
+   "tests": 41,
+   "failing_at_start": 1,
+   "module_sha256": "68f101a1bc42617c407f607bf0a6a0850e9de3cb627288d92eca23cb174c6d74",
+   "changes": [
+    {
+     "function": "_format_arg",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "joblib_func_inspect_b": {
+   "package": "joblib",
+   "module": "joblib/func_inspect.py",
+   "testfile": "joblib/test/test_func_inspect.py",
+   "variant": "fix1",
+   "lines": 432,
+   "tests": 41,
+   "failing_at_start": 2,
+   "module_sha256": "68f101a1bc42617c407f607bf0a6a0850e9de3cb627288d92eca23cb174c6d74",
+   "changes": [
+    {
+     "function": "_function_called_str",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "joblib_func_inspect_c": {
+   "package": "joblib",
+   "module": "joblib/func_inspect.py",
+   "testfile": "joblib/test/test_func_inspect.py",
+   "variant": "fix2",
+   "lines": 432,
+   "tests": 41,
+   "failing_at_start": 3,
+   "module_sha256": "68f101a1bc42617c407f607bf0a6a0850e9de3cb627288d92eca23cb174c6d74",
+   "changes": [
+    {
+     "function": "get_func_name",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "format_signature",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "jsonschema_validators_a": {
+   "package": "jsonschema",
+   "module": "jsonschema/validators.py",
+   "testfile": "jsonschema/tests/test_validators.py",
+   "variant": "fix1",
+   "lines": 1411,
+   "tests": 303,
+   "failing_at_start": 2,
+   "module_sha256": "97f171b995b4b0ca05530a9366a1252fb1753f99f3cb7b1068b6d9aab1096fa5",
+   "changes": [
+    {
+     "function": "_RefResolver.resolve_remote",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "jsonschema_validators_b": {
+   "package": "jsonschema",
+   "module": "jsonschema/validators.py",
+   "testfile": "jsonschema/tests/test_validators.py",
+   "variant": "fix1",
+   "lines": 1411,
+   "tests": 303,
+   "failing_at_start": 2,
+   "module_sha256": "97f171b995b4b0ca05530a9366a1252fb1753f99f3cb7b1068b6d9aab1096fa5",
+   "changes": [
+    {
+     "function": "_RefResolver.resolve_fragment",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "jsonschema_validators_c": {
+   "package": "jsonschema",
+   "module": "jsonschema/validators.py",
+   "testfile": "jsonschema/tests/test_validators.py",
+   "variant": "fix2",
+   "lines": 1411,
+   "tests": 303,
+   "failing_at_start": 97,
+   "module_sha256": "97f171b995b4b0ca05530a9366a1252fb1753f99f3cb7b1068b6d9aab1096fa5",
+   "changes": [
+    {
+     "function": "create",
+     "kind": "boolean",
+     "tests_killed_alone": 73
+    },
+    {
+     "function": "_RefResolver.__init__",
+     "kind": "boolean",
+     "tests_killed_alone": 25
+    }
+   ]
+  },
+  "jsonschema_cli_a": {
+   "package": "jsonschema",
+   "module": "jsonschema/cli.py",
+   "testfile": "jsonschema/tests/test_cli.py",
+   "variant": "fix1",
+   "lines": 293,
+   "tests": 50,
+   "failing_at_start": 11,
+   "module_sha256": "6aff743ada52c6e8a4a37140c841edc6923e352b97dd632da10a48c74f686c96",
+   "changes": [
+    {
+     "function": "parse_args",
+     "kind": "comparison",
+     "tests_killed_alone": 11
+    }
+   ]
+  },
+  "jsonschema_cli_b": {
+   "package": "jsonschema",
+   "module": "jsonschema/cli.py",
+   "testfile": "jsonschema/tests/test_cli.py",
+   "variant": "fix1",
+   "lines": 293,
+   "tests": 50,
+   "failing_at_start": 1,
+   "module_sha256": "6aff743ada52c6e8a4a37140c841edc6923e352b97dd632da10a48c74f686c96",
+   "changes": [
+    {
+     "function": "main",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "jsonschema_cli_c": {
+   "package": "jsonschema",
+   "module": "jsonschema/cli.py",
+   "testfile": "jsonschema/tests/test_cli.py",
+   "variant": "fix2",
+   "lines": 293,
+   "tests": 50,
+   "failing_at_start": 21,
+   "module_sha256": "6aff743ada52c6e8a4a37140c841edc6923e352b97dd632da10a48c74f686c96",
+   "changes": [
+    {
+     "function": "_Outputter.from_arguments",
+     "kind": "comparison",
+     "tests_killed_alone": 16
+    },
+    {
+     "function": "_PlainFormatter.parsing_error",
+     "kind": "comparison",
+     "tests_killed_alone": 5
+    }
+   ]
+  },
+  "mpmath_linalg_a": {
+   "package": "mpmath",
+   "module": "mpmath/matrices/linalg.py",
+   "testfile": "mpmath/tests/test_linalg.py",
+   "variant": "fix1",
+   "lines": 791,
+   "tests": 16,
+   "failing_at_start": 1,
+   "module_sha256": "d380b78a3ccc1689bba1be5f5c10837f23cf768dc121ba08784f31d80eafa85d",
+   "changes": [
+    {
+     "function": "LinearAlgebraMethods.lu",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "mpmath_linalg_b": {
+   "package": "mpmath",
+   "module": "mpmath/matrices/linalg.py",
+   "testfile": "mpmath/tests/test_linalg.py",
+   "variant": "fix1",
+   "lines": 791,
+   "tests": 16,
+   "failing_at_start": 1,
+   "module_sha256": "d380b78a3ccc1689bba1be5f5c10837f23cf768dc121ba08784f31d80eafa85d",
+   "changes": [
+    {
+     "function": "LinearAlgebraMethods.qr",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "mpmath_linalg_c": {
+   "package": "mpmath",
+   "module": "mpmath/matrices/linalg.py",
+   "testfile": "mpmath/tests/test_linalg.py",
+   "variant": "fix2",
+   "lines": 791,
+   "tests": 16,
+   "failing_at_start": 3,
+   "module_sha256": "d380b78a3ccc1689bba1be5f5c10837f23cf768dc121ba08784f31d80eafa85d",
+   "changes": [
+    {
+     "function": "LinearAlgebraMethods.cholesky",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "LinearAlgebraMethods.householder",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "mpmath_functions_a": {
+   "package": "mpmath",
+   "module": "mpmath/functions/functions.py",
+   "testfile": "mpmath/tests/test_functions.py",
+   "variant": "fix1",
+   "lines": 646,
+   "tests": 46,
+   "failing_at_start": 1,
+   "module_sha256": "b9bd89131beacc258b926e72026ef616be9f756999654927abdff7c3d3048a02",
+   "changes": [
+    {
+     "function": "log10",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "mpmath_functions_b": {
+   "package": "mpmath",
+   "module": "mpmath/functions/functions.py",
+   "testfile": "mpmath/tests/test_functions.py",
+   "variant": "fix1",
+   "lines": 646,
+   "tests": 46,
+   "failing_at_start": 1,
+   "module_sha256": "b9bd89131beacc258b926e72026ef616be9f756999654927abdff7c3d3048a02",
+   "changes": [
+    {
+     "function": "sinc",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "mpmath_functions_c": {
+   "package": "mpmath",
+   "module": "mpmath/functions/functions.py",
+   "testfile": "mpmath/tests/test_functions.py",
+   "variant": "fix2",
+   "lines": 646,
+   "tests": 46,
+   "failing_at_start": 2,
+   "module_sha256": "b9bd89131beacc258b926e72026ef616be9f756999654927abdff7c3d3048a02",
+   "changes": [
+    {
+     "function": "powm1",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "cyclotomic",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  }
+ }
+}

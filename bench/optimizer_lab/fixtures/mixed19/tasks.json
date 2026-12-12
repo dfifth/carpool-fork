@@ -1,0 +1,146 @@
+{
+ "colorsys_a": {
+  "issue": "The colorsys module (solution.py, 167 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "colorsys",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "colorsys_b": {
+  "issue": "The colorsys module (solution.py, 167 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "colorsys",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "bisect_a": {
+  "issue": "The bisect module (solution.py, 114 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "bisect",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "bisect_b": {
+  "issue": "The bisect module (solution.py, 114 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "bisect",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "fnmatch_a": {
+  "issue": "The fnmatch module (solution.py, 193 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fnmatch",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "fnmatch_b": {
+  "issue": "The fnmatch module (solution.py, 193 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fnmatch",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "shlex_a": {
+  "issue": "The shlex module (solution.py, 346 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "shlex",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "shlex_b": {
+  "issue": "The shlex module (solution.py, 346 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "shlex",
+  "kind": "fix",
+  "variant": "fix3"
+ },
+ "textwrap_a": {
+  "issue": "The textwrap module (solution.py, 498 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "textwrap",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "textwrap_b": {
+  "issue": "The body of TextWrapper._wrap_chunks in solution.py (the textwrap module, 498 lines) was removed and now raises NotImplementedError. Implement it as its docstring describes.",
+  "function": "textwrap",
+  "kind": "implement",
+  "variant": "implement"
+ },
+ "fractions_a": {
+  "issue": "The fractions module (solution.py, 1044 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fractions",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "fractions_b": {
+  "issue": "The body of Fraction.limit_denominator in solution.py (the fractions module, 1044 lines) was removed and now raises NotImplementedError. Implement it as its docstring describes.",
+  "function": "fractions",
+  "kind": "implement",
+  "variant": "implement"
+ },
+ "statistics_a": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "statistics_b": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix3"
+ },
+ "ntpath_a": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "ntpath_b": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "calendar_a": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "calendar_b": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix3"
+ },
+ "difflib_a": {
+  "issue": "The difflib module (solution.py, 2059 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "difflib",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "difflib_b": {
+  "issue": "The body of get_close_matches in solution.py (the difflib module, 2059 lines) was removed and now raises NotImplementedError. Implement it as its docstring describes.",
+  "function": "difflib",
+  "kind": "implement",
+  "variant": "implement"
+ },
+ "ipaddress_a": {
+  "issue": "The ipaddress module (solution.py, 2445 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ipaddress",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "ipaddress_b": {
+  "issue": "The body of summarize_address_range in solution.py (the ipaddress module, 2445 lines) was removed and now raises NotImplementedError. Implement it as its docstring describes.",
+  "function": "ipaddress",
+  "kind": "implement",
+  "variant": "implement"
+ },
+ "string_a": {
+  "issue": "The string module (solution.py, 315 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "string",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "string_b": {
+  "issue": "The string module (solution.py, 315 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "string",
+  "kind": "fix",
+  "variant": "fix3"
+ }
+}

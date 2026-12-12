@@ -1,0 +1,186 @@
+{
+ "first_task_calls_all_sessions": [
+  4,
+  5,
+  4,
+  5,
+  5,
+  5,
+  5,
+  4
+ ],
+ "fresh_mean_calls": 4.4479,
+ "grid": {
+  "4": {
+   "A": {
+    "session_total_max": 0.115672,
+    "session_total_median": 0.08405,
+    "session_usd_max": 0.125654,
+    "session_usd_median": 0.022735,
+    "task_total_median": 0.113524,
+    "task_total_p90": 0.166702,
+    "task_usd_median": 0.024792
+   },
+   "B": {
+    "session_total_max": 0.120841,
+    "session_total_median": 0.07638,
+    "session_usd_max": 0.129638,
+    "session_usd_median": 0.026977,
+    "task_total_median": 0.111693,
+    "task_total_p90": 0.208778,
+    "task_usd_median": 0.033238
+   }
+  },
+  "4.25": {
+   "A": {
+    "session_total_max": 0.067303,
+    "session_total_median": 0.035092,
+    "session_usd_max": 0.114564,
+    "session_usd_median": 0.018227,
+    "task_total_median": 0.077232,
+    "task_total_p90": 0.119505,
+    "task_usd_median": 0.025396
+   },
+   "B": {
+    "session_total_max": 0.074709,
+    "session_total_median": 0.039449,
+    "session_usd_max": 0.118486,
+    "session_usd_median": 0.02029,
+    "task_total_median": 0.070725,
+    "task_total_p90": 0.197508,
+    "task_usd_median": 0.032674
+   }
+  },
+  "4.5": {
+   "A": {
+    "session_total_max": 0.05466,
+    "session_total_median": 0.020747,
+    "session_usd_max": 0.103474,
+    "session_usd_median": 0.020654,
+    "task_total_median": 0.058961,
+    "task_total_p90": 0.151316,
+    "task_usd_median": 0.027277
+   },
+   "B": {
+    "session_total_max": 0.083924,
+    "session_total_median": 0.035524,
+    "session_usd_max": 0.107334,
+    "session_usd_median": 0.020524,
+    "task_total_median": 0.0603,
+    "task_total_p90": 0.147957,
+    "task_usd_median": 0.028133
+   }
+  },
+  "4.625": {
+   "A": {
+    "session_total_max": 0.079675,
+    "session_total_median": 0.038345,
+    "session_usd_max": 0.097928,
+    "session_usd_median": 0.026962,
+    "task_total_median": 0.075031,
+    "task_total_p90": 0.173203,
+    "task_usd_median": 0.031151
+   },
+   "B": {
+    "session_total_max": 0.109704,
+    "session_total_median": 0.047511,
+    "session_usd_max": 0.101758,
+    "session_usd_median": 0.024801,
+    "task_total_median": 0.090477,
+    "task_total_p90": 0.167559,
+    "task_usd_median": 0.033063
+   }
+  },
+  "4.75": {
+   "A": {
+    "session_total_max": 0.104689,
+    "session_total_median": 0.062824,
+    "session_usd_max": 0.092383,
+    "session_usd_median": 0.03327,
+    "task_total_median": 0.093496,
+    "task_total_p90": 0.206192,
+    "task_usd_median": 0.037125
+   },
+   "B": {
+    "session_total_max": 0.135483,
+    "session_total_median": 0.072289,
+    "session_usd_max": 0.096182,
+    "session_usd_median": 0.031145,
+    "task_total_median": 0.098644,
+    "task_total_p90": 0.200527,
+    "task_usd_median": 0.035552
+   }
+  },
+  "5": {
+   "A": {
+    "session_total_max": 0.154869,
+    "session_total_median": 0.111781,
+    "session_usd_max": 0.081293,
+    "session_usd_median": 0.045904,
+    "task_total_median": 0.133136,
+    "task_total_p90": 0.272201,
+    "task_usd_median": 0.050754
+   },
+   "B": {
+    "session_total_max": 0.187042,
+    "session_total_median": 0.121845,
+    "session_usd_max": 0.08503,
+    "session_usd_median": 0.043834,
+    "task_total_median": 0.12826,
+    "task_total_p90": 0.266462,
+    "task_usd_median": 0.044266
+   }
+  }
+ },
+ "status": "post hoc, not gated, changes no verdict; subsets include the scored sessions' own first tasks",
+ "subsets": {
+  "1": {
+   "level_max": 5.0,
+   "level_min": 4.0,
+   "n_subsets": 8,
+   "share_passing_limits_on_both_batches": 0.0
+  },
+  "2": {
+   "level_max": 5.0,
+   "level_min": 4.0,
+   "n_subsets": 28,
+   "share_passing_limits_on_both_batches": 0.5357
+  },
+  "3": {
+   "level_max": 5.0,
+   "level_min": 4.0,
+   "n_subsets": 56,
+   "share_passing_limits_on_both_batches": 0.2679
+  },
+  "4": {
+   "level_max": 5.0,
+   "level_min": 4.25,
+   "n_subsets": 70,
+   "share_passing_limits_on_both_batches": 0.9286
+  },
+  "5": {
+   "level_max": 5.0,
+   "level_min": 4.4,
+   "n_subsets": 56,
+   "share_passing_limits_on_both_batches": 0.9821
+  },
+  "6": {
+   "level_max": 4.8333,
+   "level_min": 4.5,
+   "n_subsets": 28,
+   "share_passing_limits_on_both_batches": 0.4643
+  },
+  "7": {
+   "level_max": 4.7143,
+   "level_min": 4.5714,
+   "n_subsets": 8,
+   "share_passing_limits_on_both_batches": 0.625
+  },
+  "8": {
+   "level_max": 4.625,
+   "level_min": 4.625,
+   "n_subsets": 1,
+   "share_passing_limits_on_both_batches": 1.0
+  }
+ }
+}

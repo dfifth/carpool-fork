@@ -1,0 +1,885 @@
+{
+ "python": "3.13.18",
+ "seed_base": 32000100,
+ "packages": {
+  "parsimonious": {
+   "version": "0.11.0",
+   "tree_hash": "934f2abb812137c5076ac34202090d21b7e32c973119427b1c70a9cbc03f03ee"
+  },
+  "pyflakes": {
+   "version": "4.1.0",
+   "tree_hash": "5785c2893e649755c1b59a1e9b80f70589d60d884b89d4d9a76e14fb14c71983"
+  },
+  "transaction": {
+   "version": "5.1",
+   "tree_hash": "7294b22c8cc0ccd2ba6733e8568860d8fae494168c4b25cfb6770fe49198096e"
+  },
+  "zict": {
+   "version": "3.0.0",
+   "tree_hash": "0300a92d3bb29ffd3503ae82a126ae4d12dd0d31dcb995b8ab3805a69d3c956d"
+  }
+ },
+ "tasks": {
+  "parsimonious_expressions_a": {
+   "package": "parsimonious",
+   "module": "parsimonious/expressions.py",
+   "testfile": "parsimonious/tests/test_expressions.py",
+   "variant": "fix1",
+   "lines": 477,
+   "tests": 25,
+   "failing_at_start": 1,
+   "module_sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e",
+   "changes": [
+    {
+     "function": "Quantifier._as_rhs",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_expressions_b": {
+   "package": "parsimonious",
+   "module": "parsimonious/expressions.py",
+   "testfile": "parsimonious/tests/test_expressions.py",
+   "variant": "fix1",
+   "lines": 477,
+   "tests": 25,
+   "failing_at_start": 2,
+   "module_sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e",
+   "changes": [
+    {
+     "function": "Quantifier._uncached_match",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "parsimonious_expressions_c": {
+   "package": "parsimonious",
+   "module": "parsimonious/expressions.py",
+   "testfile": "parsimonious/tests/test_expressions.py",
+   "variant": "fix2",
+   "lines": 477,
+   "tests": 25,
+   "failing_at_start": 6,
+   "module_sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e",
+   "changes": [
+    {
+     "function": "Compound._eq_check_cycles",
+     "kind": "comparison",
+     "tests_killed_alone": 6
+    },
+    {
+     "function": "Quantifier._eq_check_cycles",
+     "kind": "comparison",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "parsimonious_expressions_d": {
+   "package": "parsimonious",
+   "module": "parsimonious/expressions.py",
+   "testfile": "parsimonious/tests/test_expressions.py",
+   "variant": "fix1",
+   "lines": 477,
+   "tests": 25,
+   "failing_at_start": 2,
+   "module_sha256": "9667cd963b4334cb9f0c7f07b31410745c942b25dfd2b8f2cbd92e4e5ab29d0e",
+   "changes": [
+    {
+     "function": "Lookahead._as_rhs",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "parsimonious_grammar_a": {
+   "package": "parsimonious",
+   "module": "parsimonious/grammar.py",
+   "testfile": "parsimonious/tests/test_grammar.py",
+   "variant": "fix1",
+   "lines": 520,
+   "tests": 45,
+   "failing_at_start": 1,
+   "module_sha256": "b4347ac451229975cdb737658cbc2798ea26d14fc59913f575559c8c012bf86c",
+   "changes": [
+    {
+     "function": "RuleVisitor.visit_quantified",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_grammar_b": {
+   "package": "parsimonious",
+   "module": "parsimonious/grammar.py",
+   "testfile": "parsimonious/tests/test_grammar.py",
+   "variant": "fix1",
+   "lines": 520,
+   "tests": 45,
+   "failing_at_start": 22,
+   "module_sha256": "b4347ac451229975cdb737658cbc2798ea26d14fc59913f575559c8c012bf86c",
+   "changes": [
+    {
+     "function": "Grammar.parse",
+     "kind": "constant",
+     "tests_killed_alone": 22
+    }
+   ]
+  },
+  "parsimonious_grammar_c": {
+   "package": "parsimonious",
+   "module": "parsimonious/grammar.py",
+   "testfile": "parsimonious/tests/test_grammar.py",
+   "variant": "fix2",
+   "lines": 520,
+   "tests": 45,
+   "failing_at_start": 2,
+   "module_sha256": "b4347ac451229975cdb737658cbc2798ea26d14fc59913f575559c8c012bf86c",
+   "changes": [
+    {
+     "function": "RuleVisitor.visit_rules",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "RuleVisitor.visit_quantified",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_grammar_d": {
+   "package": "parsimonious",
+   "module": "parsimonious/grammar.py",
+   "testfile": "parsimonious/tests/test_grammar.py",
+   "variant": "fix1",
+   "lines": 520,
+   "tests": 45,
+   "failing_at_start": 1,
+   "module_sha256": "b4347ac451229975cdb737658cbc2798ea26d14fc59913f575559c8c012bf86c",
+   "changes": [
+    {
+     "function": "RuleVisitor.visit_quantified",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_nodes_a": {
+   "package": "parsimonious",
+   "module": "parsimonious/nodes.py",
+   "testfile": "parsimonious/tests/test_nodes.py",
+   "variant": "fix1",
+   "lines": 326,
+   "tests": 11,
+   "failing_at_start": 1,
+   "module_sha256": "59b256c7088a7512b02c13a025d614daca75ce10d3d69cb33b774d9da21016ba",
+   "changes": [
+    {
+     "function": "Node.__repr__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_nodes_b": {
+   "package": "parsimonious",
+   "module": "parsimonious/nodes.py",
+   "testfile": "parsimonious/tests/test_nodes.py",
+   "variant": "fix1",
+   "lines": 326,
+   "tests": 11,
+   "failing_at_start": 1,
+   "module_sha256": "59b256c7088a7512b02c13a025d614daca75ce10d3d69cb33b774d9da21016ba",
+   "changes": [
+    {
+     "function": "Node.__eq__",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "parsimonious_nodes_c": {
+   "package": "parsimonious",
+   "module": "parsimonious/nodes.py",
+   "testfile": "parsimonious/tests/test_nodes.py",
+   "variant": "fix2",
+   "lines": 326,
+   "tests": 11,
+   "failing_at_start": 4,
+   "module_sha256": "59b256c7088a7512b02c13a025d614daca75ce10d3d69cb33b774d9da21016ba",
+   "changes": [
+    {
+     "function": "Node.prettily",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "NodeVisitor.generic_visit",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "parsimonious_nodes_d": {
+   "package": "parsimonious",
+   "module": "parsimonious/nodes.py",
+   "testfile": "parsimonious/tests/test_nodes.py",
+   "variant": "fix1",
+   "lines": 326,
+   "tests": 11,
+   "failing_at_start": 1,
+   "module_sha256": "59b256c7088a7512b02c13a025d614daca75ce10d3d69cb33b774d9da21016ba",
+   "changes": [
+    {
+     "function": "NodeVisitor.match",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pyflakes_checker_a": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix1",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 1,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "Checker._handle_percent_format",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pyflakes_checker_b": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix1",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 28,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "FunctionScope.unused_assignments",
+     "kind": "boolean",
+     "tests_killed_alone": 28
+    }
+   ]
+  },
+  "pyflakes_checker_c": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix2",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 11,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "Binding.redefines",
+     "kind": "comparison",
+     "tests_killed_alone": 10
+    },
+    {
+     "function": "Checker.TUPLE",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pyflakes_checker_d": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix1",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 1,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "Definition.redefines",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pyflakes_checker_e": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix1",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 4,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "Checker.TRY",
+     "kind": "comparison",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "pyflakes_checker_f": {
+   "package": "pyflakes",
+   "module": "pyflakes/checker.py",
+   "testfile": "pyflakes/test/test_other.py",
+   "variant": "fix2",
+   "lines": 2286,
+   "tests": 139,
+   "failing_at_start": 54,
+   "module_sha256": "bcced4d0aeeae7aac1b286467307e55fd127877240f5c1cd116f7458d3b7a691",
+   "changes": [
+    {
+     "function": "Checker.CALL",
+     "kind": "boolean",
+     "tests_killed_alone": 53
+    },
+    {
+     "function": "Checker.handleNodeLoad",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pyflakes_api_a": {
+   "package": "pyflakes",
+   "module": "pyflakes/api.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix1",
+   "lines": 186,
+   "tests": 41,
+   "failing_at_start": 8,
+   "module_sha256": "ea793a15f2980b9f6ab38352d5ce363dcf03a202c55565ee385d10facd610da2",
+   "changes": [
+    {
+     "function": "main",
+     "kind": "constant",
+     "tests_killed_alone": 8
+    }
+   ]
+  },
+  "pyflakes_api_b": {
+   "package": "pyflakes",
+   "module": "pyflakes/api.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix1",
+   "lines": 186,
+   "tests": 41,
+   "failing_at_start": 10,
+   "module_sha256": "ea793a15f2980b9f6ab38352d5ce363dcf03a202c55565ee385d10facd610da2",
+   "changes": [
+    {
+     "function": "_get_version",
+     "kind": "arithmetic",
+     "tests_killed_alone": 10
+    }
+   ]
+  },
+  "pyflakes_api_c": {
+   "package": "pyflakes",
+   "module": "pyflakes/api.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix2",
+   "lines": 186,
+   "tests": 41,
+   "failing_at_start": 14,
+   "module_sha256": "ea793a15f2980b9f6ab38352d5ce363dcf03a202c55565ee385d10facd610da2",
+   "changes": [
+    {
+     "function": "checkPath",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "check",
+     "kind": "constant",
+     "tests_killed_alone": 11
+    }
+   ]
+  },
+  "pyflakes_api_d": {
+   "package": "pyflakes",
+   "module": "pyflakes/api.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix1",
+   "lines": 186,
+   "tests": 41,
+   "failing_at_start": 3,
+   "module_sha256": "ea793a15f2980b9f6ab38352d5ce363dcf03a202c55565ee385d10facd610da2",
+   "changes": [
+    {
+     "function": "checkRecursive",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "pyflakes_reporter_a": {
+   "package": "pyflakes",
+   "module": "pyflakes/reporter.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix1",
+   "lines": 93,
+   "tests": 41,
+   "failing_at_start": 10,
+   "module_sha256": "f4d69eb0b554d8426d39cf3058d45cae06f18d95509d102b6768d5a57a6dfeae",
+   "changes": [
+    {
+     "function": "Reporter.syntaxError",
+     "kind": "constant",
+     "tests_killed_alone": 10
+    }
+   ]
+  },
+  "pyflakes_reporter_b": {
+   "package": "pyflakes",
+   "module": "pyflakes/reporter.py",
+   "testfile": "pyflakes/test/test_api.py",
+   "variant": "fix1",
+   "lines": 93,
+   "tests": 41,
+   "failing_at_start": 11,
+   "module_sha256": "f4d69eb0b554d8426d39cf3058d45cae06f18d95509d102b6768d5a57a6dfeae",
+   "changes": [
+    {
+     "function": "Reporter.syntaxError",
+     "kind": "constant",
+     "tests_killed_alone": 11
+    }
+   ]
+  },
+  "transaction__transaction_a": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix1",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 9,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "Transaction._call_hooks",
+     "kind": "arithmetic",
+     "tests_killed_alone": 9
+    }
+   ]
+  },
+  "transaction__transaction_b": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix1",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 1,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "Transaction.note",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "transaction__transaction_c": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix2",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 5,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "Transaction._prior_operation_failed",
+     "kind": "arithmetic",
+     "tests_killed_alone": 4
+    },
+    {
+     "function": "Transaction._remove_and_invalidate_after",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "transaction__transaction_d": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix1",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 1,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "Transaction.savepoint",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "transaction__transaction_e": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix1",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 7,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "Transaction.join",
+     "kind": "boolean",
+     "tests_killed_alone": 7
+    }
+   ]
+  },
+  "transaction__transaction_f": {
+   "package": "transaction",
+   "module": "transaction/_transaction.py",
+   "testfile": "transaction/tests/test__transaction.py",
+   "variant": "fix1",
+   "lines": 679,
+   "tests": 103,
+   "failing_at_start": 4,
+   "module_sha256": "85bcf0b641d69f1460502ed7aa7671224062adf1476f1a27dc423470e1e01b73",
+   "changes": [
+    {
+     "function": "text_or_warn",
+     "kind": "constant",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "transaction__manager_a": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix1",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 2,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "TransactionManager.run",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "transaction__manager_b": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix1",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 1,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "TransactionManager.attempts",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "transaction__manager_c": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix2",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 2,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "ThreadTransactionManager.run",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "TransactionManager.run",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "transaction__manager_d": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix1",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 3,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "TransactionManager.run",
+     "kind": "comparison",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "transaction__manager_e": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix1",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 2,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "TransactionManager.run",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "transaction__manager_f": {
+   "package": "transaction",
+   "module": "transaction/_manager.py",
+   "testfile": "transaction/tests/test__manager.py",
+   "variant": "fix1",
+   "lines": 318,
+   "tests": 64,
+   "failing_at_start": 1,
+   "module_sha256": "f7ea74fdb082f68abace2d19d175e25982bbda7b690ee54fb3a258a523f117ae",
+   "changes": [
+    {
+     "function": "TransactionManager.attempts",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "zict_lru_a": {
+   "package": "zict",
+   "module": "zict/lru.py",
+   "testfile": "zict/tests/test_lru.py",
+   "variant": "fix1",
+   "lines": 282,
+   "tests": 21,
+   "failing_at_start": 5,
+   "module_sha256": "3b42939e50f3879130c771d579799acfca46895e4ef17daad3c25548d8c0ff3d",
+   "changes": [
+    {
+     "function": "LRU.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 5
+    }
+   ]
+  },
+  "zict_lru_b": {
+   "package": "zict",
+   "module": "zict/lru.py",
+   "testfile": "zict/tests/test_lru.py",
+   "variant": "fix1",
+   "lines": 282,
+   "tests": 21,
+   "failing_at_start": 1,
+   "module_sha256": "3b42939e50f3879130c771d579799acfca46895e4ef17daad3c25548d8c0ff3d",
+   "changes": [
+    {
+     "function": "LRU.__setitem__",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "zict_lru_c": {
+   "package": "zict",
+   "module": "zict/lru.py",
+   "testfile": "zict/tests/test_lru.py",
+   "variant": "fix2",
+   "lines": 282,
+   "tests": 21,
+   "failing_at_start": 4,
+   "module_sha256": "3b42939e50f3879130c771d579799acfca46895e4ef17daad3c25548d8c0ff3d",
+   "changes": [
+    {
+     "function": "LRU.evict",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    },
+    {
+     "function": "LRU.evict_until_below_target",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "zict_buffer_a": {
+   "package": "zict",
+   "module": "zict/buffer.py",
+   "testfile": "zict/tests/test_buffer.py",
+   "variant": "fix1",
+   "lines": 292,
+   "tests": 22,
+   "failing_at_start": 4,
+   "module_sha256": "c2be3bbd566f85a2ecf98455aa5b3f5b3c79a9a208339657937b1e2f0f00c100",
+   "changes": [
+    {
+     "function": "Buffer.__contains__",
+     "kind": "boolean",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "zict_buffer_b": {
+   "package": "zict",
+   "module": "zict/buffer.py",
+   "testfile": "zict/tests/test_buffer.py",
+   "variant": "fix1",
+   "lines": 292,
+   "tests": 22,
+   "failing_at_start": 3,
+   "module_sha256": "c2be3bbd566f85a2ecf98455aa5b3f5b3c79a9a208339657937b1e2f0f00c100",
+   "changes": [
+    {
+     "function": "BufferValuesView.__contains__",
+     "kind": "comparison",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "zict_buffer_c": {
+   "package": "zict",
+   "module": "zict/buffer.py",
+   "testfile": "zict/tests/test_buffer.py",
+   "variant": "fix1",
+   "lines": 292,
+   "tests": 22,
+   "failing_at_start": 7,
+   "module_sha256": "c2be3bbd566f85a2ecf98455aa5b3f5b3c79a9a208339657937b1e2f0f00c100",
+   "changes": [
+    {
+     "function": "Buffer.__init__",
+     "kind": "boolean",
+     "tests_killed_alone": 7
+    }
+   ]
+  },
+  "zict_file_a": {
+   "package": "zict",
+   "module": "zict/file.py",
+   "testfile": "zict/tests/test_file.py",
+   "variant": "fix1",
+   "lines": 159,
+   "tests": 15,
+   "failing_at_start": 6,
+   "module_sha256": "3d7db74e4480d575f7891b6789ddf5273278a8029649ac9f26be9a3f2db4a4ed",
+   "changes": [
+    {
+     "function": "File.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 6
+    }
+   ]
+  },
+  "zict_file_b": {
+   "package": "zict",
+   "module": "zict/file.py",
+   "testfile": "zict/tests/test_file.py",
+   "variant": "fix1",
+   "lines": 159,
+   "tests": 15,
+   "failing_at_start": 1,
+   "module_sha256": "3d7db74e4480d575f7891b6789ddf5273278a8029649ac9f26be9a3f2db4a4ed",
+   "changes": [
+    {
+     "function": "File._unsafe_key",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "zict_file_c": {
+   "package": "zict",
+   "module": "zict/file.py",
+   "testfile": "zict/tests/test_file.py",
+   "variant": "fix1",
+   "lines": 159,
+   "tests": 15,
+   "failing_at_start": 1,
+   "module_sha256": "3d7db74e4480d575f7891b6789ddf5273278a8029649ac9f26be9a3f2db4a4ed",
+   "changes": [
+    {
+     "function": "File._safe_key",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "zict_sieve_a": {
+   "package": "zict",
+   "module": "zict/sieve.py",
+   "testfile": "zict/tests/test_sieve.py",
+   "variant": "fix1",
+   "lines": 134,
+   "tests": 272,
+   "failing_at_start": 67,
+   "module_sha256": "cc8b7d8232660c77c3c4db68fc81060cba778a6c64b15adf1c28d79bcddd917b",
+   "changes": [
+    {
+     "function": "Sieve.__setitem__",
+     "kind": "comparison",
+     "tests_killed_alone": 67
+    }
+   ]
+  },
+  "zict_sieve_b": {
+   "package": "zict",
+   "module": "zict/sieve.py",
+   "testfile": "zict/tests/test_sieve.py",
+   "variant": "fix1",
+   "lines": 134,
+   "tests": 272,
+   "failing_at_start": 67,
+   "module_sha256": "cc8b7d8232660c77c3c4db68fc81060cba778a6c64b15adf1c28d79bcddd917b",
+   "changes": [
+    {
+     "function": "Sieve._do_update",
+     "kind": "comparison",
+     "tests_killed_alone": 68
+    }
+   ]
+  },
+  "zict_cache_a": {
+   "package": "zict",
+   "module": "zict/cache.py",
+   "testfile": "zict/tests/test_cache.py",
+   "variant": "fix1",
+   "lines": 149,
+   "tests": 160,
+   "failing_at_start": 7,
+   "module_sha256": "8ee7900bd34e780aa9766dadeb21994c885570835bf6a4ed353d05d21e47ccef",
+   "changes": [
+    {
+     "function": "Cache.__getitem__",
+     "kind": "comparison",
+     "tests_killed_alone": 7
+    }
+   ]
+  }
+ }
+}

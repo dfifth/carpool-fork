@@ -1,0 +1,64 @@
+{
+ "label": "round 23 post hoc: descriptive only, nothing gated, chosen after the registered result; leads for a new sealed test, not results",
+ "recomputable_from_the_repository": {
+  "d2_by_group_new_sessions": {
+   "G": {
+    "carried": 20,
+    "corr_carried_avoided": 0.8082120085914047,
+    "mean_avoided_carried": 1.475,
+    "mean_avoided_other": 0.1,
+    "turns": 40
+   },
+   "G1": {
+    "carried": 6,
+    "corr_carried_avoided": 0.7667139735211852,
+    "mean_avoided_carried": 1.4583333333333333,
+    "mean_avoided_other": 0.017857142857142856,
+    "turns": 20
+   },
+   "G2": {
+    "carried": 14,
+    "corr_carried_avoided": 0.7889684472185851,
+    "mean_avoided_carried": 1.4821428571428572,
+    "mean_avoided_other": 0.2916666666666667,
+    "turns": 20
+   },
+   "H": {
+    "carried": 2,
+    "corr_carried_avoided": 0.004109592896973938,
+    "mean_avoided_carried": 0.75,
+    "mean_avoided_other": 0.7222222222222222,
+    "turns": 20
+   },
+   "all": {
+    "carried": 22,
+    "corr_carried_avoided": 0.35900426856687934,
+    "mean_avoided_carried": 1.4090909090909092,
+    "mean_avoided_other": 0.39473684210526316,
+    "turns": 60
+   }
+  },
+  "seed": 24024,
+  "session_noise_floor_one_run_per_task": {
+   "confirm3_batch_A": {
+    "draws": 4000,
+    "median": 0.045454545454545414,
+    "p90": 0.11764705882352933,
+    "runs_per_task": [
+     4
+    ],
+    "tasks": 24
+   },
+   "spread20_batch_D": {
+    "draws": 4000,
+    "median": 0.09523809523809523,
+    "p90": 0.22448979591836737,
+    "runs_per_task": [
+     2
+    ],
+    "tasks": 24
+   }
+  },
+  "session_tasks": 5
+ }
+}

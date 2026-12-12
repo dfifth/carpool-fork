@@ -1,0 +1,48 @@
+{
+ "by_sessions": {
+  "192": {
+   "half_width_mean_based_median_over_users": 1.042462295359333,
+   "half_width_median_based_median_over_users": 0.4281882571759468,
+   "share_of_users_under_0.20_mean_based": 0.0,
+   "share_of_users_under_0.20_median_based": 0.0
+  },
+  "24": {
+   "half_width_mean_based_median_over_users": 2.6682719139708015,
+   "half_width_median_based_median_over_users": 1.3149263871939918,
+   "share_of_users_under_0.20_mean_based": 0.0,
+   "share_of_users_under_0.20_median_based": 0.0
+  },
+  "384": {
+   "half_width_mean_based_median_over_users": 0.7377452737474999,
+   "half_width_median_based_median_over_users": 0.31387778456054294,
+   "share_of_users_under_0.20_mean_based": 0.0,
+   "share_of_users_under_0.20_median_based": 0.1
+  },
+  "48": {
+   "half_width_mean_based_median_over_users": 1.9801616527207573,
+   "half_width_median_based_median_over_users": 0.8889686835507445,
+   "share_of_users_under_0.20_mean_based": 0.0,
+   "share_of_users_under_0.20_median_based": 0.0
+  },
+  "96": {
+   "half_width_mean_based_median_over_users": 1.5127651624776661,
+   "half_width_median_based_median_over_users": 0.6281929876148414,
+   "share_of_users_under_0.20_mean_based": 0.0,
+   "share_of_users_under_0.20_median_based": 0.0
+  }
+ },
+ "cv_median": 4.157099093062931,
+ "sd_log_cost_median": 1.9015509241857331,
+ "sessions_for_log_half_width": {
+  "0.10": {
+   "median_over_users": 3914.0,
+   "p90_over_users": 6075.0
+  },
+  "0.20": {
+   "median_over_users": 979.0,
+   "p90_over_users": 1519.0
+  }
+ },
+ "sessions_per_user_median": 202.5,
+ "users": 20
+}

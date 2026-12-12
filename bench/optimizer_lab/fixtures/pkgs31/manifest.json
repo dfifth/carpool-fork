@@ -1,0 +1,910 @@
+{
+ "python": "3.13.18",
+ "seed_base": 31000100,
+ "packages": {
+  "glom": {
+   "version": "25.12.0",
+   "tree_hash": "d0cd23eebfc6da3da1a8cf7465d08ac494c25c56bbe09825d0592d2fccdba12b"
+  },
+  "pint": {
+   "version": "0.26.2",
+   "tree_hash": "e44848e9d0c4038080922048da308cafdbc0cb438d655cc01ac5c5f34cb29042"
+  },
+  "simplejson": {
+   "version": "4.3.0",
+   "tree_hash": "561eeb1fae3e2e3ed219471f246b94c50fedc2dc4628912c3fda4ae809e03272"
+  },
+  "toolz": {
+   "version": "1.2.0",
+   "tree_hash": "5c3c5dacdccaf4d55691af9e9176a4333ca75bf6cd3e514127e516ac5ea94af6"
+  }
+ },
+ "tasks": {
+  "glom_matching_a": {
+   "package": "glom",
+   "module": "glom/matching.py",
+   "testfile": "glom/test/test_match.py",
+   "variant": "fix1",
+   "lines": 1055,
+   "tests": 24,
+   "failing_at_start": 2,
+   "module_sha256": "ca5b1dd2527ee036b026ca5ac6b8ebccb079f8e91ce4376dbddb696da5bfc1b6",
+   "changes": [
+    {
+     "function": "_glom_match",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "glom_matching_b": {
+   "package": "glom",
+   "module": "glom/matching.py",
+   "testfile": "glom/test/test_match.py",
+   "variant": "fix1",
+   "lines": 1055,
+   "tests": 24,
+   "failing_at_start": 1,
+   "module_sha256": "ca5b1dd2527ee036b026ca5ac6b8ebccb079f8e91ce4376dbddb696da5bfc1b6",
+   "changes": [
+    {
+     "function": "_bool_child_repr",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "glom_matching_c": {
+   "package": "glom",
+   "module": "glom/matching.py",
+   "testfile": "glom/test/test_match.py",
+   "variant": "fix2",
+   "lines": 1055,
+   "tests": 24,
+   "failing_at_start": 3,
+   "module_sha256": "ca5b1dd2527ee036b026ca5ac6b8ebccb079f8e91ce4376dbddb696da5bfc1b6",
+   "changes": [
+    {
+     "function": "Required.__init__",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "Optional.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 3
+    }
+   ]
+  },
+  "glom_mutation_a": {
+   "package": "glom",
+   "module": "glom/mutation.py",
+   "testfile": "glom/test/test_mutation.py",
+   "variant": "fix1",
+   "lines": 375,
+   "tests": 20,
+   "failing_at_start": 5,
+   "module_sha256": "9e80443d6b1667c6a83f57dcec5b4a132376e595dcc8bbff59534ccd0dcb29e0",
+   "changes": [
+    {
+     "function": "Delete._del_one",
+     "kind": "comparison",
+     "tests_killed_alone": 5
+    }
+   ]
+  },
+  "glom_mutation_b": {
+   "package": "glom",
+   "module": "glom/mutation.py",
+   "testfile": "glom/test/test_mutation.py",
+   "variant": "fix1",
+   "lines": 375,
+   "tests": 20,
+   "failing_at_start": 4,
+   "module_sha256": "9e80443d6b1667c6a83f57dcec5b4a132376e595dcc8bbff59534ccd0dcb29e0",
+   "changes": [
+    {
+     "function": "Assign.glomit",
+     "kind": "arithmetic",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "glom_mutation_c": {
+   "package": "glom",
+   "module": "glom/mutation.py",
+   "testfile": "glom/test/test_mutation.py",
+   "variant": "fix2",
+   "lines": 375,
+   "tests": 20,
+   "failing_at_start": 7,
+   "module_sha256": "9e80443d6b1667c6a83f57dcec5b4a132376e595dcc8bbff59534ccd0dcb29e0",
+   "changes": [
+    {
+     "function": "_apply_for_each",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "Delete.__init__",
+     "kind": "constant",
+     "tests_killed_alone": 7
+    }
+   ]
+  },
+  "glom_streaming_a": {
+   "package": "glom",
+   "module": "glom/streaming.py",
+   "testfile": "glom/test/test_streaming.py",
+   "variant": "fix1",
+   "lines": 386,
+   "tests": 13,
+   "failing_at_start": 1,
+   "module_sha256": "8339fb5636e2aaffc75c208dff1094a4fca82cbaec779a4f11f331ca525ba823",
+   "changes": [
+    {
+     "function": "Iter.__repr__",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "glom_streaming_b": {
+   "package": "glom",
+   "module": "glom/streaming.py",
+   "testfile": "glom/test/test_streaming.py",
+   "variant": "fix1",
+   "lines": 386,
+   "tests": 13,
+   "failing_at_start": 6,
+   "module_sha256": "8339fb5636e2aaffc75c208dff1094a4fca82cbaec779a4f11f331ca525ba823",
+   "changes": [
+    {
+     "function": "Iter.__repr__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 6
+    }
+   ]
+  },
+  "glom_streaming_c": {
+   "package": "glom",
+   "module": "glom/streaming.py",
+   "testfile": "glom/test/test_streaming.py",
+   "variant": "fix1",
+   "lines": 386,
+   "tests": 13,
+   "failing_at_start": 5,
+   "module_sha256": "8339fb5636e2aaffc75c208dff1094a4fca82cbaec779a4f11f331ca525ba823",
+   "changes": [
+    {
+     "function": "Iter.__repr__",
+     "kind": "boolean",
+     "tests_killed_alone": 5
+    }
+   ]
+  },
+  "glom_reduction_a": {
+   "package": "glom",
+   "module": "glom/reduction.py",
+   "testfile": "glom/test/test_reduction.py",
+   "variant": "fix1",
+   "lines": 349,
+   "tests": 9,
+   "failing_at_start": 1,
+   "module_sha256": "30cd8e88b6c1215caf75fbfa4379470fa4f553312581e8db4fe08e2463b95560",
+   "changes": [
+    {
+     "function": "Fold.glomit",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "glom_reduction_b": {
+   "package": "glom",
+   "module": "glom/reduction.py",
+   "testfile": "glom/test/test_reduction.py",
+   "variant": "fix1",
+   "lines": 349,
+   "tests": 9,
+   "failing_at_start": 1,
+   "module_sha256": "30cd8e88b6c1215caf75fbfa4379470fa4f553312581e8db4fe08e2463b95560",
+   "changes": [
+    {
+     "function": "flatten",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "glom_reduction_c": {
+   "package": "glom",
+   "module": "glom/reduction.py",
+   "testfile": "glom/test/test_reduction.py",
+   "variant": "fix2",
+   "lines": 349,
+   "tests": 9,
+   "failing_at_start": 3,
+   "module_sha256": "30cd8e88b6c1215caf75fbfa4379470fa4f553312581e8db4fe08e2463b95560",
+   "changes": [
+    {
+     "function": "Flatten.__init__",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "Merge.__init__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_util_a": {
+   "package": "pint",
+   "module": "pint/util.py",
+   "testfile": "pint/testsuite/test_util.py",
+   "variant": "fix1",
+   "lines": 1197,
+   "tests": 54,
+   "failing_at_start": 1,
+   "module_sha256": "856f2e62de3c761bc54f2542abbb88446e5591c3ea025348550b53ca5b1e0ef9",
+   "changes": [
+    {
+     "function": "find_connected_nodes",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_util_b": {
+   "package": "pint",
+   "module": "pint/util.py",
+   "testfile": "pint/testsuite/test_util.py",
+   "variant": "fix1",
+   "lines": 1197,
+   "tests": 54,
+   "failing_at_start": 1,
+   "module_sha256": "856f2e62de3c761bc54f2542abbb88446e5591c3ea025348550b53ca5b1e0ef9",
+   "changes": [
+    {
+     "function": "ParserHelper.__eq__",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_util_c": {
+   "package": "pint",
+   "module": "pint/util.py",
+   "testfile": "pint/testsuite/test_util.py",
+   "variant": "fix2",
+   "lines": 1197,
+   "tests": 54,
+   "failing_at_start": 9,
+   "module_sha256": "856f2e62de3c761bc54f2542abbb88446e5591c3ea025348550b53ca5b1e0ef9",
+   "changes": [
+    {
+     "function": "UnitsContainer.__eq__",
+     "kind": "comparison",
+     "tests_killed_alone": 9
+    },
+    {
+     "function": "UnitsContainer.__mul__",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_pint_eval_a": {
+   "package": "pint",
+   "module": "pint/pint_eval.py",
+   "testfile": "pint/testsuite/test_pint_eval.py",
+   "variant": "fix1",
+   "lines": 611,
+   "tests": 149,
+   "failing_at_start": 26,
+   "module_sha256": "40135f7ce5ad02d7eda542fecfda0276771d2a725f7df4bff7a1737c88feac92",
+   "changes": [
+    {
+     "function": "uncertainty_tokenizer",
+     "kind": "comparison",
+     "tests_killed_alone": 26
+    }
+   ]
+  },
+  "pint_pint_eval_b": {
+   "package": "pint",
+   "module": "pint/pint_eval.py",
+   "testfile": "pint/testsuite/test_pint_eval.py",
+   "variant": "fix1",
+   "lines": 611,
+   "tests": 149,
+   "failing_at_start": 49,
+   "module_sha256": "40135f7ce5ad02d7eda542fecfda0276771d2a725f7df4bff7a1737c88feac92",
+   "changes": [
+    {
+     "function": "plain_tokenizer",
+     "kind": "boolean",
+     "tests_killed_alone": 49
+    }
+   ]
+  },
+  "pint_pint_eval_c": {
+   "package": "pint",
+   "module": "pint/pint_eval.py",
+   "testfile": "pint/testsuite/test_pint_eval.py",
+   "variant": "fix2",
+   "lines": 611,
+   "tests": 149,
+   "failing_at_start": 52,
+   "module_sha256": "40135f7ce5ad02d7eda542fecfda0276771d2a725f7df4bff7a1737c88feac92",
+   "changes": [
+    {
+     "function": "_build_eval_tree",
+     "kind": "constant",
+     "tests_killed_alone": 48
+    },
+    {
+     "function": "uncertainty_tokenizer._apply_e_notation",
+     "kind": "comparison",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "pint_objects_a": {
+   "package": "pint",
+   "module": "pint/facets/system/objects.py",
+   "testfile": "pint/testsuite/test_systems.py",
+   "variant": "fix1",
+   "lines": 213,
+   "tests": 20,
+   "failing_at_start": 2,
+   "module_sha256": "fd2282afbb4d364b4c87e1a37ff74bfb48a9b02d9a9f4cd4ea30eb851a692050",
+   "changes": [
+    {
+     "function": "System.from_definition",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "pint_objects_b": {
+   "package": "pint",
+   "module": "pint/facets/system/objects.py",
+   "testfile": "pint/testsuite/test_systems.py",
+   "variant": "fix1",
+   "lines": 213,
+   "tests": 20,
+   "failing_at_start": 1,
+   "module_sha256": "fd2282afbb4d364b4c87e1a37ff74bfb48a9b02d9a9f4cd4ea30eb851a692050",
+   "changes": [
+    {
+     "function": "System.__getattr__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_objects_c": {
+   "package": "pint",
+   "module": "pint/facets/system/objects.py",
+   "testfile": "pint/testsuite/test_systems.py",
+   "variant": "fix2",
+   "lines": 213,
+   "tests": 20,
+   "failing_at_start": 3,
+   "module_sha256": "fd2282afbb4d364b4c87e1a37ff74bfb48a9b02d9a9f4cd4ea30eb851a692050",
+   "changes": [
+    {
+     "function": "System.from_definition",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "System.__getattr__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_definitions_a": {
+   "package": "pint",
+   "module": "pint/facets/plain/definitions.py",
+   "testfile": "pint/testsuite/test_definitions.py",
+   "variant": "fix1",
+   "lines": 303,
+   "tests": 70,
+   "failing_at_start": 1,
+   "module_sha256": "ab4da0a65dca2caddfb257aa40496725f1751a364ce78b8eec4a3d8404d8d0f7",
+   "changes": [
+    {
+     "function": "UnitDefinition.__post_init__",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_definitions_b": {
+   "package": "pint",
+   "module": "pint/facets/plain/definitions.py",
+   "testfile": "pint/testsuite/test_definitions.py",
+   "variant": "fix1",
+   "lines": 303,
+   "tests": 70,
+   "failing_at_start": 1,
+   "module_sha256": "ab4da0a65dca2caddfb257aa40496725f1751a364ce78b8eec4a3d8404d8d0f7",
+   "changes": [
+    {
+     "function": "PrefixDefinition.symbol",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "pint_definitions_c": {
+   "package": "pint",
+   "module": "pint/facets/plain/definitions.py",
+   "testfile": "pint/testsuite/test_definitions.py",
+   "variant": "fix2",
+   "lines": 303,
+   "tests": 70,
+   "failing_at_start": 23,
+   "module_sha256": "ab4da0a65dca2caddfb257aa40496725f1751a364ce78b8eec4a3d8404d8d0f7",
+   "changes": [
+    {
+     "function": "UnitDefinition.symbol",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "AliasDefinition.__post_init__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 22
+    }
+   ]
+  },
+  "simplejson_encoder_a": {
+   "package": "simplejson",
+   "module": "simplejson/encoder.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix1",
+   "lines": 868,
+   "tests": 42,
+   "failing_at_start": 1,
+   "module_sha256": "b24bbc8c6e83065b4e63bd8ddb512181d11244c376270206912d07467d63ecac",
+   "changes": [
+    {
+     "function": "JSONEncoder.iterencode",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "simplejson_encoder_b": {
+   "package": "simplejson",
+   "module": "simplejson/encoder.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix1",
+   "lines": 868,
+   "tests": 42,
+   "failing_at_start": 1,
+   "module_sha256": "b24bbc8c6e83065b4e63bd8ddb512181d11244c376270206912d07467d63ecac",
+   "changes": [
+    {
+     "function": "JSONEncoder.encode",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "simplejson_encoder_c": {
+   "package": "simplejson",
+   "module": "simplejson/encoder.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix2",
+   "lines": 868,
+   "tests": 42,
+   "failing_at_start": 2,
+   "module_sha256": "b24bbc8c6e83065b4e63bd8ddb512181d11244c376270206912d07467d63ecac",
+   "changes": [
+    {
+     "function": "JSONEncoder.__init__",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "JSONEncoder.iterencode",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "simplejson___init___a": {
+   "package": "simplejson",
+   "module": "simplejson/__init__.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix1",
+   "lines": 572,
+   "tests": 42,
+   "failing_at_start": 14,
+   "module_sha256": "99dcd18904878085a0d79b05c063d1e7a7c8fbf918c0e45c9ca090c70875ce0f",
+   "changes": [
+    {
+     "function": "dumps",
+     "kind": "boolean",
+     "tests_killed_alone": 14
+    }
+   ]
+  },
+  "simplejson___init___b": {
+   "package": "simplejson",
+   "module": "simplejson/__init__.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix1",
+   "lines": 572,
+   "tests": 42,
+   "failing_at_start": 1,
+   "module_sha256": "99dcd18904878085a0d79b05c063d1e7a7c8fbf918c0e45c9ca090c70875ce0f",
+   "changes": [
+    {
+     "function": "dump",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "simplejson___init___c": {
+   "package": "simplejson",
+   "module": "simplejson/__init__.py",
+   "testfile": "simplejson/tests/test_dump.py",
+   "variant": "fix2",
+   "lines": 572,
+   "tests": 42,
+   "failing_at_start": 14,
+   "module_sha256": "99dcd18904878085a0d79b05c063d1e7a7c8fbf918c0e45c9ca090c70875ce0f",
+   "changes": [
+    {
+     "function": "dump",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "dumps",
+     "kind": "boolean",
+     "tests_killed_alone": 15
+    }
+   ]
+  },
+  "simplejson_errors_a": {
+   "package": "simplejson",
+   "module": "simplejson/errors.py",
+   "testfile": "simplejson/tests/test_errors.py",
+   "variant": "fix1",
+   "lines": 54,
+   "tests": 16,
+   "failing_at_start": 1,
+   "module_sha256": "6a837606c61897cc4dca9ab753b78f03486f4dbe8f8c21af171678f20b7f6e5a",
+   "changes": [
+    {
+     "function": "errmsg",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "simplejson_errors_b": {
+   "package": "simplejson",
+   "module": "simplejson/errors.py",
+   "testfile": "simplejson/tests/test_errors.py",
+   "variant": "fix1",
+   "lines": 54,
+   "tests": 16,
+   "failing_at_start": 2,
+   "module_sha256": "6a837606c61897cc4dca9ab753b78f03486f4dbe8f8c21af171678f20b7f6e5a",
+   "changes": [
+    {
+     "function": "linecol",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "simplejson_errors_c": {
+   "package": "simplejson",
+   "module": "simplejson/errors.py",
+   "testfile": "simplejson/tests/test_errors.py",
+   "variant": "fix2",
+   "lines": 54,
+   "tests": 16,
+   "failing_at_start": 3,
+   "module_sha256": "6a837606c61897cc4dca9ab753b78f03486f4dbe8f8c21af171678f20b7f6e5a",
+   "changes": [
+    {
+     "function": "linecol",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "errmsg",
+     "kind": "arithmetic",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "simplejson_tool_a": {
+   "package": "simplejson",
+   "module": "simplejson/tool.py",
+   "testfile": "simplejson/tests/test_tool.py",
+   "variant": "fix1",
+   "lines": 42,
+   "tests": 5,
+   "failing_at_start": 2,
+   "module_sha256": "dd79f4a368fb3b8caf50a5ab62a9452bb1ed8f5d8bf60c3dd48be5ed3cb182ac",
+   "changes": [
+    {
+     "function": "main",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "simplejson_tool_b": {
+   "package": "simplejson",
+   "module": "simplejson/tool.py",
+   "testfile": "simplejson/tests/test_tool.py",
+   "variant": "fix1",
+   "lines": 42,
+   "tests": 5,
+   "failing_at_start": 2,
+   "module_sha256": "dd79f4a368fb3b8caf50a5ab62a9452bb1ed8f5d8bf60c3dd48be5ed3cb182ac",
+   "changes": [
+    {
+     "function": "main",
+     "kind": "comparison",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "simplejson_decoder_a": {
+   "package": "simplejson",
+   "module": "simplejson/decoder.py",
+   "testfile": "simplejson/tests/test_decode.py",
+   "variant": "fix1",
+   "lines": 431,
+   "tests": 27,
+   "failing_at_start": 1,
+   "module_sha256": "ff54568b8c5c70dc091f7f561ef52c512c1c0ed10949e738561057a3b0668bac",
+   "changes": [
+    {
+     "function": "JSONDecoder.raw_decode",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz_itertoolz_a": {
+   "package": "toolz",
+   "module": "toolz/itertoolz.py",
+   "testfile": "toolz/tests/test_itertoolz.py",
+   "variant": "fix1",
+   "lines": 1063,
+   "tests": 51,
+   "failing_at_start": 1,
+   "module_sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6",
+   "changes": [
+    {
+     "function": "diff",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz_itertoolz_b": {
+   "package": "toolz",
+   "module": "toolz/itertoolz.py",
+   "testfile": "toolz/tests/test_itertoolz.py",
+   "variant": "fix1",
+   "lines": 1063,
+   "tests": 51,
+   "failing_at_start": 1,
+   "module_sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6",
+   "changes": [
+    {
+     "function": "frequencies",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz_itertoolz_c": {
+   "package": "toolz",
+   "module": "toolz/itertoolz.py",
+   "testfile": "toolz/tests/test_itertoolz.py",
+   "variant": "fix2",
+   "lines": 1063,
+   "tests": 51,
+   "failing_at_start": 2,
+   "module_sha256": "93e4d79bc7c6d68250657846454303ba95c0694c9ef165cb7a8e0bdf150711c6",
+   "changes": [
+    {
+     "function": "_merge_sorted_binary",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "get",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz_dicttoolz_a": {
+   "package": "toolz",
+   "module": "toolz/dicttoolz.py",
+   "testfile": "toolz/tests/test_dicttoolz.py",
+   "variant": "fix1",
+   "lines": 340,
+   "tests": 51,
+   "failing_at_start": 6,
+   "module_sha256": "b04f3094634b7b385d9a446a07681073149bc1b3baf9cfb84956d8fb2163ba81",
+   "changes": [
+    {
+     "function": "merge_with",
+     "kind": "comparison",
+     "tests_killed_alone": 6
+    }
+   ]
+  },
+  "toolz_dicttoolz_b": {
+   "package": "toolz",
+   "module": "toolz/dicttoolz.py",
+   "testfile": "toolz/tests/test_dicttoolz.py",
+   "variant": "fix1",
+   "lines": 340,
+   "tests": 51,
+   "failing_at_start": 2,
+   "module_sha256": "b04f3094634b7b385d9a446a07681073149bc1b3baf9cfb84956d8fb2163ba81",
+   "changes": [
+    {
+     "function": "merge",
+     "kind": "boolean",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "toolz_dicttoolz_c": {
+   "package": "toolz",
+   "module": "toolz/dicttoolz.py",
+   "testfile": "toolz/tests/test_dicttoolz.py",
+   "variant": "fix2",
+   "lines": 340,
+   "tests": 51,
+   "failing_at_start": 5,
+   "module_sha256": "b04f3094634b7b385d9a446a07681073149bc1b3baf9cfb84956d8fb2163ba81",
+   "changes": [
+    {
+     "function": "_get_factory",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "merge_with",
+     "kind": "constant",
+     "tests_killed_alone": 4
+    }
+   ]
+  },
+  "toolz_functoolz_a": {
+   "package": "toolz",
+   "module": "toolz/functoolz.py",
+   "testfile": "toolz/tests/test_functoolz.py",
+   "variant": "fix1",
+   "lines": 1142,
+   "tests": 39,
+   "failing_at_start": 1,
+   "module_sha256": "029b6879a9f4256e4c97a83619fa0953f3f6aaefcc738175150ac6c685e3cf66",
+   "changes": [
+    {
+     "function": "thread_last.evalform_back",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz_functoolz_b": {
+   "package": "toolz",
+   "module": "toolz/functoolz.py",
+   "testfile": "toolz/tests/test_functoolz.py",
+   "variant": "fix1",
+   "lines": 1142,
+   "tests": 39,
+   "failing_at_start": 2,
+   "module_sha256": "029b6879a9f4256e4c97a83619fa0953f3f6aaefcc738175150ac6c685e3cf66",
+   "changes": [
+    {
+     "function": "Compose.__signature__",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    }
+   ]
+  },
+  "toolz_functoolz_c": {
+   "package": "toolz",
+   "module": "toolz/functoolz.py",
+   "testfile": "toolz/tests/test_functoolz.py",
+   "variant": "fix2",
+   "lines": 1142,
+   "tests": 39,
+   "failing_at_start": 2,
+   "module_sha256": "029b6879a9f4256e4c97a83619fa0953f3f6aaefcc738175150ac6c685e3cf66",
+   "changes": [
+    {
+     "function": "curry.__eq__",
+     "kind": "boolean",
+     "tests_killed_alone": 1
+    },
+    {
+     "function": "apply",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz__signatures_a": {
+   "package": "toolz",
+   "module": "toolz/_signatures.py",
+   "testfile": "toolz/tests/test_inspect_args.py",
+   "variant": "fix1",
+   "lines": 788,
+   "tests": 17,
+   "failing_at_start": 1,
+   "module_sha256": "3e64c279860119baa807cade3940daa1e9bd8e121de29f626b7116f869807061",
+   "changes": [
+    {
+     "function": "check_arity",
+     "kind": "comparison",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz__signatures_b": {
+   "package": "toolz",
+   "module": "toolz/_signatures.py",
+   "testfile": "toolz/tests/test_inspect_args.py",
+   "variant": "fix1",
+   "lines": 788,
+   "tests": 17,
+   "failing_at_start": 1,
+   "module_sha256": "3e64c279860119baa807cade3940daa1e9bd8e121de29f626b7116f869807061",
+   "changes": [
+    {
+     "function": "check_partial",
+     "kind": "arithmetic",
+     "tests_killed_alone": 1
+    }
+   ]
+  },
+  "toolz__signatures_c": {
+   "package": "toolz",
+   "module": "toolz/_signatures.py",
+   "testfile": "toolz/tests/test_inspect_args.py",
+   "variant": "fix2",
+   "lines": 788,
+   "tests": 17,
+   "failing_at_start": 3,
+   "module_sha256": "3e64c279860119baa807cade3940daa1e9bd8e121de29f626b7116f869807061",
+   "changes": [
+    {
+     "function": "num_pos_args",
+     "kind": "constant",
+     "tests_killed_alone": 2
+    },
+    {
+     "function": "_num_required_args",
+     "kind": "constant",
+     "tests_killed_alone": 1
+    }
+   ]
+  }
+ }
+}

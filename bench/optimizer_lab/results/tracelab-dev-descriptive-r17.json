@@ -1,0 +1,72 @@
+{
+  "tasks_dropped_with_zero_tokens": 17,
+  "data": "TraceLab v0.0.2 rounds table, Claude Code rows, development half (users with an even sha256 of the pseudonymous id)",
+  "file_sha256": "cb8c2b1d23307090c8057c747f955663bacde16a49f84a3c5071a1e2e96a7ab8",
+  "licence": "CC BY 4.0",
+  "task_definition": "a call that carries a user message plus the calls after it until the next such call; calls before the first user message dropped",
+  "claude_users_total": 46,
+  "dev_users": 20,
+  "dev_sessions": 2004,
+  "dev_tasks": 15673,
+  "calls_per_task": {
+    "10": 1.0,
+    "25": 1.0,
+    "50": 2.0,
+    "75": 6.0,
+    "90": 16.0,
+    "99": 98.0,
+    "mean": 7.930772666368915,
+    "share_one_call": 0.32865437376379764
+  },
+  "total_tokens_per_task": {
+    "10": 92391.2,
+    "25": 208520.0,
+    "50": 605042.0,
+    "75": 1458173.0,
+    "90": 3789003.000000004,
+    "99": 18722474.160000008
+  },
+  "sd_log_total_per_task": 1.4367869582625095,
+  "cache_read_share_of_total": 0.966923292434862,
+  "output_share_of_total": 0.0035133696057411327,
+  "r2_log_total_on_log_calls": 0.4645828953448204,
+  "users_with_20_tasks": 19,
+  "within_user_cv_calls": {
+    "median": 1.5798898146836555,
+    "p90": 2.014533829220421
+  },
+  "within_user_cv_total": {
+    "median": 1.7681519068024532,
+    "p90": 2.9602655077371725
+  },
+  "first_task_calls": {
+    "mean": 25.8817907444668,
+    "median": 10.0
+  },
+  "later_task_calls": {
+    "mean": 5.323054439166971,
+    "median": 2.0
+  },
+  "tasks_per_session": {
+    "10": 1.0,
+    "50": 1.0,
+    "90": 10.0
+  },
+  "history_median_task_error": {
+    "calls": {
+      "median": 0.6,
+      "p90": 2.0,
+      "n": 15578
+    },
+    "total": {
+      "median": 0.6811192784354927,
+      "p90": 3.441901047176941,
+      "n": 15578
+    }
+  },
+  "history_mean_session_error_for_sessions_with_5plus_tasks": {
+    "median": 0.9111530759418827,
+    "p90": 9.676252675380418,
+    "n": 318
+  }
+}

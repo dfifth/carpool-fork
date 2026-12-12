@@ -1,0 +1,152 @@
+{
+ "label": "round 22 post hoc diagnostics (descriptive only; nothing registered, nothing gated; no estimator was changed; the line is fitted on the seen batches A to D, but it was chosen after E1, E2 and F had been scored)",
+ "recomputable_from_the_repository": {
+  "K5_a0_b1_on_new_sessions": {
+   "E1": {
+    "abs_median": 0.10202763786646007,
+    "abs_p90": 0.147604967474867,
+    "n_sessions": 4,
+    "signed_median": -0.07511360598770384
+   },
+   "E2": {
+    "abs_median": 0.11599511599511603,
+    "abs_p90": 0.12756808408982323,
+    "n_sessions": 4,
+    "signed_median": -0.11599511599511603
+   },
+   "F": {
+    "abs_median": 0.08537855124200505,
+    "abs_p90": 0.13572984749455336,
+    "n_sessions": 4,
+    "signed_median": -0.03642154826201355
+   }
+  },
+  "avoided_calls_by_carried_edit_new_E1_E2_F": {
+   "no_carried_edit": {
+    "mean_avoided_calls": 0.4051724137931034,
+    "turns": 29
+   },
+   "one_or_more_carried_edits": {
+    "mean_avoided_calls": 1.2983870967741935,
+    "turns": 31
+   }
+  },
+  "avoided_calls_by_carried_edit_seen_A_to_D": {
+   "no_carried_edit": {
+    "mean_avoided_calls": -0.5576923076923077,
+    "turns": 26
+   },
+   "one_or_more_carried_edits": {
+    "mean_avoided_calls": 1.2962962962962963,
+    "turns": 54
+   }
+  },
+  "indicator_applied_to_new_sessions": {
+   "E1": {
+    "abs_median": 0.0601689408706953,
+    "abs_p90": 0.1468795584466785,
+    "n_sessions": 4,
+    "signed_median": -0.006603502727533794
+   },
+   "E2": {
+    "abs_median": 0.08856682769726254,
+    "abs_p90": 0.11794871794871797,
+    "n_sessions": 4,
+    "signed_median": -0.08856682769726254
+   },
+   "F": {
+    "abs_median": 0.09269450917524696,
+    "abs_p90": 0.12791898652465108,
+    "n_sessions": 4,
+    "signed_median": -0.03642154826201355
+   }
+  },
+  "indicator_applied_to_seen_sessions": {
+   "A": {
+    "abs_median": 0.039664039664039696,
+    "abs_p90": 0.15932030932030938,
+    "n_sessions": 4,
+    "signed_median": -0.021484688151354847
+   },
+   "B": {
+    "abs_median": 0.03409758965314519,
+    "abs_p90": 0.09349624538627982,
+    "n_sessions": 4,
+    "signed_median": -0.028806584362139953
+   },
+   "C": {
+    "abs_median": 0.04526748971193417,
+    "abs_p90": 0.10239033359600742,
+    "n_sessions": 4,
+    "signed_median": -0.040706034012593595
+   },
+   "D": {
+    "abs_median": 0.10353613875069101,
+    "abs_p90": 0.14502727906361915,
+    "n_sessions": 4,
+    "signed_median": 0.10353613875069101
+   }
+  },
+  "indicator_constant_fitted_on_seen_A_to_D": 1.2962962962962963,
+  "line_fitted_on_new_E1_E2_F_for_reference": {
+   "a": 0.4051724137931034,
+   "b": 0.89321468298109,
+   "n_turns": 60
+  },
+  "line_fitted_on_seen_A_to_D": {
+   "a": -0.5576923076923075,
+   "b": 1.853988603988603,
+   "n_turns": 80
+  },
+  "line_from_seen_applied_to_new_sessions": {
+   "E1": {
+    "abs_median": 0.0628808007085161,
+    "abs_p90": 0.1260565655953001,
+    "n_sessions": 4,
+    "signed_median": -0.006603502727533794
+   },
+   "E2": {
+    "abs_median": 0.15053263966307445,
+    "abs_p90": 0.24092702169625238,
+    "n_sessions": 4,
+    "signed_median": -0.15053263966307445
+   },
+   "F": {
+    "abs_median": 0.10563516067011525,
+    "abs_p90": 0.15837144455145868,
+    "n_sessions": 4,
+    "signed_median": -0.1020687524634345
+   }
+  },
+  "line_from_seen_applied_to_seen_sessions": {
+   "A": {
+    "abs_median": 0.07741486908153583,
+    "abs_p90": 0.17231379731379737,
+    "n_sessions": 4,
+    "signed_median": -0.039664039664039696
+   },
+   "B": {
+    "abs_median": 0.03409758965314519,
+    "abs_p90": 0.09349624538627982,
+    "n_sessions": 4,
+    "signed_median": -0.028806584362139953
+   },
+   "C": {
+    "abs_median": 0.08606952105770077,
+    "abs_p90": 0.1574312525607065,
+    "n_sessions": 4,
+    "signed_median": -0.04526748971193417
+   },
+   "D": {
+    "abs_median": 0.03722050074962924,
+    "abs_p90": 0.09110375288181921,
+    "n_sessions": 4,
+    "signed_median": 0.026671364066420122
+   }
+  },
+  "mean_avoided_calls_per_turn": {
+   "new_E1_E2_F": 0.8666666666666667,
+   "seen_A_to_D": 0.69375
+  }
+ }
+}

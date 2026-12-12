@@ -1,0 +1,151 @@
+{
+ "label": "development probe of round 20: six fresh one-task runs on tasks outside the batch; aggregates per run, no text",
+ "fixture": "spread20",
+ "model": "claude-sonnet-5-5",
+ "rows": [
+  {
+   "kind": "fresh",
+   "task": "ipaddress_c",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 21,
+   "inp": 42,
+   "cw": 64337,
+   "cr": 2035802,
+   "out": 7890,
+   "ctx1": 72194,
+   "cw1": 24173,
+   "ctx2": 84973,
+   "cw2": 12781,
+   "ctx_last": 112360,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "kind": "fresh",
+   "task": "statistics_c",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 16,
+   "inp": 32,
+   "cw": 61707,
+   "cr": 1508806,
+   "out": 6262,
+   "ctx1": 72177,
+   "cw1": 24156,
+   "ctx2": 84785,
+   "cw2": 12610,
+   "ctx_last": 109730,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "kind": "fresh",
+   "task": "statistics_a",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 6,
+   "inp": 12,
+   "cw": 40759,
+   "cr": 466022,
+   "out": 1066,
+   "ctx1": 72185,
+   "cw1": 24164,
+   "ctx2": 85174,
+   "cw2": 12991,
+   "ctx_last": 88782,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "kind": "fresh",
+   "task": "ipaddress_b",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 10,
+   "inp": 20,
+   "cw": 44876,
+   "cr": 831245,
+   "out": 2041,
+   "ctx1": 72187,
+   "cw1": 24166,
+   "ctx2": 85427,
+   "cw2": 13242,
+   "ctx_last": 92899,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "kind": "fresh",
+   "task": "statistics_b",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 12,
+   "inp": 24,
+   "cw": 49699,
+   "cr": 1026810,
+   "out": 4462,
+   "ctx1": 72176,
+   "cw1": 24155,
+   "ctx2": 85211,
+   "cw2": 13037,
+   "ctx_last": 97722,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  },
+  {
+   "kind": "fresh",
+   "task": "ipaddress_a",
+   "label": "p1",
+   "session": null,
+   "pos": null,
+   "accepted": true,
+   "continues": 0,
+   "k": 4,
+   "inp": 8,
+   "cw": 41502,
+   "cr": 294642,
+   "out": 1188,
+   "ctx1": 72184,
+   "cw1": 24163,
+   "ctx2": 86489,
+   "cw2": 14307,
+   "ctx_last": 89525,
+   "misses": 0,
+   "gap_max": 2,
+   "models": [
+    "claude-sonnet-5-5"
+   ]
+  }
+ ]
+}

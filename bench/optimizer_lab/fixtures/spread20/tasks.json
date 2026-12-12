@@ -1,0 +1,146 @@
+{
+ "ipaddress_a": {
+  "issue": "The ipaddress module (solution.py, 2445 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ipaddress",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "ipaddress_b": {
+  "issue": "The ipaddress module (solution.py, 2445 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ipaddress",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "ipaddress_c": {
+  "issue": "The ipaddress module (solution.py, 2445 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ipaddress",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "ipaddress_d": {
+  "issue": "The ipaddress module (solution.py, 2445 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ipaddress",
+  "kind": "fix",
+  "variant": "fix8"
+ },
+ "statistics_a": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "statistics_b": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "statistics_c": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix4"
+ },
+ "statistics_d": {
+  "issue": "The statistics module (solution.py, 1813 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "statistics",
+  "kind": "fix",
+  "variant": "fix8"
+ },
+ "calendar_a": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "calendar_b": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "calendar_c": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "calendar_d": {
+  "issue": "The calendar module (solution.py, 814 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "calendar",
+  "kind": "fix",
+  "variant": "fix8"
+ },
+ "difflib_a": {
+  "issue": "The difflib module (solution.py, 2059 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "difflib",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "difflib_b": {
+  "issue": "The difflib module (solution.py, 2059 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "difflib",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "difflib_c": {
+  "issue": "The difflib module (solution.py, 2059 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "difflib",
+  "kind": "fix",
+  "variant": "fix4"
+ },
+ "difflib_d": {
+  "issue": "The difflib module (solution.py, 2059 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "difflib",
+  "kind": "fix",
+  "variant": "fix8"
+ },
+ "fractions_a": {
+  "issue": "The fractions module (solution.py, 1044 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fractions",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "fractions_b": {
+  "issue": "The fractions module (solution.py, 1044 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fractions",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "fractions_c": {
+  "issue": "The fractions module (solution.py, 1044 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fractions",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "fractions_d": {
+  "issue": "The fractions module (solution.py, 1044 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "fractions",
+  "kind": "fix",
+  "variant": "fix4"
+ },
+ "ntpath_a": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "ntpath_b": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "ntpath_c": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "ntpath_d": {
+  "issue": "The ntpath module (solution.py, 890 lines) returns wrong results for some inputs, and tests fail.",
+  "function": "ntpath",
+  "kind": "fix",
+  "variant": "fix4"
+ }
+}

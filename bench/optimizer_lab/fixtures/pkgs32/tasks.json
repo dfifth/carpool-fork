@@ -1,0 +1,386 @@
+{
+ "parsimonious_expressions_a": {
+  "issue": "The parsimonious.expressions module of the parsimonious package (477 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/expressions.py",
+  "testfile": "parsimonious/tests/test_expressions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_expressions_b": {
+  "issue": "The parsimonious.expressions module of the parsimonious package (477 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/expressions.py",
+  "testfile": "parsimonious/tests/test_expressions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_expressions_c": {
+  "issue": "The parsimonious.expressions module of the parsimonious package (477 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/expressions.py",
+  "testfile": "parsimonious/tests/test_expressions.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "parsimonious_expressions_d": {
+  "issue": "The parsimonious.expressions module of the parsimonious package (477 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/expressions.py",
+  "testfile": "parsimonious/tests/test_expressions.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_grammar_a": {
+  "issue": "The parsimonious.grammar module of the parsimonious package (520 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/grammar.py",
+  "testfile": "parsimonious/tests/test_grammar.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_grammar_b": {
+  "issue": "The parsimonious.grammar module of the parsimonious package (520 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/grammar.py",
+  "testfile": "parsimonious/tests/test_grammar.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_grammar_c": {
+  "issue": "The parsimonious.grammar module of the parsimonious package (520 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/grammar.py",
+  "testfile": "parsimonious/tests/test_grammar.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "parsimonious_grammar_d": {
+  "issue": "The parsimonious.grammar module of the parsimonious package (520 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/grammar.py",
+  "testfile": "parsimonious/tests/test_grammar.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_nodes_a": {
+  "issue": "The parsimonious.nodes module of the parsimonious package (326 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/nodes.py",
+  "testfile": "parsimonious/tests/test_nodes.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_nodes_b": {
+  "issue": "The parsimonious.nodes module of the parsimonious package (326 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/nodes.py",
+  "testfile": "parsimonious/tests/test_nodes.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "parsimonious_nodes_c": {
+  "issue": "The parsimonious.nodes module of the parsimonious package (326 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/nodes.py",
+  "testfile": "parsimonious/tests/test_nodes.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "parsimonious_nodes_d": {
+  "issue": "The parsimonious.nodes module of the parsimonious package (326 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "parsimonious",
+  "module": "parsimonious/nodes.py",
+  "testfile": "parsimonious/tests/test_nodes.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_checker_a": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_checker_b": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_checker_c": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pyflakes_checker_d": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_checker_e": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_checker_f": {
+  "issue": "The pyflakes.checker module of the pyflakes package (2286 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/checker.py",
+  "testfile": "pyflakes/test/test_other.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pyflakes_api_a": {
+  "issue": "The pyflakes.api module of the pyflakes package (186 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/api.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_api_b": {
+  "issue": "The pyflakes.api module of the pyflakes package (186 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/api.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_api_c": {
+  "issue": "The pyflakes.api module of the pyflakes package (186 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/api.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "pyflakes_api_d": {
+  "issue": "The pyflakes.api module of the pyflakes package (186 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/api.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_reporter_a": {
+  "issue": "The pyflakes.reporter module of the pyflakes package (93 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/reporter.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "pyflakes_reporter_b": {
+  "issue": "The pyflakes.reporter module of the pyflakes package (93 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "pyflakes",
+  "module": "pyflakes/reporter.py",
+  "testfile": "pyflakes/test/test_api.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__transaction_a": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__transaction_b": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__transaction_c": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "transaction__transaction_d": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__transaction_e": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__transaction_f": {
+  "issue": "The transaction._transaction module of the transaction package (679 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_transaction.py",
+  "testfile": "transaction/tests/test__transaction.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__manager_a": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__manager_b": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__manager_c": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "transaction__manager_d": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__manager_e": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "transaction__manager_f": {
+  "issue": "The transaction._manager module of the transaction package (318 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "transaction",
+  "module": "transaction/_manager.py",
+  "testfile": "transaction/tests/test__manager.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_lru_a": {
+  "issue": "The zict.lru module of the zict package (282 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/lru.py",
+  "testfile": "zict/tests/test_lru.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_lru_b": {
+  "issue": "The zict.lru module of the zict package (282 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/lru.py",
+  "testfile": "zict/tests/test_lru.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_lru_c": {
+  "issue": "The zict.lru module of the zict package (282 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/lru.py",
+  "testfile": "zict/tests/test_lru.py",
+  "kind": "fix",
+  "variant": "fix2"
+ },
+ "zict_buffer_a": {
+  "issue": "The zict.buffer module of the zict package (292 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/buffer.py",
+  "testfile": "zict/tests/test_buffer.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_buffer_b": {
+  "issue": "The zict.buffer module of the zict package (292 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/buffer.py",
+  "testfile": "zict/tests/test_buffer.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_buffer_c": {
+  "issue": "The zict.buffer module of the zict package (292 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/buffer.py",
+  "testfile": "zict/tests/test_buffer.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_file_a": {
+  "issue": "The zict.file module of the zict package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/file.py",
+  "testfile": "zict/tests/test_file.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_file_b": {
+  "issue": "The zict.file module of the zict package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/file.py",
+  "testfile": "zict/tests/test_file.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_file_c": {
+  "issue": "The zict.file module of the zict package (159 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/file.py",
+  "testfile": "zict/tests/test_file.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_sieve_a": {
+  "issue": "The zict.sieve module of the zict package (134 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/sieve.py",
+  "testfile": "zict/tests/test_sieve.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_sieve_b": {
+  "issue": "The zict.sieve module of the zict package (134 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/sieve.py",
+  "testfile": "zict/tests/test_sieve.py",
+  "kind": "fix",
+  "variant": "fix1"
+ },
+ "zict_cache_a": {
+  "issue": "The zict.cache module of the zict package (149 lines) returns wrong results for some inputs, and its tests fail.",
+  "package": "zict",
+  "module": "zict/cache.py",
+  "testfile": "zict/tests/test_cache.py",
+  "kind": "fix",
+  "variant": "fix1"
+ }
+}

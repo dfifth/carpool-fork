@@ -24,7 +24,9 @@ Changelog = "https://github.com/nmayp/carpool/blob/main/CHANGELOG.md"
 anthropic = ["anthropic"]
 litellm = ["litellm"]
 card = ["Pillow>=10.1"]
-dev = ["pytest", "Pillow>=10.1", "numpy", "requests"]  # numpy and requests: the optimizer-lab tests
+dev = ["pytest", "Pillow>=10.1", "numpy", "requests", "scipy", "pandas"]  # numpy, requests, scipy, pandas: the optimizer-lab tests
+# the packages the optimizer-lab fixtures pkgs25 to pkgs32 were cut from, at the recorded versions (Python 3.13)
+study = ["joblib==1.6.0", "jsonschema==4.26.0", "mpmath==1.3.0", "einops==0.8.2", "jeepney==0.9.0", "networkx==3.7", "referencing==0.37.0", "glom==25.12.0", "pint==0.26.2", "simplejson==4.3.0", "toolz==1.2.0", "parsimonious==0.11.0", "pyflakes==4.1.0", "transaction==5.1", "zict==3.0.0"]
 
 [project.scripts]
 carpool = "carpool.cli:main"

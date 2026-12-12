@@ -1,0 +1,98 @@
+{
+ "lcm_r3": {
+  "issue": "lcm(0, 0) should return 0 instead of raising. (the function is in solution.py, which has 281 lines)",
+  "function": "lcm"
+ },
+ "transpose_r3": {
+  "issue": "transpose of a 2x3 matrix should be a 3x2 matrix. (the function is in solution.py, which has 266 lines)",
+  "function": "transpose"
+ },
+ "snake_to_camel_r3": {
+  "issue": "snake_to_camel('make_it_so') should return 'makeItSo'. (the function is in solution.py, which has 268 lines)",
+  "function": "snake_to_camel"
+ },
+ "most_common_r3": {
+  "issue": "most_common should return the first item to reach the top count when several tie. (the function is in solution.py, which has 271 lines)",
+  "function": "most_common"
+ },
+ "is_anagram_r3": {
+  "issue": "is_anagram('Listen', 'Silent') should be True (ignore case and spaces). (the function is in solution.py, which has 280 lines)",
+  "function": "is_anagram"
+ },
+ "digit_sum_r3": {
+  "issue": "digit_sum(-123) should return 6. (the function is in solution.py, which has 287 lines)",
+  "function": "digit_sum"
+ },
+ "truncate_r3": {
+  "issue": "truncate('hello world', 8) should return 'hello...' (8 characters in total). (the function is in solution.py, which has 280 lines)",
+  "function": "truncate"
+ },
+ "moving_average_r3": {
+  "issue": "moving_average([1, 2, 3, 4], 2) should return [1.5, 2.5, 3.5]. (the function is in solution.py, which has 279 lines)",
+  "function": "moving_average"
+ },
+ "common_items_r3": {
+  "issue": "common_items should list each shared item once, in the order of the first list. (the function is in solution.py, which has 281 lines)",
+  "function": "common_items"
+ },
+ "to_binary_r3": {
+  "issue": "to_binary(0) should return '0'. (the function is in solution.py, which has 278 lines)",
+  "function": "to_binary"
+ },
+ "percent_r3": {
+  "issue": "percent(1, 3) should return 33.3, and percent(5, 0) should return 0.0. (the function is in solution.py, which has 282 lines)",
+  "function": "percent"
+ },
+ "is_sorted_r3": {
+  "issue": "is_sorted([1, 2, 2, 3]) should be True. (the function is in solution.py, which has 282 lines)",
+  "function": "is_sorted"
+ },
+ "strip_prefix_r3": {
+  "issue": "strip_prefix('aab', 'a') should return 'ab': only one copy of the prefix is removed. (the function is in solution.py, which has 277 lines)",
+  "function": "strip_prefix"
+ },
+ "range_sum_r3": {
+  "issue": "range_sum(1, 4) should return 10 (both ends are included). (the function is in solution.py, which has 286 lines)",
+  "function": "range_sum"
+ },
+ "last_word_r3": {
+  "issue": "last_word('hello world  ') should return 'world'. (the function is in solution.py, which has 273 lines)",
+  "function": "last_word"
+ },
+ "invert_dict_r3": {
+  "issue": "invert_dict({'a': 1, 'b': 1}) should return {1: ['a', 'b']}; keys with equal values must all be kept. (the function is in solution.py, which has 273 lines)",
+  "function": "invert_dict"
+ },
+ "round_half_up_r3": {
+  "issue": "round_half_up(2.5) should return 3. (the function is in solution.py, which has 278 lines)",
+  "function": "round_half_up"
+ },
+ "interleave_r3": {
+  "issue": "interleave([1, 2, 3], [9]) should return [1, 9, 2, 3]. (the function is in solution.py, which has 281 lines)",
+  "function": "interleave"
+ },
+ "first_unique_char_r3": {
+  "issue": "first_unique_char('swiss') should return 'w'. (the function is in solution.py, which has 289 lines)",
+  "function": "first_unique_char"
+ },
+ "wrap_index_r3": {
+  "issue": "wrap_index(-4, 4) should return 0, not 4. (the function is in solution.py, which has 293 lines)",
+  "function": "wrap_index"
+ },
+ "normalize_scores_r3": {
+  "issue": "normalize_scores([2, 4, 6]) should return [0.0, 0.5, 1.0]. (the function is in solution.py, which has 280 lines)",
+  "function": "normalize_scores"
+ },
+ "parse_int_list_r3": {
+  "issue": "parse_int_list('1, 2,, 3') should return [1, 2, 3] and parse_int_list('') should return []. (the function is in solution.py, which has 269 lines)",
+  "function": "parse_int_list"
+ },
+ "is_balanced_r3": {
+  "issue": "is_balanced('([)]') should be False: brackets must close in the right order. (the function is in solution.py, which has 271 lines)",
+  "function": "is_balanced"
+ },
+ "compress_r3": {
+  "issue": "compress('aaabcc') should return 'a3b1c2'. (the function is in solution.py, which has 280 lines)",
+  "function": "compress"
+ }
+}

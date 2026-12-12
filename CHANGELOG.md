@@ -4,6 +4,19 @@ Changelog started 27 November 2026.
 
 ## Unreleased
 
+- A pre-registered study of whether Carpool can tell a developer, from one session, how much that session saved
+  (`bench/optimizer_lab/PLAN-baseline-estimate.md`, `bench/optimizer_lab/FINDINGS-baseline-estimate.md`, diary entries
+  from 2026-12-10 on). 33 rounds, offline on saved and public runs and live on new tasks. The per-session goal, a 90%
+  range for the saving in dollars, total tokens and calls printed before the solo runs are known, was not met within
+  its USD 20 live budget. On four packages never used before, the calls range held 7 of 8 sessions but was 21.0 points
+  wide against a 20-point limit, and the dollars range held 4 of 8 (`bench/optimizer_lab/results/confirm-r33.json`).
+  No total-token candidate reached a confirmation: in those sessions grouping used 53% to 110% more total tokens than
+  the solo runs (same file). What passed: the aggregate saving from a randomized holdout (rounds 5 and 6) and the
+  per-run grouping counterfactual in total tokens (round 7). New module `carpool/saving_holdout.py` assigns sessions
+  to a holdout and estimates the average saving with a range; it is not wired into the CLI. The `dev` extra now
+  installs scipy and pandas, which the new tests need. A new `study` extra pins the 15 packages the new fixtures were
+  cut from; the tests that need them skip when they are missing. Third-party code copied into the new fixtures
+  carries its licenses in `bench/optimizer_lab/fixtures/THIRD_PARTY_LICENSES.md`.
 - The README opens with a measured result and its scope, a figure built from `public-own-arm.json`, and the two
   plugin install commands. A new guide, `docs/guides/reproduce-public-test.md`, reruns the public test (three arms,
   about $11 at list price), and an issue form collects the results of reruns. The social preview card is rebuilt from
