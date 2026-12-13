@@ -4,6 +4,15 @@ Changelog started 27 November 2026.
 
 ## Unreleased
 
+- A summary of a 33-round study of whether Carpool can tell a developer, from one session, how much that session
+  saved (`bench/optimizer_lab/FINDINGS-session-savings.md`). The
+  per-session goal was not met within its USD 20 live budget. The goal was a 90% range for the saving in dollars,
+  total tokens and calls, printed before the solo runs are known. On four packages never used before, the calls range
+  held 7 of 8 sessions but was 21.0 points wide against a 20-point limit, and the dollars range held 4 of 8
+  (`bench/optimizer_lab/results/confirm-r33.json`). What passed: the per-run grouping counterfactual in total tokens
+  (round 7, `bench/optimizer_lab/baseline_estimate_r7.py`) and the average saving from a randomized holdout (rounds 5
+  and 6). New module `carpool/saving_holdout.py` assigns sessions to a holdout and estimates the average saving with a
+  range. It is not wired into the CLI.
 - The README opens with a measured result and its scope, a figure built from `public-own-arm.json`, and the two
   plugin install commands. A new guide, `docs/guides/reproduce-public-test.md`, reruns the public test (three arms,
   about $11 at list price), and an issue form collects the results of reruns. The social preview card is rebuilt from
