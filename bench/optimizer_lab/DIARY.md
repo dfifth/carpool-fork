@@ -65,3 +65,9 @@ checks and the 25% cost threshold.
 The third comparison used the same tasks at a later time. These small fixes
 do not establish what happens on long or parallel tasks.
 [Reproduction guide](../../docs/guides/reproduce-public-test.md)
+
+## Session estimates
+
+The [33-round study](FINDINGS-session-savings.md) separates the grouping
+estimate, average savings from randomized holdouts and the unresolved problem
+of estimating a single session's savings.
