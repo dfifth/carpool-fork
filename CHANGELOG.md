@@ -4,6 +4,12 @@ Changelog started 27 November 2026.
 
 ## Unreleased
 
+- New `carpool savings LOG`: estimates, from one Claude Code transcript and with no second run, what giving a
+  helper its tasks in one conversation saved against one fresh helper per task, with a 90% range in API dollars and
+  plan usage. Held-out live test: 8 of 8 sessions on 4 new packages inside the range, ±5.5 points for dollars and
+  ±10.4 for plan usage. Tested only on Claude Sonnet 5.5 helpers doing 6 to 12 small bug fixes sent one at a time;
+  the plan weights were fit after the fact. Calls and total tokens still have no range
+  (`results/savings/README.md`).
 - A summary of a 33-round study of whether Carpool can tell a developer, from one session, how much that session
   saved (`bench/optimizer_lab/FINDINGS-session-savings.md`). The
   per-session goal was not met within its USD 20 live budget. The goal was a 90% range for the saving in dollars,

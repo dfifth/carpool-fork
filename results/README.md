@@ -6,6 +6,7 @@ Each guide explains the baseline, the quality checks, and how to reproduce the r
 | --- | --- | --- |
 | Claude Code delegation | [Reproduction guide](../docs/guides/reproduce-public-test.md) | [Direct and delegated work](../bench/optimizer_lab/results/public-own-arm.json) |
 | Estimating session savings | [33-round study](../bench/optimizer_lab/FINDINGS-session-savings.md) | [Final check](../bench/optimizer_lab/results/confirm-r33.json) |
+| How much one session saved, from its own log | [Savings estimate](savings/README.md) | [Held-out test](savings/r54-held-out.json) · [Shipped convention](savings/r55-deploy-check.json) |
 | Batching and compiling calls into code | [Measured results](../docs/RESULTS.md) | [Batching example](squad48-holdout-claude-lean.json) · [Compilation](compile-pilot/) |
 | Extraction and other workload plans | [Benchmark suite](../docs/reference/BENCHMARKS.md) | [Public data](real-api/) · [Simulated fixtures](suite-fixture/) |
 | Proxy savings on developer tasks | [Developer workflow results](../docs/guides/DEV-TRAFFIC.md#run-repairs-and-local-verification) | [Developer workflows](dev-workflows/) |

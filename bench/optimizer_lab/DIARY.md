@@ -71,3 +71,16 @@ do not establish what happens on long or parallel tasks.
 The [33-round study](FINDINGS-session-savings.md) separates the grouping
 estimate, average savings from randomized holdouts and the unresolved problem
 of estimating a single session's savings.
+
+On December 15, a later test estimated one session's saving in API dollars and
+plan usage from that session's own log, against one fresh helper per task. The
+rule and the predictions were fixed before eight new sessions (Claude Sonnet 5.5
+helpers, 12 small bug fixes each) ran on four packages the calibration had not
+seen. All eight fell inside the 90% range: median ±5.5 points for dollars and
+±10.4 for plan usage. Four of 14 predictions were wrong. The plan meter check
+failed because other sessions shared the account's usage window, so the plan
+weights, fit after the fact, stay unconfirmed. The run cost about $48 at list
+price, above its $42 stop line. Calls and total tokens still have no range.
+[Held-out test](../../results/savings/r54-held-out.json) ·
+[Shipped convention](../../results/savings/r55-deploy-check.json) ·
+[Summary](../../results/savings/README.md)
