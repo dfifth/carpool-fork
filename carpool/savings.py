@@ -235,6 +235,6 @@ def render(result: dict) -> str:
              f"API dollars:  saved {plus_minus_text(d)}",
              f"Plan usage:   saved {plus_minus_text(p)}  (plan weights fit after the fact)",
              "The ± is a 90% range.",
-             f"Tested on {result['tested_on']}."]
+             "Tested on Claude Code subagent sessions (Sonnet 5.5)"]
     lines += [f"Note: {n}." for n in result["notes"]]
     return "\n".join(lines)

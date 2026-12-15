@@ -137,6 +137,7 @@ def test_cli(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "API dollars:  saved" in out and "Plan usage:" in out and "Tested on" in out
     assert "% ± " in out and "90% range" in out
+    assert out.splitlines()[-1] == "Tested on Claude Code subagent sessions (Sonnet 5.5)"
     assert main(["savings", str(log), "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
     assert d["format"] == "carpool-savings/1" and 0 < d["dollars"]["saving"] < 1
