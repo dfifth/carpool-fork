@@ -1,8 +1,9 @@
 # how much one session saved: `carpool savings`
 
 `carpool savings LOG` reads one Claude Code transcript and estimates how much grouping the tasks into that one
-conversation saved, with a 90% range, without running anything again. It reports two currencies: API dollars at list
-price, and plan (subscription) usage.
+conversation saved, without running anything again. It reports two currencies: API dollars at list price, and plan
+(subscription) usage. Each saving is printed as S ± u, for example `saved 62.6% ± 4.8`: S is the middle of the 90%
+range and u is half its width, rounded up.
 
 ```bash
 carpool savings ~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl

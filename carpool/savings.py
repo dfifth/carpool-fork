@@ -14,7 +14,8 @@ in the main conversation yourself, which the public SWE-bench check found cheape
 Method: replay each task's calls as if in a fresh conversation (carried context removed from every cache read, the
 fresh first-call cache write put back), then scale by a factor calibrated on 22 recorded sessions in 11 Python
 packages, where every task was also run alone twice. The range is split-conformal by package: half-width = the
-largest package error in the calibration set. Numbers and checks: results/savings/README.md.
+largest package error in the calibration set. Each saving is reported as S ± u: S is the middle of the range
+and u half its width. Numbers and checks: results/savings/README.md.
 
 Tested only on Claude Code subagent sessions (Sonnet 5.5) doing 6 to 12 small bug fixes in one conversation. In 8
 held-out sessions on 4 packages the calibration never saw, the range held 8 of 8 times, ±5.5 points for dollars and
@@ -169,8 +170,13 @@ def calibration_factor(cal: dict, cur: str, exclude_package: Optional[str] = Non
     return statistics.mean(s["o"][cur] for s in pool), max(errors), len(by_pkg)
 
 
+def _plus_minus(low: float, high: float) -> dict:
+    """The range as S ± u: S is its middle, u half its width, so S - u and S + u are exactly its ends."""
+    return {"saving": (low + high) / 2, "plus_minus": (high - low) / 2, "low": low, "high": high}
+
+
 def _range(G: float, R: float, L: float, q: float) -> dict:
-    return {"saving": 1 - G / (R * math.exp(L)), "low": 1 - G / (R * math.exp(L - q)), "high": 1 - G / (R * math.exp(L + q))}
+    return _plus_minus(1 - G / (R * math.exp(L - q)), 1 - G / (R * math.exp(L + q)))
 
 
 def estimate(rows: list[dict], cal: Optional[dict] = None, *, models: Iterable[str] = (),
@@ -193,7 +199,6 @@ def estimate(rows: list[dict], cal: Optional[dict] = None, *, models: Iterable[s
 
     dollars = one("usd")
     plans = {plan_name(w): one(plan_name(w)) for w in cal["plan_weights"]}
-    point = plans[plan_name(cal["plan_point"])]
     models = sorted(set(models))
     notes = []
     if not TESTED_TASKS[0] <= len(rows) <= TESTED_TASKS[1]:
@@ -205,9 +210,8 @@ def estimate(rows: list[dict], cal: Optional[dict] = None, *, models: Iterable[s
     return {"format": FORMAT, "tasks": len(rows), "judged_tasks": len(judged), "models": models,
             "baseline": "each task in its own fresh conversation (one helper per task)",
             "dollars": dollars,
-            "plan": {"saving": point["saving"], "low": min(p["low"] for p in plans.values()),
-                     "high": max(p["high"] for p in plans.values()), "packages": point["packages"],
-                     "weights": "fit after the fact (R52 plan-meter readings)"},
+            "plan": {**_plus_minus(min(p["low"] for p in plans.values()), max(p["high"] for p in plans.values())),
+                     "packages": dollars["packages"], "weights": "fit after the fact (R52 plan-meter readings)"},
             "tested_on": "Claude Code subagent sessions (Sonnet 5.5), 6 to 12 small bug fixes in one conversation",
             "notes": notes}
 
@@ -217,13 +221,20 @@ def estimate_transcript(path: Path | str, cal: Optional[dict] = None) -> dict:
     return estimate(task_rows(tasks), cal, models=models)
 
 
+def plus_minus_text(r: dict) -> str:
+    """'S% ± u' to 0.1 point. u is rounded up, so the printed range never leaves out part of the 90% range."""
+    s = round(100 * r["saving"], 1)
+    u = math.ceil(10 * max(100 * r["high"] - s, s - 100 * r["low"]) - 1e-6) / 10
+    return f"{s:.1f}% ± {u:.1f}"
+
+
 def render(result: dict) -> str:
-    pct = lambda x: f"{100 * x:.0f}%"
     d, p = result["dollars"], result["plan"]
     lines = [f"{result['tasks']} tasks in one conversation, against one fresh conversation per task.",
              f"The first task costs the same either way, so {result['judged_tasks']} are counted.",
-             f"API dollars:  saved {pct(d['saving'])}  (90% range {pct(d['low'])} to {pct(d['high'])})",
-             f"Plan usage:   saved {pct(p['saving'])}  (90% range {pct(p['low'])} to {pct(p['high'])}; plan weights fit after the fact)",
+             f"API dollars:  saved {plus_minus_text(d)}",
+             f"Plan usage:   saved {plus_minus_text(p)}  (plan weights fit after the fact)",
+             "The ± is a 90% range.",
              f"Tested on {result['tested_on']}."]
     lines += [f"Note: {n}." for n in result["notes"]]
     return "\n".join(lines)

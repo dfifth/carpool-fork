@@ -5,8 +5,8 @@ Changelog started 27 November 2026.
 ## Unreleased
 
 - New `carpool savings LOG`: estimates, from one Claude Code transcript and with no second run, what giving a
-  helper its tasks in one conversation saved against one fresh helper per task, with a 90% range in API dollars and
-  plan usage. Held-out live test: 8 of 8 sessions on 4 new packages inside the range, ±5.5 points for dollars and
+  helper its tasks in one conversation saved against one fresh helper per task, in API dollars and plan usage,
+  printed as S ± u (a 90% range). Held-out live test: 8 of 8 sessions on 4 new packages inside the range, ±5.5 points for dollars and
   ±10.4 for plan usage. Tested only on Claude Sonnet 5.5 helpers doing 6 to 12 small bug fixes sent one at a time;
   the plan weights were fit after the fact. Calls and total tokens still have no range
   (`results/savings/README.md`).

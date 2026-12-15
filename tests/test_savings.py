@@ -106,8 +106,11 @@ def test_estimate_matches_the_formula(tmp_path):
             - 0.05 * r["k"] * (r["ctx1"] - c0) + 1.2 * (w0 - r["cw1"]) for r in rows[1:])
     L, q, m = sv.calibration_factor(cal, "usd")
     assert m == 11
-    assert res["dollars"]["saving"] == pytest.approx(1 - G / (R * math.exp(L)))
-    assert res["dollars"]["low"] == pytest.approx(1 - G / (R * math.exp(L - q)))
+    low, high = 1 - G / (R * math.exp(L - q)), 1 - G / (R * math.exp(L + q))
+    assert (res["dollars"]["low"], res["dollars"]["high"]) == (pytest.approx(low), pytest.approx(high))
+    assert res["dollars"]["saving"] == pytest.approx((low + high) / 2)
+    assert res["dollars"]["plus_minus"] == pytest.approx((high - low) / 2)
+    assert res["plan"]["saving"] - res["plan"]["plus_minus"] == pytest.approx(res["plan"]["low"])
     assert res["dollars"]["low"] < res["dollars"]["saving"] < res["dollars"]["high"]
     assert res["plan"]["low"] < res["plan"]["saving"] < res["plan"]["high"]
     assert res["tasks"] == 7 and res["judged_tasks"] == 6 and res["notes"] == []
@@ -133,8 +136,18 @@ def test_cli(tmp_path, capsys):
     assert main(["savings", str(log)]) == 0
     out = capsys.readouterr().out
     assert "API dollars:  saved" in out and "Plan usage:" in out and "Tested on" in out
+    assert "% ± " in out and "90% range" in out
     assert main(["savings", str(log), "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
     assert d["format"] == "carpool-savings/1" and 0 < d["dollars"]["saving"] < 1
     with pytest.raises(SystemExit, match="carpool savings"):
         main(["savings", str(jsonl(tmp_path / "empty.jsonl", prompt("only one task"), call("z", 1, 10, 0, 1)))])
+
+
+def test_plus_minus_text_never_narrows_the_range():
+    assert sv.plus_minus_text({"saving": 0.6264, "low": 0.5791, "high": 0.6736}) == "62.6% ± 4.8"
+    assert sv.plus_minus_text({"saving": 0.60, "low": 0.55, "high": 0.65}) == "60.0% ± 5.0"
+    for low, high in [(0.583, 0.672), (0.10149, 0.30451), (-0.05, 0.12), (0.44449, 0.45551), (0.50, 0.6042)]:
+        text = sv.plus_minus_text({"saving": (low + high) / 2, "low": low, "high": high})
+        s, u = (float(x.strip(" %")) for x in text.split("±"))
+        assert s - u <= 100 * low + 1e-9 and s + u >= 100 * high - 1e-9

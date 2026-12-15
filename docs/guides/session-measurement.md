@@ -63,8 +63,8 @@ carpool session compare --baseline "$report_dir/baseline.json" \
 ## estimate one session's saving without a second run
 
 `carpool savings` reads the transcript of one conversation that ran several tasks, sent one message at a time, and
-estimates what that saved against one fresh conversation per task: a 90% range in API dollars and in plan usage, with
-no model call and no baseline run. For a Claude Code helper, pass its `subagents/agent-*.jsonl` log.
+estimates what that saved against one fresh conversation per task, in API dollars and in plan usage, printed as
+S ± u (a 90% range), with no model call and no baseline run. For a Claude Code helper, pass its `subagents/agent-*.jsonl` log.
 
 ```bash
 carpool savings ~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl
