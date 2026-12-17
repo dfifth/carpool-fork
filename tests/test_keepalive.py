@@ -129,7 +129,8 @@ def test_a_bridged_break_is_counted_and_priced():
     assert k.stats["breaks_bridged"] == 1 and k.stats["tokens_kept"] == 20000
     text = k.summary()
     # resend: 20,000 x 0.05 x $4/M = $0.004 ; kept: 20,000 x (2 - 0.05) x $4/M = $0.156
-    assert "1 resend(s)" in text and "$0.00" in text and "$0.16" in text
+    assert "1 resend(s)" in text and "$0.0040" in text and "$0.1560" in text and "net $0.1520" in text
+    assert "no control run" in text
     # a break under an hour is not counted, nor one without resends
     call(k, clock, body(), usage(cr=20300))
     assert k.stats["breaks_bridged"] == 1
@@ -538,3 +539,19 @@ def test_carpool_code_with_no_tasks_is_the_interactive_chat_through_the_relay(ap
     args = json.loads(out.read_text())
     assert args[0] == "--settings" and json.loads(args[1])["skillListingMaxDescChars"] == 150
     assert "thinking:" not in capsys.readouterr().err
+
+
+def test_no_resends_and_paid_abandoned_breaks(monkeypatch):
+    k, clock, sent = make()
+    k.stop_after_s = 0
+    call(k, clock, body(), usage(cw=20000))
+    assert advance(k, clock, 90 * MIN) == 0 and not sent
+    k, clock, _ = make()
+    k.send = lambda *args: (200, usage(inp=10, cw=10000, cr=20000))
+    call(k, clock, body(), usage(cw=20000))
+    assert advance(k, clock, 56 * MIN) == 1
+    assert "net $-0.0840" in k.summary()
+    options = {}
+    monkeypatch.setattr(ka, "run", lambda *args, **kw: options.update(kw))
+    assert cli.main(["code", "--no-resends"]) == 0
+    assert options["stop_after_s"] == 0 and options["keep_ttl"]

@@ -70,7 +70,7 @@ S ± u (a 90% range), with no model call and no baseline run. For a Claude Code 
 carpool savings ~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl
 ```
 
-It is tested only on Claude Sonnet 5.5 helpers doing 6 to 12 small bug fixes, and it cannot split a helper that got
+Calibration focused on Claude Sonnet 5.5 helpers doing small bug fixes. The meter cannot split a helper that got
 every task in its launch prompt. The output adds a note when a log is outside the tested setup.
 [What was tested](../../results/savings/README.md)
 
@@ -85,20 +85,37 @@ carpool code --file tasks.txt -- --allowedTools Bash
 
 `carpool savings` with no argument reads the last `carpool code` run; `carpool savings --latest` reads the newest
 conversation of the current folder, which is what `/carpool:savings` shows inside Claude Code. These are main
-conversations, usually on Claude Opus 5.5, which no held-out test has covered yet.
+conversations. In [R80](../../results/savings/r80-opus-main-chats-v4.json) the range covered three of three
+held-out Opus 5.5 main chats, with a median half-width of 17.9 percentage points for dollars.
+
+Use `carpool savings --demo` to inspect a synthetic example. Add `--html report.html` to save a local view.
+Single-task reports have no grouping estimate.
+
+### local experiment
+
+`carpool experiment start --sessions 30` enables a randomized comparison in the current folder.
+Each eligible `carpool code` queue uses one shared chat. Half the time the client keeps its defaults,
+otherwise Carpool trims the startup context and requests five-minute cache writes. Only default
+queues of 1–12 tasks qualify. Explicit profiles and interactive sessions stay outside the trial.
+
+`carpool experiment results` reports costs and outcomes by group. The optional `experiment` extra
+provides an exploratory range for complete trials with at least ten sessions per group.
+`--export counts.json` includes costs, timings and outcomes in session order. Review it before sharing.
+`carpool experiment stop` ends enrollment and keeps results. `carpool experiment delete --yes`
+clears the local trial and leaves exported files and transcripts in place.
 
 ### the 5-minute cache
 
-`carpool code` sets Claude Code's `FORCE_PROMPT_CACHING_5M=1`, so its prompt cache is written for 5 minutes (listed
-at 1.25 times the input price) instead of 1 hour (2 times). Tasks are sent one after another, so the cache is reused
+`carpool code` requests `FORCE_PROMPT_CACHING_5M=1` unless overridden. Check the actual write lifetimes in the report. Five minutes (listed
+at 1.25 times the input price) costs less per write than one hour (2 times). Tasks are sent one after another, so the cache is reused
 within seconds. Nothing Claude reads or writes changes. One real run confirmed the setting gives 5-minute writes only;
 repriced, the 7 saved one-task chats would have cost 21.0% to 26.2% less at list price, and the saved 3-task
 `carpool code` run 18.7% less ([`r59-cache-5m.json`](../../results/savings/r59-cache-5m.json)). The saving printed at
-the end does not include this: it prices cache writes at 1.25 times on both sides.
+the end separates that hypothetical price difference from the grouping estimate.
 
 Limits: if more than 5 minutes pass between two calls, for example during a long test run, the cache is written
 again. Whether the plan meter counts 5-minute writes as cheaper is not known. The setting is read by Claude Code but
-not documented, so a later version may drop it. `--long-cache` keeps the 1-hour cache.
+not documented, so a later version may drop it. `--long-cache` leaves the duration to the client.
 
 ### the smaller start-up block
 
@@ -144,7 +161,7 @@ two cases below, writes nothing to disk, and prints what it did when the chat en
 use the four tools it leaves out: workflows, `/loop` timers, review findings and the session list.
 
 Limits: checked only with Claude Code 2.1.348 and Claude Opus 5.5, and not with a claude.ai subscription login,
-where Claude Code may reach the API differently. Each resend costs a cache read of the whole chat. The savings
+where Claude Code may reach the API differently. Idle resends can incur read and write costs. `carpool code --no-resends` disables them. The savings
 depend on how often you take long breaks; no long chat was run live.
 
 ### a check after every task

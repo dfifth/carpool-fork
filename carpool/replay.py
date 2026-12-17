@@ -340,9 +340,9 @@ def _run_agree(ctx, records: list[Record], w: Workload) -> ExtractionResult:
 
 def _row(plan: Plan, state: str, res: ExtractionResult, w: Workload, prices, local_rate: float,
          calibration: dict, note: str = "") -> Row:
-    exp = {r: e for r, e in w.expected.items() if r in res.records}
+    exp = {r: e for r, e in w.expected.items() if r in res.records and e}
     s = res.summary()
-    if exp:
+    if w.expected:
         sc = score(res, exp)
         correct, basis = sc["correct"], "expected answers"
     else:
@@ -353,8 +353,9 @@ def _row(plan: Plan, state: str, res: ExtractionResult, w: Workload, prices, loc
     if usd is not None:
         usd += local_usd  # calibration spend (tuning split) is reported apart, in `calibration`
     n = len(res)
+    scored = len(exp) if w.expected else n
     return Row(
-        plan=plan.name, cache_state=state, n=n, correct=correct, quality=correct / n if n else None,
+        plan=plan.name, cache_state=state, n=n, correct=correct, quality=correct / scored if scored else None,
         quality_basis=basis, schema_valid=s["schema_valid"], unresolved=s["unresolved"], requests=s["requests"],
         retry_requests=s["retry_requests"], input_tokens=s["input_tokens"],
         cached_input_tokens=s["cached_input_tokens"], cache_write_tokens=s["cache_write_tokens"],
@@ -406,8 +407,8 @@ def _correct_ids(res: ExtractionResult, w: Workload) -> set:
     exp = w.expected
     if not exp:
         return {r.id for r in res if r.ok and r.checks_passed is not False and r.schema_valid}
-    sc = score(res, {i: e for i, e in exp.items() if i in res.records})
-    return set(i for i in res.records if i in exp) - set(sc["wrong_ids"])
+    labeled = {i: e for i, e in exp.items() if i in res.records and e}
+    return set(labeled) - set(score(res, labeled)["wrong_ids"])
 
 
 # ------------------------------------------------------------------- the harness
@@ -473,7 +474,8 @@ def replay(w: Workload, plans: list[Plan], backends: Backends, *, holdout: float
                     r.note = (r.note + "; " if r.note else "") + note
     base = results[("direct", "none")]
     base_ok = _correct_ids(base, w)
-    ids = sorted(base.records)
+    expected = w.expected
+    ids = sorted(i for i in base.records if not expected or expected.get(i))
     direct_row = next(r for r in rows if r.plan == "direct" and r.cache_state == "none")
     for r in rows:
         ok = _correct_ids(results[(r.plan, r.cache_state)], w)
@@ -548,10 +550,13 @@ def recommend(rows: list[Row], t: Thresholds) -> dict:
                 f"and gained {v.c} of {v.n} records, so its accuracy is at least {v.lower:+.1%} against "
                 f"direct (one-sided {1 - test_alpha:.1%}; needs more than -{margin:.1%}); {v.call}")
 
+    def evidence_count(r: Row) -> int:
+        return r.labeled_n if r.quality_basis == "expected answers" and r.labeled_n is not None else r.n
+
     def reasons_for(r: Row) -> list[str]:
         why = []
-        if r.n < t.min_records and not certify_on:
-            why.append(f"only {r.n} held-out records (need {t.min_records})")
+        if evidence_count(r) < t.min_records and not certify_on:
+            why.append(f"only {evidence_count(r)} scored held-out records (need {t.min_records})")
         if r.cost_per_correct is None:
             why.append("cost unknown or no correct records")
         if r.quality is None:
@@ -596,9 +601,9 @@ def recommend(rows: list[Row], t: Thresholds) -> dict:
                          "reasons": why})
     ok = [r for r, v in zip(rows, verdicts) if v["qualifies"]]
     unlabelled = direct.quality_basis != "expected answers"
-    if direct.n < t.min_records and t.noninferiority_margin is None:
+    if evidence_count(direct) < t.min_records and t.noninferiority_margin is None:
         return {"plan": "direct", "cache_state": "none", "fallback": True,
-                "reason": f"insufficient evidence: {direct.n} held-out records (need {t.min_records})",
+                "reason": f"insufficient evidence: {evidence_count(direct)} scored held-out records (need {t.min_records})",
                 "verdicts": verdicts}
     if not ok:
         return {**fallback, "fallback": True,
@@ -670,7 +675,8 @@ def render(rep: dict) -> str:
         d = ("—" if r is direct or r["cost_per_correct"] is None or not direct["cost_per_correct"]
              else f"{r['cost_per_correct'] / direct['cost_per_correct'] - 1:+.1%}"
              + (f" [{-r['saving_ci'][1]:+.0%},{-r['saving_ci'][0]:+.0%}]" if r.get("saving_ci") else ""))
-        rows.append([r["plan"], r["cache_state"], f"{r['correct']}/{r['n']}", str(r["unresolved"]), str(r["requests"]),
+        scored = r.get("labeled_n") if r["quality_basis"] == "expected answers" else None
+        rows.append([r["plan"], r["cache_state"], f"{r['correct']}/{r['n'] if scored is None else scored}", str(r["unresolved"]), str(r["requests"]),
                      str(r["retry_requests"]), f"{r['input_tokens']:,}/{r['cached_input_tokens']:,}/{r['output_tokens']:,}",
                      "unknown" if r["cost_usd"] is None else f"${r['cost_usd']:.4f}",
                      "-" if r["cost_per_correct"] is None else f"${r['cost_per_correct']:.5f}", d,
@@ -683,6 +689,9 @@ def render(rep: dict) -> str:
     L += ["  ".join(v.ljust(w[i]) for i, v in enumerate(x)) for x in rows]
     L.append("")
     L.append(f"quality basis: {direct['quality_basis']}")
+    if direct["quality_basis"] == "expected answers" and direct.get("labeled_n", direct["n"]) != direct["n"]:
+        L.append(f"Only {direct['labeled_n']}/{direct['n']} records labeled. Cost includes all requests. "
+                 "Per correct uses only known correct answers.")
     for n in dict.fromkeys(x for r in rep["rows"] for x in r["note"].split("; ") if x.startswith("shared prefix")):
         L.append("note: " + n)
     if any(r["tokens_estimated"] for r in rep["rows"]):

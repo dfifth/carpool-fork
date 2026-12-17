@@ -250,7 +250,7 @@ class ThinkingDrop:
         price = PRICES.get(model)
         if price and s["tokens_cleared"]:
             write = price[1] if s["ttl"] >= TTL_1H_S else 1.25
-            line += f"; at list price at least ${s['tokens_cleared'] * write * price[0] / 1e6:.2f}"
+            line += f". Hypothetical rewrite at the last model's price ${s['tokens_cleared'] * write * price[0] / 1e6:.2f}"
         return line
 
 
@@ -268,6 +268,8 @@ class KeepAlive:
         self.pinged_since_last = 0
         self.last_resend_read = 0
         self.prev_context = 0
+        self.resend_usd = self.avoided_usd = 0.0
+        self.priced = True
         self.stats = {"resends": 0, "resend_tokens_read": 0, "resends_refused": 0, "breaks_bridged": 0,
                       "tokens_kept": 0, "tokens_at_breaks": 0, "model": ""}
 
@@ -296,6 +298,11 @@ class KeepAlive:
                 self.stats["breaks_bridged"] += 1
                 self.stats["tokens_kept"] += kept
                 self.stats["tokens_at_breaks"] += self.prev_context
+                price = PRICES.get(str(body.get("model")))
+                if price and self.stats["model"] == body.get("model"):
+                    self.avoided_usd += kept * (price[1] - price[2]) * price[0] / 1e6
+                else:
+                    self.priced = False
             self.prev_context = context
             self.pinged_since_last = 0
             self.stats["model"] = str(body.get("model") or "")
@@ -308,7 +315,7 @@ class KeepAlive:
             now = self.clock()
             if self.last is None or self.next_ping is None or now < self.next_ping:
                 return False
-            if now - self.last_activity > self.stop_after_s:
+            if self.stop_after_s <= 0 or now - self.last_activity > self.stop_after_s:
                 self.next_ping = None
                 return False
             path, headers, body, _ = self.last
@@ -324,6 +331,13 @@ class KeepAlive:
             if status == 200:
                 self.stats["resends"] += 1
                 self.stats["resend_tokens_read"] += usage["cr"]
+                price = PRICES.get(str(body.get("model")))
+                if price and any(usage.values()) and not usage.get("out"):
+                    # A resend can miss. Price all writes as 1h, including any shorter entries.
+                    self.resend_usd += (usage.get("inp", 0) + usage.get("cw", 0) * price[1]
+                                        + usage["cr"] * price[2]) * price[0] / 1e6
+                else:
+                    self.priced = False
                 self.last_resend_read = usage["cr"]
                 self.pinged_since_last += 1
                 if self.drop is not None:
@@ -338,12 +352,12 @@ class KeepAlive:
         line = (f"keepalive: {s['resends']} resend(s), {s['resend_tokens_read']:,} cached tokens read by them; "
                 f"{s['breaks_bridged']} break(s) over an hour came back to a warm cache ({s['tokens_kept']:,} of "
                 f"{s['tokens_at_breaks']:,} tokens not written again)")
-        price = PRICES.get(s["model"])
-        if price and (s["resends"] or s["breaks_bridged"]):
-            usd_in, write, read = price
-            cost = s["resend_tokens_read"] * read * usd_in / 1e6
-            kept = s["tokens_kept"] * (write - read) * usd_in / 1e6
-            line += f"; at list price the resends cost ${cost:.2f} and saved ${kept:.2f}"
+        if s["resends"] and self.priced:
+            line += (f". Estimated resend cost ${self.resend_usd:.4f}, possible avoided rewrites "
+                     f"${self.avoided_usd:.4f}, net ${self.avoided_usd - self.resend_usd:.4f} "
+                     "(1h list prices, no control run)")
+        elif s["resends"]:
+            line += ". Resend cost or avoided writes unknown"
         if s["resends_refused"]:
             line += f"; {s['resends_refused']} resend(s) refused by the API, so it stopped resending"
         return line
@@ -486,6 +500,9 @@ def run(claude: Sequence[str], extra: Sequence[str] = (), upstream: Optional[str
         every_s: float = EVERY_S, stop_after_s: float = STOP_AFTER_S, out=None, drop_thinking: bool = True) -> int:
     """Start the relay, run Claude Code through it, stop when it exits, print the summary (to stderr by default)."""
     out = out or sys.stderr
+    if stop_after_s > 0:
+        print("Carpool relay is active. Idle resends can send the last request to the provider again "
+              "and incur charges. Use carpool code --no-resends to disable them.", file=out)
     upstream = upstream or os.environ.get("ANTHROPIC_BASE_URL") or DEFAULT_UPSTREAM
     relay = Relay(upstream, every_s=every_s, stop_after_s=stop_after_s, drop_thinking=drop_thinking).start()
     try:

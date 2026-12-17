@@ -340,3 +340,29 @@ def test_routed_agree_escalates_disagreements_and_accounts_for_every_call():
     assert {q["pass"] for q in res.requests} <= {"a", "b", "c"} and "c" in {q["pass"] for q in res.requests}
     exp = {r.id: w.expected[r.id] for r in recs if r.id in w.expected}
     assert score(res, exp)["correct"] >= score(cheap, exp)["correct"]
+
+
+def test_partial_labels_use_only_scored_records_for_evidence():
+    w = workload(40)
+    backends = mock_backends(w)
+    for r in w.records[1:]:
+        r.meta.pop("expected")
+    rep = replay(w, [parse_plan("grouped")], backends, holdout=1)
+    for r in rep["rows"]:
+        assert (r["n"], r["labeled_n"], r["correct"]) == (40, 1, 1)
+        assert r["quality"] == 1 and r["quality_ci"][0] < 0.3
+        assert r["cost_per_correct"] == pytest.approx(r["cost_usd"])
+    assert rep["recommendation"]["fallback"]
+    assert "1 scored held-out" in rep["recommendation"]["reason"]
+    assert "Only 1/40 records labeled" in render(rep)
+
+
+def test_no_labels_in_held_out_split_keeps_quality_unknown():
+    w = workload(40)
+    backends = mock_backends(w)
+    _, held = split(w.records, 0.7, 0)
+    for r in held:
+        r.meta.pop("expected")
+    rep = replay(w, [parse_plan("grouped")], backends)
+    assert all(r["quality"] is None and r["quality_ci"] is None for r in rep["rows"])
+    assert rep["recommendation"]["fallback"] and "0 scored" in rep["recommendation"]["reason"]

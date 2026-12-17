@@ -1,21 +1,70 @@
-<div align="center">
+# Carpool for Claude Code
 
-# carpool
+**See what a coding session cost. Run related tasks in one chat. Check each change.**
 
-**One subagent per fix cost 3.3× as much as Claude Code doing the fixes itself.**
-<br>**One helper given every task cost 1.5×. Measured on 12 public SWE-bench Verified issues, with the same fixes resolved.**
+Carpool can trim startup context and request shorter cache writes, even for one task. For a queue of fixes, tests or documentation updates, it sends each task after the previous one finishes. The default keeps your model, effort and prompt text.
+
+- **Already use Claude Code?** Run `carpool savings --latest` inside a project. It reads a local transcript without making a model call.
+- **Starting new work?** Run `carpool code "explain how this project handles retries"`. Live work uses your Claude Code account and can edit files.
+- **No logs yet?** Try `carpool savings --demo` with bundled synthetic data.
+
+The estimate compares later tasks with **one fresh chat per task**. If you already work in one chat, you already get that reuse. A [local randomized experiment](docs/guides/session-measurement.md#local-experiment) tests what Carpool's settings add to that workflow.
 
 [![PyPI version](https://img.shields.io/pypi/v/carpool-agents?label=PyPI&labelColor=202020&color=1840FF)](https://pypi.org/project/carpool-agents/)
 [![CI](https://github.com/nmayp/carpool/actions/workflows/ci.yml/badge.svg)](https://github.com/nmayp/carpool/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-1840FF?labelColor=202020)](LICENSE)
 
-**[start here](#start-here)** · [how it works](#how-it-works) · [demo](#watch-the-demo) · [theory](#the-theory-behind-carpool) · [connections](#agent-compatibility) · [results](#results) · [reproduce it](docs/guides/reproduce-public-test.md) · [docs](docs/README.md)
+[Quick start](#start-here) · [30-second replay](docs/assets/claude-code-replay.mp4) · [Evidence and limits](#results) · [Compare settings](docs/guides/session-measurement.md#local-experiment) · [Python and other agents](#agent-compatibility) · [Docs](docs/README.md)
 
-<img src="docs/assets/helper-v2-cost.svg" alt="Bar chart of cost per resolved issue on 12 SWE-bench Verified issues. Claude Code on its own, no helpers: $0.0435. Carpool helper with every task at launch: $0.0654, 1.5 times as much. Carpool helper with tasks sent one at a time: $0.1267, 2.9 times. One subagent per issue: $0.1443, 3.3 times. 44 of 48 issues resolved in every arm." width="820">
+## start here
 
-</div>
+Install from this checkout for the new commands. Python 3.10+ and [uv](https://docs.astral.sh/uv/) are enough for the offline example.
 
-Measured with Claude Code 2.1.341 and Claude Opus 5.5: 8 sessions per arm, six small Django issues per session, every fix graded with the issue's tests, every call counted at list price with cache reads. Doing the issues in the main conversation was the cheapest option, so hand work to helpers when you have a reason to, such as long or parallel work or keeping your own context small. `/carpool:helper` is the cheapest way we found to delegate: one helper given every task cost 54.7% less than one subagent per issue, and still 50.2% more than not delegating. [What was measured and what was not](#public-benchmark-checks) · [Reproduce it for about $11](docs/guides/reproduce-public-test.md)
+```bash
+uv tool install .
+carpool doctor
+carpool savings --demo
+```
+
+### See your own usage
+
+```bash
+carpool savings --latest
+carpool savings --month
+carpool savings --latest --html session.html
+```
+
+The report separates recorded tokens, requested settings and estimated savings. A short chat can have no reliable estimate. A negative number means the shared chat may have cost more. The estimate for plan usage uses inferred weights. It cannot tell you how much subscription quota remains.
+
+### Run and check a queue
+
+In a Python project with passing tests, try the following. Substitute the project's test command and your own tasks.
+
+```bash
+carpool code --check "python -m pytest -q" "add a parser edge case test" "document the parser options"
+carpool savings
+```
+
+Claude Code gets edit permissions by default. Carpool runs your check before starting and after each task. A failure sends the command and the tail of its output back to Claude for one repair attempt. Use checks whose output is safe to send. Review the diff separately.
+
+| Queued profile | Startup tools | Cache requested | Effort |
+| --- | --- | --- | --- |
+| `--profile safe` | Keep all | 5 minutes | Yours |
+| `--profile balanced` (default settings) | Trim four tools and shorten skill listings | 5 minutes | Yours |
+| `--profile aggressive` | Same trim | 5 minutes | Low first, requires `--check` |
+
+Use `--no-trim --long-cache` without a profile to leave both decisions to the client. Choose this when you need workflows, timers, review findings or the session list and expect long pauses. [Settings and limitations](docs/guides/session-measurement.md#the-5-minute-cache)
+
+**Interactive mode has different costs.** With no tasks, `carpool code` opens Claude Code through a local relay. While idle it can resend the last request, including conversation content, to the provider every 55 minutes for up to four hours. Those requests can cost money even if you never return. Use `carpool code --no-resends` to disable them, or `claude` to bypass the relay. [Relay privacy and controls](docs/guides/session-measurement.md#the-interactive-chat)
+
+### Optional Claude Code integration
+
+`carpool install` registers the MCP tools and skill for your user account. `carpool uninstall` removes those entries. For a live token display, add `--status-line` to both commands. The [plugin](docs/guides/connections.md#claude-code-plugin) adds slash commands including `/carpool:savings`. If using both integrations, pass `--no-skill` to `carpool install` to avoid a second copy.
+
+```bash
+claude plugin marketplace add nmayp/carpool
+claude plugin install carpool@carpool
+```
 
 ## how it works
 
@@ -27,7 +76,12 @@ When tasks can share a request, Carpool groups them, checks each answer against 
 
 ## watch the demo
 
-This terminal replay shows one Click repair from the Anthropic SDK benchmark.
+[Watch three Claude Code sessions in 30 seconds](docs/assets/claude-code-replay.mp4).
+This walkthrough uses [published aggregate results from R80](results/savings/r80-opus-main-chats-v4.json).
+It shows which fixes passed and how well the estimated range covered the fresh-chat comparison.
+Reproduce the numbers offline with `python examples/claude_replay.py`.
+
+The older terminal replay below shows one Click repair from the Anthropic SDK benchmark.
 
 <div align="center">
   <a href="docs/assets/carpool-click-repair.mp4"><img src="docs/assets/carpool-click-repair.gif" alt="Saved Click parser repair with Claude Sonnet 5.5. The direct run used 36,366 input tokens across five model calls. The Carpool run used 18,397 across three calls. Both passed the same behavioral checks." width="820"></a>
@@ -41,58 +95,6 @@ Why grouping saves tokens, where retries eat into the savings, and how to check 
 <a href="docs/paper/carpool-theory.pdf"><img src="docs/paper/carpool-theory-cover.png" alt="Theory paper first page, credited to nmayp and sam claude, with the two cover images" width="370"></a>
 
 [Read the theory paper (PDF)](docs/paper/carpool-theory.pdf) · [Read the Markdown](docs/reference/PAPER.md)
-
-## start here
-
-Install the Claude Code plugin from a terminal, with Claude Code available.
-
-```bash
-claude plugin marketplace add nmayp/carpool
-claude plugin install carpool@carpool
-```
-
-Then, in Claude Code, when you do want to hand several related coding tasks to helpers, give them to `/carpool:helper`, for example `/carpool:helper make the failing tests pass in parser.py, lexer.py and cli.py`. It gives all of them to one low-effort helper in a single launch, then runs every task's tests when the helper replies. For small fixes you can also just ask Claude Code to do them itself; that was cheaper in our test.
-
-To see your recorded tokens in the status line, install the CLI as well. With [uv](https://docs.astral.sh/uv/) on macOS or Linux:
-
-```bash
-uv tool install git+https://github.com/nmayp/carpool.git
-carpool setup --agent claude --no-skill --status-line
-```
-
-`--no-skill` is there because the plugin already brings the carpool skill; without it Claude Code lists the skill twice in every chat. If you skip the plugin, leave `--no-skill` out.
-
-With the CLI installed, `carpool code` runs Claude Code with Carpool's savings on. By default it changes neither the model, its effort nor your prompts.
-
-With tasks, it sends them one after another in one Claude Code conversation, so later tasks reuse what earlier ones read, and then prints the saving against one new conversation per task (see [how much one session saved](#how-much-one-session-saved)). `carpool savings` shows it again later. Two settings come with it:
-
-- **A smaller start-up block.** Four tools these runs don't use are left out and skill descriptions are cut to 150 characters. In 72 one-prompt sessions on 12 SWE-bench Verified issues this cost 19.8% less per resolved issue (90% range 9.4% to 32.5%), and 17 of 24 issues were resolved against 16, none lost ([`r62-startup-trim.json`](results/savings/r62-startup-trim.json)). `--no-trim` turns it off.
-- **The 5-minute prompt cache** instead of 1 hour, which is listed cheaper: 21% to 26% off the list-price bill of 7 saved one-task chats ([`r59-cache-5m.json`](results/savings/r59-cache-5m.json)). `--long-cache` turns it off.
-
-```bash
-carpool code "fix the login bug" "add a dark mode toggle" "update the README"
-carpool code --check "pytest -q" "fix the login bug" "add a dark mode toggle"
-carpool code
-```
-
-With no tasks, it opens your usual interactive Claude Code through a small relay on your computer. During a break the relay resends the last request with no output every 55 minutes, for up to 4 hours, so the 1-hour cache stays warm. In one live check the chat was still cached after a 70-minute break; about $0.10 kept on that break, estimated without a control run, and the registered check failed because part of the chat was written again anyway, which looks, after the fact, like Claude Code changing its own second request ([`r68-keepalive.json`](results/savings/r68-keepalive.json)). If a break was too long anyway, the relay leaves out old thinking when the chat is written again; a live check showed later turns still read the whole cache, but the saving is small, under 1.5% of that chat ([`r72-thinking-drop.json`](results/savings/r72-thinking-drop.json)). `--trim` adds the smaller start-up block here too; it is off by default because it turns off workflows, `/loop` timers, review findings and the session list. `--keep-thinking` turns the thinking part off.
-
-With `--check`, your check runs after every task, and a failing check is sent back to Claude once, in the same conversation, to fix. `--cheap` then tries each task at low effort first and redoes it at normal effort only if the check fails; it is opt-in and [not yet tested on real code](docs/guides/session-measurement.md#cheaper-first-tries).
-
-Start a new Claude Code session. Try an exact lookup, or give the agent several independent questions and ask it to group and verify them. You don't add a flag per call or per session.
-
-Want to look before installing? `uvx --from carpool-agents carpool bench` runs a mock benchmark offline with no API calls. Its token counts are estimates, so it shows the mechanism, not Claude Code savings.
-
-[Try a tool](docs/guides/connections.md#try-an-mcp-tool) · [Plugin details](docs/guides/connections.md#claude-code-plugin) · [Windows and custom status lines](docs/guides/connections.md#claude-code-quick-start) · [Compare a task and share the result](docs/guides/session-measurement.md#share-a-comparison)
-
-## try it
-
-Run the mock benchmark offline.
-
-```bash
-pip install carpool-agents
-carpool bench
-```
 
 ## what it does
 
@@ -125,7 +127,25 @@ The Claude Code skill and MCP tools help you send less repeated work to the mode
 
 ## results
 
+### What is known about the defaults
+
+| Change | Evidence | Where it can fail |
+| --- | --- | --- |
+| [Startup trim](results/savings/r62-startup-trim.json) | 19.8% lower list cost per resolved issue in a 72-session experiment on 12 SWE-bench issues. The 90% range was 9.4% to 32.5%. | That run also requested short replies. Tasks that use a removed tool may suffer. |
+| [Shorter writes](results/savings/r59-cache-5m.json) | Repricing seven one-task logs at 5m reduced modeled API costs by 21–26% with identical cache hits. | Long pauses can force new writes. Your client may already use 5m. |
+| [Grouping estimate](results/savings/README.md) | The nominal 90% API range covered 14 of 16 held-out helper chats and 3 of 3 additional main chats. | The main-chat sample is small. A hard first task or dependent follow-ups can inflate the estimate. |
+| [Idle resends](results/savings/r68-keepalive.json) | Part of the cache survived one 70-minute break. The registered check failed. | Resends cost money and there was no control session. |
+
+These results use different comparisons. Adding the percentages would double count some effects. Overall savings and unchanged quality across task families remain open questions. [Results board](docs/BOARD.md)
+
 ### public benchmark checks
+
+**One subagent per fix cost 3.3× as much as Claude Code doing the fixes itself.**
+<br>**One helper given every task cost 1.5×. Measured on 12 public SWE-bench Verified issues, with the same fixes resolved.**
+
+<img src="docs/assets/helper-v2-cost.svg" alt="Bar chart of cost per resolved issue on 12 SWE-bench Verified issues. Claude Code on its own, no helpers: $0.0435. Carpool helper with every task at launch: $0.0654, 1.5 times as much. Carpool helper with tasks sent one at a time: $0.1267, 2.9 times. One subagent per issue: $0.1443, 3.3 times. 44 of 48 issues resolved in every arm." width="820">
+
+Measured with Claude Code 2.1.341 and Claude Opus 5.5: 8 sessions per arm, six small Django issues per session, every fix graded with the issue's tests, every call counted at list price with cache reads. Doing the issues in the main conversation was the cheapest option, so hand work to helpers when you have a reason to, such as long or parallel work or keeping your own context small. `/carpool:helper` is the cheapest way we found to delegate: one helper given every task cost 54.7% less than one subagent per issue, and still 50.2% more than not delegating. [What was measured and what was not](#public-benchmark-checks) · [Reproduce it for about $11](docs/guides/reproduce-public-test.md)
 
 We ran real Claude Code sessions (`claude -p`, Claude Code 2.1.341, Claude Opus 5.5) on public [SWE-bench Verified](https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified) issues and graded every fix with the issue's official tests. Each session got six issues of one project. Costs count every call of the session, its helpers included, at list price with cache reads.
 
@@ -218,7 +238,7 @@ The separate Anthropic SDK benchmark used list-price cost per completed task.
 
 `carpool savings LOG` reads one Claude Code transcript and estimates what doing its tasks in one conversation saved against one fresh conversation per task, with a 90% range, in API dollars and in plan usage. Nothing runs again: the fresh-chat cost is computed from the log, including the extra calls a fresh chat spends looking around the code, read from the session's own first task. Only the range's width is learned, from 63 paired sessions. In a registered check on 16 sessions no meter had used, the range held in 14 of 16 for dollars (±6.2 points, mean saving 56.7%) and 15 of 16 for plan usage (±9.6). Those were Claude Sonnet 5.5 helpers doing small bug fixes, and the plan weights were fit after the fact. One miss overstated the saving: its first task was just harder than the rest, and the output warns when a log looks like that. On 3 new main chats (Claude Opus 5.5, made by `carpool code`) it held in 3 of 3 in a live check, but wider: about ±18 points. The meter before this one failed its checks: an earlier pass (R77) turned out to be a scoring error, and on main chats it held in 1 of 4 and then 1 of 3. It is not a saving against doing the tasks yourself, which the public check above found cheaper. [What was tested and what failed](results/savings/README.md)
 
-`carpool code` makes such a conversation for you and prints its saving at the end; `carpool savings` with no argument shows the last run again, `/carpool:savings` shows it for the Claude Code chat you are in, and the MCP tool `carpool_savings` gives it to any MCP client. Those are main conversations, usually on Claude Opus 5.5, where the range held in its live check but is wider (above); the output says so. In a chat you type into, each message counts as a task (short replies like "ok go" join the one before). The saving is against one new chat per task; if you already type every task into one chat, you already get it.
+`carpool code` prints a report at the end. `carpool savings` shows the last run again. `/carpool:savings` reads the newest project log and the MCP tool `carpool_savings` exposes the same report to an MCP client. Those are main conversations, usually on Claude Opus 5.5, where the range held in its live check but is wider (above); the output says so. In a chat you type into, each message counts as a task (short replies like "ok go" join the one before). The saving is against one new chat per task; if you already type every task into one chat, you already get it.
 
 ## docs
 

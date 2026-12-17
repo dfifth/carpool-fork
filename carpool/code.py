@@ -6,12 +6,12 @@
 
 Each task is sent only after the previous one has finished, as its own message in the same conversation
 (`claude -p --session-id ID` for the first, `claude -p --resume ID` for the rest), so later tasks reuse what the
-earlier ones read. One task runs as plain Claude Code. A new conversation starts every 12 tasks, the most that
+earlier ones read. Even a single task gets the chosen startup and cache settings. A new conversation starts every 12 tasks, the most that
 `carpool savings` was tested on. Anything after `--` goes to `claude` unchanged.
 
 Claude Code is asked to keep its prompt cache for 5 minutes instead of 1 hour (`FORCE_PROMPT_CACHING_5M=1`): a
 5-minute cache write is listed at 1.25x the input price, a 1-hour one at 2x, and tasks sent one after another do
-not need the hour. Nothing Claude reads or writes changes. `--long-cache` keeps Claude Code's 1-hour cache, for
+usually finish within five minutes. `--long-cache` leaves the duration to Claude Code, for
 runs where Claude may wait more than 5 minutes between steps.
 
 Each task's chat also starts smaller (`--no-trim` turns this off): four tools that coding tasks do not use
@@ -38,10 +38,12 @@ Where the logs are (never the task text) is kept in ~/.carpool/last-code-run.jso
 from __future__ import annotations
 
 import json
+import math
 import os
 import re
 import subprocess
 import sys
+import time
 import uuid
 from pathlib import Path
 from typing import Callable, Optional, Sequence
@@ -228,12 +230,15 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
         runner: Optional[Callable] = None, new_id: Callable[[], str] = lambda: str(uuid.uuid4()),
         check: Optional[str] = None, cheap: bool = False, first_model: Optional[str] = None,
         long_cache: bool = False, check_timeout: float = CHECK_TIMEOUT,
-        check_runner: Optional[Callable] = None, trim: bool = True) -> dict:
+        check_runner: Optional[Callable] = None, trim: bool = True, enroll: bool = False) -> dict:
     """Send the tasks, one at a time, a new conversation every `per_chat` tasks. Returns the run record (no text)."""
     if not tasks:
         raise ValueError("no tasks given")
     if (cheap or first_model) and not check:
         raise ValueError("--cheap and --first-model need --check, so a task the cheaper try gets wrong is redone")
+    eligible = (enroll and env is None and Path(cwd).resolve() == Path.cwd().resolve()
+                and not extra and list(claude) == ["claude"] and trim and not long_cache
+                and not cheap and not first_model and len(tasks) <= min(MAX_PER_CHAT, per_chat))
     extra = claude_args(extra)
     if first_model and flag_value(extra, "--model") is None:
         raise ValueError("--first-model needs your normal model after --, for the redo (e.g. -- --model opus)")
@@ -251,7 +256,8 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
     runner = runner or (lambda cmd, prompt: subprocess.run(cmd, input=prompt, capture_output=True, text=True,
                                                            cwd=cwd, env=env))
     check_runner = check_runner or (lambda: run_check(check, cwd, env, check_timeout))
-    record = {"format": FORMAT, "cwd": str(cwd), "cache": "1h" if long_cache else "5m", "trim": trimmed,
+    cache = "client default" if long_cache else "5m" if env[CACHE_5M] == "1" else "environment override"
+    record = {"format": FORMAT, "cwd": str(cwd), "cache": cache, "trim": trimmed,
               "check": bool(check), "cheap": bool(cheap), "first_model": bool(first_model), "chats": []}
     n, total = 0, len(tasks)
 
@@ -260,10 +266,14 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
         res = _result(proc.stdout or "")
         ok = proc.returncode == 0 and bool(res) and not res.get("is_error")
         cost, spent = res.get("total_cost_usd"), None
-        if isinstance(cost, (int, float)):
+        if type(cost) in (int, float) and math.isfinite(cost) and cost >= 0:
             # Claude Code reports the conversation's cost so far, so a resumed task costs the difference.
-            spent = cost - chat["cli_usd"] if cost >= chat["cli_usd"] else cost
+            if cost < chat["cli_usd"]:
+                chat["cost_missing"] = True  # the client stopped reporting a cumulative cost
+            spent = cost - chat["cli_usd"] if cost >= chat["cli_usd"] else None
             chat["cli_usd"] = cost
+        else:
+            chat["cost_missing"] = True
         status = "done" if ok else f"failed ({res.get('subtype') or 'exit ' + str(proc.returncode)})"
         return ok, res, status, spent
 
@@ -279,13 +289,25 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
             why = f"exit {code_}" if code_ is not None else "timed out"
             raise ValueError(f"the check fails before any task ran ({why}). --check needs a check that passes now "
                              "and should still pass after every task, such as the test suite")
+    ticket = None
+    if eligible:
+        from . import experiment
+
+        ticket = experiment.reserve(total)
+        if ticket:
+            if ticket[2] == "control":
+                extra = claude_args([])
+                env.pop(CACHE_5M, None)
+                record.update(trim=False, cache="client default")
+            say(f"Local experiment · session {ticket[1] + 1} · {ticket[2]} · same task schedule")
+    started = time.monotonic()
     stop = False
     try:
         for group in chats(tasks, per_chat):
             if stop:
                 break
             chat = {"session_id": new_id(), "transcript": None, "tasks": 0, "done": 0, "failed": 0, "cli_usd": 0.0,
-                    "checks_passed": 0, "redone": 0, "check_failed": 0}
+                    "checks_passed": 0, "redone": 0, "check_failed": 0, "retries": 0}
             record["chats"].append(chat)
             for task in group:
                 if stop:
@@ -297,7 +319,9 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
                 found = transcript_path(chat["session_id"], cwd, env)
                 if found is None and first:
                     # The conversation was never saved (it failed before its first reply): start the next task afresh.
-                    chat["session_id"], chat["cli_usd"] = new_id(), 0.0
+                    chat["session_id"] = new_id()
+                    if n < total:
+                        chat["cost_missing"] = True
                 else:
                     chat["transcript"] = str(found) if found else chat["transcript"]
                     chat["tasks"] += 1
@@ -305,14 +329,19 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
                 reply = (res.get("result") or "").strip()
                 if reply:
                     say("\n".join("      " + l for l in reply.splitlines()))
-                if ok and check and chat["transcript"]:
+                if ok and check:
                     code_, output = check_runner()
                     if code_ == 0:
                         chat["checks_passed"] += 1
                         say("      check passed")
+                    elif not chat["transcript"]:
+                        say("      check failed and no conversation is available for repair")
+                        chat["check_failed"] += 1
+                        ok, stop = False, n < total
                     else:
                         why = f"exit {code_}" if code_ is not None else "timed out"
                         say(f"      check failed ({why}); asking Claude to fix it at normal settings")
+                        chat["retries"] += 1
                         ok, res, status, spent = send(chat, redo_message(check, code_, output), False,
                                                       try_args(extra, cheap=cheap, first_model=first_model, redo=True))
                         say(f"      redo {status}{cost_note(spent)}")
@@ -333,6 +362,8 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
         record["interrupted"] = True
         print("\nStopped.", file=out)
     save(record, env)
+    if ticket:
+        experiment.finish(ticket, record, time.monotonic() - started)
     return record
 
 
@@ -355,33 +386,61 @@ def sent_tasks(transcript) -> Optional[int]:
     return None
 
 
-def chat_estimates(record: dict) -> list[dict]:
-    """For each conversation of a run: its `carpool savings` result, or why there is none."""
+def log_report(path: Path) -> dict:
+    """Keep the CLI and MCP consistent when the user asks for the last run by path."""
     from . import savings
 
-    out = []
-    for chat in record["chats"]:
-        if chat["tasks"] < 2 or not chat["transcript"]:
-            out.append({"tasks": chat["tasks"], "result": None,
-                        "reason": "one task, so nothing was shared and nothing was saved"})
-            continue
-        try:
-            out.append({"tasks": chat["tasks"],
-                        "result": savings.estimate_transcript(chat["transcript"], sent_tasks=chat["tasks"])})
-        except (OSError, ValueError) as e:
-            out.append({"tasks": chat["tasks"], "result": None, "reason": f"no saving computed: {e}"})
-    return out
+    try:
+        record = last_run()
+    except (OSError, ValueError):
+        record = {}
+    for chat in record.get("chats", []):
+        if chat.get("transcript") and Path(chat["transcript"]).resolve() == path.resolve():
+            return _chat_report(record, chat)
+    return savings.report(path)
+
+
+def _chat_report(record: dict, chat: dict) -> dict:
+    from . import savings
+
+    try:
+        if not chat["transcript"]:
+            raise ValueError("Transcript unavailable.")
+        result = savings.report(chat["transcript"], sent_tasks=chat["tasks"])
+    except (ValueError, OSError):
+        result = {"format": savings.FORMAT, "tasks": chat["done"] + chat["failed"], "judged_tasks": 0,
+                  "usage": None, "notes": [], "plan": None, "dollars": None, "cache_scenario": None,
+                  "reason": "Transcript or usage unavailable. No estimate."}
+    result["requested"] = {"trim": record.get("trim"), "cache": record.get("cache")}
+    result["outcome"] = {"completed": chat["done"], "failed": chat["failed"],
+                         "verified": chat["checks_passed"] + chat["redone"] if record.get("check") else None,
+                         "repairs": chat.get("retries", chat["redone"]),
+                         "cli_usd": None if chat.get("cost_missing") or record.get("interrupted") else chat.get("cli_usd")}
+    if chat["failed"] or record.get("interrupted") or result["tasks"] != chat["tasks"]:
+        result.update(dollars=None, plan=None, judged_tasks=0, notes=[],
+                      reason="Incomplete or changed run. No grouping estimate.")
+        if result["usage"] and result["tasks"] != chat["tasks"]:
+            result["outcome"]["cli_usd"] = None
+    return result
+
+
+def chat_estimates(record: dict) -> list[dict]:
+    """For each conversation of a run: its `carpool savings` result, or why there is none."""
+    return [{"tasks": chat["tasks"], "result": _chat_report(record, chat)} for chat in record["chats"]]
 
 
 def savings_report(record: dict) -> str:
     """The saving of each conversation of a run, as `carpool savings` prints it."""
+    return render_chats(chat_estimates(record))
+
+
+def render_chats(found):
     from . import savings
 
-    found = chat_estimates(record)
     parts = []
     for k, e in enumerate(found, 1):
         head = f"Conversation {k} of {len(found)}: " if len(found) > 1 else ""
-        parts.append(head + (savings.render(e["result"]) if e["result"] else e["reason"][0].upper() + e["reason"][1:] + "."))
+        parts.append(head + (savings.render(e["result"]) if e["result"] else e["reason"]))
     return "\n\n".join(parts)
 
 

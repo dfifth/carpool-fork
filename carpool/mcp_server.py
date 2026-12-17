@@ -103,8 +103,8 @@ TOOLS = [
 SAVINGS_TOOL = {
     "name": "carpool_savings",
     "description": (
-        "What a Claude Code conversation saved by doing several tasks in one chat instead of one fresh chat per "
-        "task, as a 90% range in API dollars and plan usage, read from its log. No model calls. With no arguments: "
+        "Recorded usage and estimated context reuse against fresh chats after the first task. "
+        "Plan estimates use inferred weights. No model calls. With no arguments: "
         "the last `carpool code` run. Give `log` (a conversation .jsonl) or `folder` (its newest conversation)."
     ),
     "inputSchema": {"type": "object", "additionalProperties": False,
@@ -212,9 +212,10 @@ def tool_savings(args):
         raise ValueError("give log or folder, not both")
     if not args.get("log") and not args.get("folder"):
         record = code.last_run()
-        return {"text": code.savings_report(record), "chats": code.chat_estimates(record)}
+        chats = code.chat_estimates(record)
+        return {"text": code.render_chats(chats), "chats": chats}
     path = Path(args["log"]).expanduser() if args.get("log") else code.latest_transcript(Path(args["folder"]).expanduser())
-    result = savings.estimate_transcript(path, sent_tasks=code.sent_tasks(path))
+    result = code.log_report(path)
     return {"text": savings.render(result), "estimate": result}
 
 

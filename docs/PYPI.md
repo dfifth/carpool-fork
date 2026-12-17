@@ -1,16 +1,20 @@
-# carpool
+# Carpool for Claude Code
 
-**trying to make LLM calls cheaper while preserving quality :)**
-
-Carpool groups independent tasks, checks their answers, and retries the ones that fail. Think extracting the same fields from a folder of invoices.
+Inspect a previous session with `carpool savings --latest` or start one with `carpool code "explain how retries work"`.
+Live tasks use your signed-in Claude Code CLI, can edit files, and consume quota.
 
 ```bash
 pip install carpool-agents
-carpool bench
+carpool savings --demo
 ```
 
-The demo runs offline with a mock model. It needs no API key.
+The demo reads a synthetic transcript offline. A report shows recorded usage and estimates the cost of
+doing later tasks in fresh chats. If you already use one chat, you already get that reuse.
+To compare startup trimming and shorter cache writes against your existing workflow,
+install `carpool-agents[experiment]` and read the [local trial guide](https://github.com/nmayp/carpool/blob/main/docs/guides/session-measurement.md#local-experiment).
 
-Use Carpool as a Python library, from the command line, or through an MCP client. The GitHub repo has setup guides, examples, and measured results for different workloads.
+With no tasks, `carpool code` starts a relay that can resend your last request to the provider while idle and incur costs.
+Use `carpool code --no-resends` to disable idle requests, or launch `claude` directly to bypass the relay.
 
-[GitHub](https://github.com/nmayp/carpool) · [Measured results](https://github.com/nmayp/carpool/blob/main/docs/RESULTS.md)
+Carpool also provides a Python library, task batching, checks and MCP tools.
+[GitHub](https://github.com/nmayp/carpool) · [Evidence and limits](https://github.com/nmayp/carpool#results)

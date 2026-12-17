@@ -2,6 +2,14 @@
 
 Changelog started 27 November 2026.
 
+## Unreleased
+
+- Separate transcript counts, cache lifetime evidence, cost scenarios and grouping estimates. Include single tasks,
+  unknowns and losses. Try `carpool savings --demo`, `--month` and `--html`.
+- Add an optional local shared-chat experiment, aggregate exports and an offline paired pilot scorer.
+- Add Claude Code profiles, `doctor`, `status`, `install` and `uninstall`. Disable idle requests with `--no-resends`.
+- Count only scored records toward replay accuracy, uncertainty and the minimum evidence threshold.
+
 ## 0.4.0 — 17 Dec 2026
 
 - `carpool savings` now computes the fresh-chat cost from the log instead of multiplying a replay by a fitted

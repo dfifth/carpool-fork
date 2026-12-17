@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Optional
 
 FORMAT = "carpool-replay-submission/1"
-ROW_KEYS = ("plan", "cache_state", "n", "correct", "quality", "quality_basis", "unresolved", "requests",
+ROW_KEYS = ("plan", "cache_state", "n", "labeled_n", "correct", "quality", "quality_basis", "unresolved", "requests",
             "retry_requests", "input_tokens", "cached_input_tokens", "cache_write_tokens", "output_tokens",
             "cost_usd", "cost_basis", "cost_per_correct", "elapsed_seconds", "tokens_estimated", "models",
             "quality_ci", "regression_rate_upper", "saving_ci")
@@ -36,11 +36,13 @@ def make_submission(rep: dict, *, task: str, kind: str, data: str, by: str, note
         x = {k: r.get(k) for k in ROW_KEYS}
         x["regressions"] = len(r.get("regressions") or [])
         x["improvements"] = len(r.get("improvements") or [])
-        if x.get("quality_ci") is None and r.get("correct") is not None and r.get("n"):  # reports made before intervals
+        scored = r.get("labeled_n") if r.get("quality_basis") == "expected answers" else None
+        scored = r.get("n") if scored is None else scored
+        if x.get("quality_ci") is None and r.get("correct") is not None and scored:  # reports made before intervals
             from .replay import wilson
 
-            x["quality_ci"] = [round(v, 4) for v in wilson(r["correct"], r["n"])]
-            x["regression_rate_upper"] = round(wilson(x["regressions"], r["n"])[1], 4)
+            x["quality_ci"] = [round(v, 4) for v in wilson(r["correct"], scored)]
+            x["regression_rate_upper"] = round(wilson(x["regressions"], scored)[1], 4)
         rows.append(x)
     rec = rep["recommendation"]
     return {
@@ -104,6 +106,10 @@ def board(dir_: str) -> tuple[str, list[str]]:
     subs = _load(dir_)
     errors = []
     lines = ["# Results board", "",
+             "## Claude Code", "",
+             "[Measure your own settings](guides/session-measurement.md#local-experiment) · "
+             "[Replication form](../.github/ISSUE_TEMPLATE/claude-code-comparison.yml)", "",
+             "## Replay workloads", "",
              "Replays submitted with `carpool submit` (see docs/guides/EVALUATE.md). Each row is one workload: what the "
              "planner recommended against direct calls on held-out records. Synthetic and real data are marked. "
              "Failures are as useful as wins.", "",
@@ -129,7 +135,10 @@ def board(dir_: str) -> tuple[str, list[str]]:
         model = b.get("primary") if isinstance(b.get("primary"), str) else (b.get("kind") or "?")
         q = lambda r: "?" if r.get("quality") is None else f"{r['quality']:.0%}"  # noqa: E731
         ru = best.get("regression_rate_upper")
-        lines.append(f"| {s['task']} | {s['kind']} | {s['data']} | {model} | {s['records'].get('held_out')} | "
+        held_out = str(s["records"].get("held_out"))
+        if d.get("quality_basis") == "expected answers" and d.get("labeled_n") not in (None, d.get("n")):
+            held_out += f" ({d['labeled_n']} labeled)"
+        lines.append(f"| {s['task']} | {s['kind']} | {s['data']} | {model} | {held_out} | "
                      f"{rec['plan']}{'' if rec.get('cache_state') in (None, 'none') else ' (' + rec['cache_state'] + ')'} | "
                      f"{saving} | {q(d)} → {q(best)} | {best.get('regressions', 0)}"
                      f"{'' if ru is None else f' (≤{ru:.0%})'} | {s['by']} | [{name}](../results/community/{name}) |")

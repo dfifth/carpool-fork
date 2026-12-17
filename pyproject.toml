@@ -24,6 +24,7 @@ Changelog = "https://github.com/nmayp/carpool/blob/main/CHANGELOG.md"
 anthropic = ["anthropic"]
 litellm = ["litellm"]
 card = ["Pillow>=10.1"]
+experiment = ["numpy"]
 dev = ["pytest", "Pillow>=10.1", "numpy", "requests"]  # numpy and requests: the optimizer-lab tests
 
 [project.scripts]
