@@ -5,6 +5,8 @@
   carpool run    tasks.jsonl --backend anthropic | cmd:"claude -p"
   carpool bench  [tasks.jsonl]          # offline: 24 calls vs 1 carpool, mock model
   carpool stats  results/run.json       # summarise a saved benchmark (bench/real.py output)
+  carpool code "fix A" "fix B" "fix C"  # tasks one after another in one Claude Code conversation, then the saving
+  carpool savings                       # the saving of the last `carpool code` run (or a log path, or --latest)
   carpool compile calls.jsonl --task "..." --out compiled/solve.py   # logged model calls -> a plain function
   carpool extract workload.json --backend mock --out results.jsonl   # bulk structured extraction
   carpool audit usage.jsonl --prices prices.json --json audit.json    # read-only spend audit
@@ -108,9 +110,77 @@ def cmd_setup(a):
     from .setup import setup_agents
 
     try:
-        return setup_agents(a.agent, remove=a.remove, backup=not a.no_backup, status_line=a.status_line)
+        return setup_agents(a.agent, remove=a.remove, backup=not a.no_backup, status_line=a.status_line,
+                            skill=not a.no_skill)
     except (OSError, ValueError) as exc:
         sys.exit(f"carpool setup: {exc}")
+
+
+def cmd_savings(a):
+    from . import code, savings
+
+    try:
+        if a.log is not None and a.latest:
+            raise ValueError("give a log path or --latest, not both")
+        if a.log is None and not a.latest:
+            record = code.last_run()
+            if a.json:
+                print(json.dumps(code.chat_estimates(record), indent=1))
+            else:
+                print(code.savings_report(record))
+            return 0
+        path = code.latest_transcript(Path.cwd()) if a.latest else a.log
+        result = savings.estimate_transcript(path, sent_tasks=code.sent_tasks(path))
+    except (OSError, ValueError) as e:
+        sys.exit(f"carpool savings: {e}")
+    print(json.dumps(result, indent=1) if a.json else savings.render(result))
+    return 0
+
+
+def cmd_code(a):
+    import shlex
+
+    from . import code, keepalive
+
+    tasks = list(a.tasks)
+    if not tasks and not a.file:
+        # No tasks: the usual interactive Claude Code, through the keepalive relay.
+        batch_only = [f for f, on in (("--check", a.check), ("--cheap", a.cheap), ("--first-model", a.first_model),
+                                      ("--no-trim", a.no_trim), ("--long-cache", a.long_cache)) if on]
+        if batch_only:
+            sys.exit(f"carpool code: {', '.join(batch_only)} only apply when tasks are given")
+        extra = code.trim_args(a.claude_args) if a.trim else list(a.claude_args)
+        return keepalive.run(shlex.split(a.claude), extra, drop_thinking=not a.keep_thinking)
+    if a.trim or a.keep_thinking:
+        sys.exit("carpool code: --trim and --keep-thinking only apply to the interactive chat (no tasks); "
+                 "with tasks the trim is on unless --no-trim")
+    try:
+        if a.file:
+            tasks += code.read_tasks_file(Path(a.file).read_text(encoding="utf-8"))
+        record = code.run(tasks, claude=shlex.split(a.claude), extra=a.claude_args, per_chat=a.max_per_chat,
+                          check=a.check, cheap=a.cheap, first_model=a.first_model, long_cache=a.long_cache,
+                          trim=not a.no_trim)
+    except (OSError, ValueError) as e:
+        sys.exit(f"carpool code: {e}")
+    print("\n" + code.summary(record))
+    if not a.no_savings:
+        print("\n" + code.savings_report(record))
+    if record.get("interrupted"):
+        return 130
+    return 1 if any(c["failed"] for c in record["chats"]) else 0
+
+
+def cmd_keepalive(a):
+    import shlex
+
+    from . import keepalive
+
+    if not 1 <= a.every < 60:
+        sys.exit("carpool keepalive: --every must be at least 1 and under 60 minutes (the cache lasts 60)")
+    if a.stop_after <= 0:
+        sys.exit("carpool keepalive: --stop-after must be above 0 hours")
+    return keepalive.run(shlex.split(a.claude), a.claude_args, upstream=a.upstream, keep_ttl=a.keep_ttl,
+                         every_s=a.every * 60, stop_after_s=a.stop_after * 3600, drop_thinking=not a.keep_thinking)
 
 
 def cmd_session(a):
@@ -919,6 +989,12 @@ def cmd_drift(a):
 
 
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    passed = []
+    if argv[:1] in (["code"], ["keepalive"]) and "--" in argv:
+        # `carpool code TASK ... -- CLAUDE OPTIONS`: everything after -- goes to claude unchanged.
+        i = argv.index("--")
+        argv, passed = argv[:i], argv[i + 1:]
     p = argparse.ArgumentParser(prog="carpool", description="Many agent tasks, one ride.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
@@ -949,12 +1025,72 @@ def main(argv=None):
     s.add_argument("--card", type=Path, help="write a 1200 × 630 PNG share card")
     s.set_defaults(fn=cmd_stats)
 
+    s = sub.add_parser("savings", help="how much one grouped session saved, from its own log (no second run)")
+    s.add_argument("log", type=Path, nargs="?",
+                   help="Claude Code transcript (JSONL) of the conversation that ran the tasks; for a subagent, its "
+                        "subagents/agent-*.jsonl. Without it: the last `carpool code` run")
+    s.add_argument("--latest", action="store_true", help="the newest Claude Code conversation of this folder")
+    s.add_argument("--json", action="store_true", help="print the result as JSON")
+    s.set_defaults(fn=cmd_savings)
+
+    s = sub.add_parser("code", help="Claude Code with Carpool's savings: tasks one after another in one "
+                                    "conversation, or (no tasks) your usual interactive chat",
+                       description="With tasks: run them one after another in one Claude Code conversation, with a "
+                                   "smaller start-up block and the 5-minute cache, then print the saving against one "
+                                   "new conversation per task (default: --permission-mode acceptEdits). With no "
+                                   "tasks: start your usual interactive Claude Code through the keepalive relay "
+                                   "(warm cache through breaks; old thinking left out when the cache has expired "
+                                   "anyway). Anything after -- goes to claude unchanged.")
+    s.add_argument("tasks", nargs="*", help="one task per argument; none for the interactive chat")
+    s.add_argument("--file", help="tasks file: one per line, or separated by lines holding only ---")
+    s.add_argument("--max-per-chat", type=int, default=12,
+                   help="start a new conversation after this many tasks (default 12, the most tested)")
+    s.add_argument("--claude", default="claude", help="the Claude Code command (default: claude)")
+    s.add_argument("--no-savings", action="store_true", help="do not print the saving at the end")
+    s.add_argument("--long-cache", action="store_true",
+                   help="keep Claude Code's 1-hour prompt cache (default here: 5 minutes, which is listed cheaper)")
+    s.add_argument("--check", metavar="CMD",
+                   help="run CMD after each task; if it fails, ask Claude once to fix it, at normal settings")
+    s.add_argument("--cheap", action="store_true",
+                   help="first try of each task at low effort (needs --check: a failed check is redone normally)")
+    s.add_argument("--first-model", metavar="MODEL",
+                   help="first try of each task on MODEL; the redo uses your --model after -- (needs --check)")
+    s.add_argument("--no-trim", action="store_true",
+                   help="with tasks: keep the full start-up block (by default four unused tools are left out and "
+                        "skill descriptions are cut to 150 characters)")
+    s.add_argument("--trim", action="store_true",
+                   help="interactive chat: also use the smaller start-up block (turns off workflows, /loop timers, "
+                        "review findings and the session list)")
+    s.add_argument("--keep-thinking", action="store_true",
+                   help="interactive chat: keep old thinking even after the cache has expired")
+    s.set_defaults(fn=cmd_code, claude_args=[])
+
+    s = sub.add_parser("keepalive", help="run Claude Code with its prompt cache kept warm through breaks",
+                       description="Run Claude Code through a local relay that resends its last request with "
+                                   "max_tokens 0 every 55 minutes while you are away, so a break of more than an "
+                                   "hour does not write the whole conversation to the cache again. Anything after "
+                                   "-- goes to claude unchanged.")
+    s.add_argument("--claude", default="claude", help="the Claude Code command (default: claude)")
+    s.add_argument("--every", type=float, default=55, metavar="MIN",
+                   help="resend this many minutes after the last request (default 55; the cache lasts 60)")
+    s.add_argument("--stop-after", type=float, default=4, metavar="HOURS",
+                   help="stop resending after this long with no requests (default 4)")
+    s.add_argument("--keep-ttl", action="store_true",
+                   help="leave Claude Code's cache length alone (default: ask for the 1-hour cache, which an API "
+                        "key does not get by default; with a 5-minute cache nothing is resent)")
+    s.add_argument("--upstream", help="where to forward (default: $ANTHROPIC_BASE_URL or https://api.anthropic.com)")
+    s.add_argument("--keep-thinking", action="store_true",
+                   help="keep old thinking even after a break the resends did not bridge")
+    s.set_defaults(fn=cmd_keepalive, claude_args=[])
+
     s = sub.add_parser("setup", help="register carpool with installed agents")
     s.add_argument("--agent", action="append", choices=["claude", "codex", "cursor", "gemini", "opencode"],
                    help="configure this agent (repeatable; defaults to detected agents)")
     s.add_argument("--remove", action="store_true", help="remove carpool configuration")
     s.add_argument("--no-backup", action="store_true", help="skip .carpool.bak files")
     s.add_argument("--status-line", action="store_true", help="enable live tokens with --agent claude if no display is configured")
+    s.add_argument("--no-skill", action="store_true",
+                   help="skip the user-level carpool skill (the Claude Code plugin already has it)")
     s.set_defaults(fn=cmd_setup)
 
     s = sub.add_parser("session", help="measure and compare recorded subscription coding sessions")
@@ -1268,6 +1404,8 @@ def main(argv=None):
     s.set_defaults(fn=cmd_bench)
 
     a = p.parse_args(argv)
+    if a.cmd in ("code", "keepalive"):
+        a.claude_args = passed
     return a.fn(a) or 0
 
 

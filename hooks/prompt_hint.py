@@ -5,6 +5,8 @@ Runs when the user's message arrives, before any tool call. If the message descr
 several independent items and does not ask for subagents, it adds one short note to
 the model's context. It never blocks anything.
 
+It is also silent for tasks sent by `carpool code` (CARPOOL_CODE=1), which already split the request.
+
 The user wins when in doubt:
   * a request for subagents ("delegate each module", "one subagent per file",
     "use the Agent tool", "spawn ...") -> silent;
@@ -77,6 +79,9 @@ def main() -> int:
     if event.get("agent_id"):
         # The prompt a subagent receives: the fan-out decision was already made upstream.
         decision, note = "subagent", None
+    elif os.environ.get("CARPOOL_CODE") == "1":
+        # A task sent by `carpool code`: the request was already split into tasks.
+        decision, note = "carpool-code", None
     else:
         decision, note = decide(prompt)
     base = os.environ.get("CLAUDE_PLUGIN_DATA") or os.path.join(tempfile.gettempdir(), "carpool-hook")

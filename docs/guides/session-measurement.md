@@ -60,6 +60,124 @@ carpool session compare --baseline "$report_dir/baseline.json" \
   --candidate "$report_dir/candidate.json"
 ```
 
+## estimate one session's saving without a second run
+
+`carpool savings` reads the transcript of one conversation that ran several tasks, sent one message at a time, and
+estimates what that saved against one fresh conversation per task, in API dollars and in plan usage, printed as
+S ± u (a 90% range), with no model call and no baseline run. For a Claude Code helper, pass its `subagents/agent-*.jsonl` log.
+
+```bash
+carpool savings ~/.claude/projects/<project>/<session>/subagents/agent-<id>.jsonl
+```
+
+It is tested only on Claude Sonnet 5.5 helpers doing 6 to 12 small bug fixes, and it cannot split a helper that got
+every task in its launch prompt. The output adds a note when a log is outside the tested setup.
+[What was tested](../../results/savings/README.md)
+
+`carpool code` runs coding tasks that way for you: each task is sent to one Claude Code conversation after the
+previous one has finished (a new conversation every 12 tasks), and the saving is printed at the end. Options after
+`--` go to `claude` unchanged; without a permission option it adds `--permission-mode acceptEdits`, so edits work but
+shell commands need your own option, for example `-- --allowedTools Bash`.
+
+```bash
+carpool code --file tasks.txt -- --allowedTools Bash
+```
+
+`carpool savings` with no argument reads the last `carpool code` run; `carpool savings --latest` reads the newest
+conversation of the current folder, which is what `/carpool:savings` shows inside Claude Code. These are main
+conversations, usually on Claude Opus 5.5, which no held-out test has covered yet.
+
+### the 5-minute cache
+
+`carpool code` sets Claude Code's `FORCE_PROMPT_CACHING_5M=1`, so its prompt cache is written for 5 minutes (listed
+at 1.25 times the input price) instead of 1 hour (2 times). Tasks are sent one after another, so the cache is reused
+within seconds. Nothing Claude reads or writes changes. One real run confirmed the setting gives 5-minute writes only;
+repriced, the 7 saved one-task chats would have cost 21.0% to 26.2% less at list price, and the saved 3-task
+`carpool code` run 18.7% less ([`r59-cache-5m.json`](../../results/savings/r59-cache-5m.json)). The saving printed at
+the end does not include this: it prices cache writes at 1.25 times on both sides.
+
+Limits: if more than 5 minutes pass between two calls, for example during a long test run, the cache is written
+again. Whether the plan meter counts 5-minute writes as cheaper is not known. The setting is read by Claude Code but
+not documented, so a later version may drop it. `--long-cache` keeps the 1-hour cache.
+
+### the smaller start-up block
+
+Every Claude Code request starts with the same block: the system prompt, the tool list and the skills list. With
+tasks, `carpool code` passes Claude Code a `--settings` value that leaves out four tools these runs do not use
+(Workflow, ScheduleWakeup, ReportFindings, ListAgents) and cuts each skill description to 150 characters. Nothing
+else changes: the same model, the same effort, the same prompts. On a local fake API (no model call), the first
+request of one chat went from 123,031 to 97,359 characters (20.9% smaller).
+
+In R62, 72 one-prompt sessions on 12 SWE-bench Verified issues (Claude Opus 5.5, effort medium, 2 tries per issue
+per arm), the trimmed sessions cost 19.8% less per resolved issue (90% range 9.4% to 32.5%) and resolved 17 of 24
+against 16 of 24, with no issue lost. All of the saving came from the smaller block
+([`r62-startup-trim.json`](../../results/savings/r62-startup-trim.json)). That run also appended a short-reply line to
+the system prompt; it made the replies 6.8% longer, not shorter, so it is not shipped.
+
+Limits: Python bug fixes only, one prompt per chat, 24 tries per arm, so a small drop in quality would not show. The
+share of the bill the block takes is largest in short chats; projected on 13 public long human chats it is about
+1.8%. The tool and skills lists differ by Claude Code version and account, so the cut differs too. If you give your
+own `--settings` after `--`, the trim is left out and yours is used. `--no-trim` turns it off.
+
+### the interactive chat
+
+`carpool code` with no tasks starts your usual interactive Claude Code, with any options after `--`, through a
+relay on `127.0.0.1` (the same as `carpool keepalive`). The relay forwards every request unchanged except in the
+two cases below, writes nothing to disk, and prints what it did when the chat ends.
+
+- **A warm cache through breaks.** It asks Claude Code for the 1-hour cache, which an API key does not get by
+  default. When the chat has been idle for 55 minutes, it sends the last request again with no output
+  (`max_tokens` 0), which reads the cache and renews it; it stops after 4 hours without activity. In the live check
+  (R68, Claude Opus 5.5) the resend read the whole 17,970-token chat at 55 minutes and cost $0.0036; after a
+  70-minute break the next message read 14,011 tokens from the cache and wrote 4,004 again. Without the resend all
+  of it would have been written again: about $0.10 kept on that break, estimated, since there was no control run.
+  The registered check failed on that partial re-write, which after the fact looks like Claude Code changing its own
+  second request: a later check (R70) saw the same re-write with no break ([`r68-keepalive.json`](../../results/savings/r68-keepalive.json)).
+- **Old thinking left out after a long break.** Claude Code asks the API to keep every turn's thinking. When a
+  break outlasted the cache anyway, the whole chat is written again; at that request the relay asks the API to
+  keep thinking only from that turn on, and keeps that starting turn afterwards, so the cache prefix stays the same.
+  In a three-turn live check (R73) the API left out 919 tokens and every later request read the whole cache. That is
+  under 1.5% of that chat's bill. In R72, 8 two-turn bug fixes were resolved with and without the thinking dropped
+  ([`r72-thinking-drop.json`](../../results/savings/r72-thinking-drop.json)). `--keep-thinking` turns it off.
+
+`--trim` adds the smaller start-up block to the chat. It is off by default here, because in your own chats you may
+use the four tools it leaves out: workflows, `/loop` timers, review findings and the session list.
+
+Limits: checked only with Claude Code 2.1.348 and Claude Opus 5.5, and not with a claude.ai subscription login,
+where Claude Code may reach the API differently. Each resend costs a cache read of the whole chat. The savings
+depend on how often you take long breaks; no long chat was run live.
+
+### a check after every task
+
+`--check CMD` runs CMD in the project folder before the first task and after each task. If it fails before any task,
+nothing is sent: the check has to pass now and keep passing, like a test suite. If it fails after a task, Claude gets
+one message in the same conversation with the check's exit code and the last 40 lines of its output, and is asked to
+fix the cause without weakening or skipping the check. If the check still fails, the task counts as failed and the
+run stops, so later tasks do not build on broken code. The run record keeps counts only, not the command or its
+output; `carpool savings` counts the fix under its task.
+
+```bash
+carpool code --check "pytest -q" --file tasks.txt -- --allowedTools Bash
+```
+
+A check is not useful for tasks that are meant to leave tests failing until a later task, and it adds the time of
+one check run per task.
+
+### cheaper first tries
+
+Both options below need `--check`, so a task the cheaper try gets wrong is redone the normal way. They trade time for
+money: a redo costs more than getting it right the first time.
+
+- `--cheap` sends each task at `--effort low`. The redo uses your `--effort` after `--`, or `medium`, Claude Code's
+  default for Claude Opus 5.5.
+- `--first-model MODEL` sends each task to MODEL first. The redo uses your `--model` after `--`, which is required.
+  Switching models in a conversation means the cache is written again for the other model.
+
+Not yet tested on real code. In 7 earlier tests of Claude Code helpers on small fixture tasks (Claude Opus 5.5),
+low effort cut the bill by 1.4% to 23.7% depending on the task, and every task was accepted at both efforts
+([`claude-code-scorecard.json`](../../bench/optimizer_lab/results/claude-code-scorecard.json)). Real code is harder;
+with a check and redos the saving can be smaller, or a loss when many tasks need a redo.
+
 ## share a comparison
 
 Use the two [measurements above](#measure-usage-and-quality) to write a Markdown report you can paste

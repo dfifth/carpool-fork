@@ -1,5 +1,13 @@
 {
- "label": "public plugin test (PLAN-public-plugin-test.md): Claude Code sessions with and without the Carpool plugin on 12 SWE-bench Verified issues, 2026-12-10; graded in venvs, not the official Docker harness",
+ "label": "public plugin test: Claude Code sessions with and without the Carpool plugin on 12 SWE-bench Verified issues, 2026-12-10; graded in venvs, not the official Docker harness",
+ "hypothesis": "With the plugin loaded, a session given six related issues costs at least 25% less per resolved issue at Claude Opus 5.5 list prices than the same session without it, and resolves no fewer issues. Disproved if the saving is under 25% or the plugin arm resolves fewer issues.",
+ "gate": [
+  "1. The plugin arm resolves at least as many issues as the off arm, minus 2, out of 48 each.",
+  "2. No issue that the off arm resolves in at least 3 of 4 sessions is resolved in at most 1 of 4 by the plugin arm.",
+  "3. The cost saving per resolved issue is at least 25%.",
+  "4. Its lower bound (one-sided 90% bootstrap, resampling sessions within batch) is at least 25%."
+ ],
+ "gate_reading": "Fixed before any session ran. All four passing supports 'Carpool saves at least 25% on these public tasks'. (3) passing without (4) is promising but not established. (1) or (2) failing means the schedule costs quality on real tasks.",
  "full_run": {
   "label": "live measurement: Claude Code sessions with and without the Carpool plugin on SWE-bench Verified issues, graded in venvs (not the official Docker harness)",
   "weights": {

@@ -5,7 +5,7 @@
   "off": "the neutral prompt with 'Give each issue to its own subagent, one subagent per issue, and check each result.'",
   "on": "'/carpool:helper ' followed by the neutral prompt"
  },
- "gate": "the four conditions of PLAN-public-plugin-test.md on the bill, written in DIARY.md before the run (2026-12-10 10:18 UTC)",
+ "gate": "the four conditions in the gate of public-plugin-test.json, on the bill, written in DIARY.md before the run (2026-12-10 10:18 UTC)",
  "full_run": {
   "label": "live measurement: Claude Code sessions with and without the Carpool plugin on SWE-bench Verified issues, graded in venvs (not the official Docker harness)",
   "weights": {

@@ -23,7 +23,25 @@ def call(name, args):
 
 def test_mcp_lists_tools():
     r = handle({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
-    assert {t["name"] for t in r["result"]["tools"]} == {"carpool_prompt", "carpool_verify", "carpool_run", "carpool_lookup"}
+    assert {t["name"] for t in r["result"]["tools"]} == {"carpool_prompt", "carpool_verify", "carpool_run", "carpool_lookup",
+                                                          "carpool_savings"}
+
+
+def test_mcp_savings_reads_a_log_or_a_folder(tmp_path, monkeypatch):
+    from tests.test_savings import subagent_log
+    log = subagent_log(tmp_path / "agent-m.jsonl")
+    r = call("carpool_savings", {"log": str(log)})["structuredContent"]
+    assert r["estimate"]["method"] == "v4" and "API dollars:  saved" in r["text"]
+    from carpool import code
+    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "config"))
+    (tmp_path / "repo").mkdir()
+    proj = code.project_dir(tmp_path / "repo")
+    proj.mkdir(parents=True)
+    subagent_log(proj / "chat.jsonl")
+    f = call("carpool_savings", {"folder": str(tmp_path / "repo")})["structuredContent"]
+    assert f["estimate"]["dollars"] == r["estimate"]["dollars"]
+    assert call("carpool_savings", {"log": str(log), "folder": str(tmp_path)})["isError"]
+    assert call("carpool_savings", {"log": str(tmp_path / "missing.jsonl")})["isError"]
 
 
 def test_mcp_prompt_then_verify():

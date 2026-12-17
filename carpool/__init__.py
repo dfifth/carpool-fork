@@ -19,7 +19,7 @@ from .schema import Schema
 from .easy import ItemTask, Unresolved, amap, map, task  # noqa: A004 - carpool.map is the point
 from .extract import in_range, matches, one_of, required
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 __all__ = [
     "AnthropicBackend", "CommandBackend", "MockBackend", "make_backend",
     "build_batch_prompt", "build_single_prompt", "parse_batch", "parse_single",

@@ -1,4 +1,4 @@
-"""Run the public plugin test (`PLAN-public-plugin-test.md`): Claude Code sessions with and without the Carpool plugin on
+"""Run the public plugin test: Claude Code sessions with and without the Carpool plugin on
 the SWE-bench Verified batches, then grade them and price them.
 
     python -m bench.optimizer_lab.swebench_sessions run --work WORK --batch sympy --index 1 [--tasks 3] [--budget 8]

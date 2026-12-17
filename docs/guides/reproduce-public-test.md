@@ -10,7 +10,7 @@ itself (no plugin, no request for helpers), Claude Code asked for one subagent p
 In the published run every arm resolved 44 of 48 and the cost per resolved issue was $0.0435, $0.1443 (3.3 times)
 and $0.0654 (1.5 times). So `/carpool:helper` cost 54.7% less than one subagent per issue and 50.2% more than
 Claude Code on its own.
-[Saved results](../../bench/optimizer_lab/results/public-own-arm.json) · [Plan and gate](../../bench/optimizer_lab/PLAN-public-plugin-test.md)
+[Saved results](../../bench/optimizer_lab/results/public-own-arm.json) · [Gate fixed before the run](../../bench/optimizer_lab/results/public-plugin-test.json)
 
 **What it costs.** The three arms of the published run cost $1.92, $6.35 and $2.88 at Claude Opus 5.5 list
 price, $11.14 in all for 24 sessions. With an API key that is roughly what you pay. On a subscription it counts
