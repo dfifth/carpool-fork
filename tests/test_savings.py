@@ -134,18 +134,26 @@ def test_needs_two_tasks(tmp_path):
         sv.estimate(sv.task_rows([[{"inp": 1, "cw": 10, "cr": 0, "out": 5}]]))
 
 
+def test_two_task_report(tmp_path, capsys):
+    log = subagent_log(tmp_path / "pair.jsonl", tasks=2)
+    assert main(["savings", str(log)]) == 0
+    assert "Estimated grouping effect on 1 task after the first." in capsys.readouterr().out
+
+
 def test_cli(tmp_path, capsys):
     log = subagent_log(tmp_path / "agent-x.jsonl")
     assert main(["savings", str(log)]) == 0
     out = capsys.readouterr().out
-    assert "API dollars:  saved" in out and "Plan usage:" in out and "Tested on" in out
+    assert "Estimated grouping effect" in out and "Plan usage:" in out and "Tested on" in out
     assert "% ± " in out and "90% range" in out
     assert "Tested on Claude Code helper chats (Sonnet 5.5)" in out.splitlines()
     assert main(["savings", str(log), "--json"]) == 0
     d = json.loads(capsys.readouterr().out)
     assert d["format"] == "carpool-savings/1" and 0 < d["dollars"]["saving"] < 1
-    with pytest.raises(SystemExit, match="carpool savings"):
-        main(["savings", str(jsonl(tmp_path / "empty.jsonl", prompt("only one task"), call("z", 1, 10, 0, 1)))])
+    log = jsonl(tmp_path / "single.jsonl", prompt("only one task"), call("z", 1, 10, 0, 1))
+    assert main(["savings", str(log), "--json"]) == 0
+    d = json.loads(capsys.readouterr().out)
+    assert d["usage"]["input"] == 1 and d["dollars"] is d["plan"] is None
 
 
 def test_plus_minus_text_never_narrows_the_range():
@@ -298,3 +306,15 @@ def test_v3_pieces():
     R, own = sv.replay_v3(tiny, "usd", 20_000, 6_000, 0)
     assert own == 0.0 and R > 0
     assert sv.conformal_q(range(1, 11), 0.9) == 10 and sv.conformal_q(range(1, 20), 0.9) == 18
+
+
+def test_negative_reuse_preserved_mixed_prices_suppressed(tmp_path):
+    a, b = call("a", 3, 10, 0, 100), call("b", 3, 10, 300000, 100)
+    log = tmp_path / "session.jsonl"
+    jsonl(log, prompt("explain the first bug"), a, prompt("now fix the parser"), b)
+    report = sv.report(log)
+    assert report["dollars"]["saving"] < 0 and "Negative savings" in sv.render(report)
+    b["message"]["model"] = "unknown"
+    jsonl(log, prompt("explain the first bug"), a, prompt("now fix the parser"), b)
+    report = sv.report(log)
+    assert report["usage"]["calls"] == 2 and report["dollars"] is report["cache_scenario"] is None

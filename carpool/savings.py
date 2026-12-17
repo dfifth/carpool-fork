@@ -1,25 +1,9 @@
-"""How much one carpool session saved, read from that session's own log. No second run, no model call.
+"""Claude Code transcript usage and the modeled cost of starting fresh for each task.
 
-A grouped session runs several tasks one after another in one conversation, so later tasks reuse what earlier ones
-read. `estimate` gives the share of cost saved on tasks 2..n against running each of those tasks in a fresh
-conversation (one helper per task), with a 90% range, in two currencies. It is not a saving against doing the tasks
-in the main conversation yourself, which the public SWE-bench check found cheaper than any way of delegating
-(bench/optimizer_lab/results/public-own-arm.json).
-
-- dollars: API list price with Anthropic's current ratios (cache write 1.25x input, cache read 0.05x, output 5x;
-  Claude Opus 5.5 and Sonnet 5.5). The first task costs the same either way and is not counted.
-- plan: subscription usage, weighted input + cache write + r * cache read + o * output. The weights (r, o) were fit
-  after the fact from plan-meter readings; the range is the union over the 90% set of weights.
-
-Method: replay each task's calls as if in a fresh conversation (carried context removed from every cache read, the
-fresh first-call cache write put back), then scale by a factor calibrated on 22 recorded sessions in 11 Python
-packages, where every task was also run alone twice. The range is split-conformal by package: half-width = the
-largest package error in the calibration set. Each saving is reported as S ± u: S is the middle of the range
-and u half its width. Numbers and checks: results/savings/README.md.
-
-Tested only on Claude Code subagent sessions (Sonnet 5.5) doing 6 to 12 small bug fixes in one conversation. In 8
-held-out sessions on 4 packages the calibration never saw, the range held 8 of 8 times, ±5.5 points for dollars and
-±10.4 for plan. Eight sessions cannot prove 90%; elsewhere, treat the range as a rough guide.
+The CLI uses the v4 replay and split-conformal calibration (R79). It compares tasks after
+the first against fresh conversations. Inferred plan weights do not measure quota.
+Legacy estimators remain available for reproducing historical experiments.
+See results/savings/README.md for the calibration checks and limitations.
 """
 from __future__ import annotations
 
@@ -48,10 +32,20 @@ _NOT_TASKS = ("<command-", "<local-command", "<bash-", "[Request interrupted", "
 def _usage(u: dict) -> dict:
     """Token counts of one call. cw1h is the part of the cache write kept for 1 hour, when the log says so."""
     split = u.get("cache_creation") if isinstance(u.get("cache_creation"), dict) else {}
+    if not {"input_tokens", "output_tokens"} <= u.keys():
+        raise ValueError("unrecognized Claude Code usage fields")
+    for counts, keys in [(u, ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")),
+                         (split, ("ephemeral_1h_input_tokens", "ephemeral_5m_input_tokens"))]:
+        if any(type(counts.get(k, 0)) is not int or counts.get(k, 0) < 0 for k in keys):
+            raise ValueError("invalid token counts")
     cw = int(u.get("cache_creation_input_tokens") or 0)
+    h = int(split.get("ephemeral_1h_input_tokens") or 0)
+    m = int(split.get("ephemeral_5m_input_tokens") or 0)
+    if min(m, h, cw) < 0 or h + m > cw:
+        raise ValueError("inconsistent cache write counts")
     return {"inp": int(u.get("input_tokens") or 0), "cw": cw,
             "cr": int(u.get("cache_read_input_tokens") or 0), "out": int(u.get("output_tokens") or 0),
-            "cw1h": min(cw, int(split.get("ephemeral_1h_input_tokens") or 0))}
+            "cw1h": h, "cw5m": m}
 
 
 def _text_of(content) -> Optional[str]:
@@ -61,7 +55,7 @@ def _text_of(content) -> Optional[str]:
     if isinstance(content, list):
         if any(isinstance(b, dict) and b.get("type") == "tool_result" for b in content):
             return None
-        texts = [b.get("text") or "" for b in content if isinstance(b, dict) and b.get("type") == "text"]
+        texts = [b.get("text") or "" for b in content if isinstance(b, dict) and b.get("type") == "text" and isinstance(b.get("text"), str)]
         return "\n".join(texts) if texts else None
     return None
 
@@ -75,7 +69,9 @@ def _prompt_kind(event: dict) -> Optional[str]:
     delivered = isinstance(origin, dict) and origin.get("kind") in ("coordinator", "agent", "user")
     if event.get("isMeta") and not delivered:
         return None
-    text = _text_of((event.get("message") or {}).get("content"))
+    if not isinstance(event.get("message"), dict):
+        return None
+    text = _text_of(event["message"].get("content"))
     if not (text and text.strip()) or text.lstrip().startswith(_NOT_TASKS):
         return None
     if delivered:
@@ -96,6 +92,8 @@ def read_transcript(path: Path | str, merge_followups: bool = True) -> dict:
     the largest output count. Only usage numbers and counts are kept, no text."""
     tasks: list[list[dict]] = []
     seen: dict[str, dict] = {}
+    missing_usage = set()
+    incomplete = False
     models: set[str] = set()
     kinds: list[str] = []
     merged = 0
@@ -103,6 +101,8 @@ def read_transcript(path: Path | str, merge_followups: bool = True) -> dict:
         try:
             event = json.loads(line)
         except ValueError:
+            if line.strip():
+                incomplete = True
             continue
         if not isinstance(event, dict):
             continue
@@ -118,10 +118,22 @@ def read_transcript(path: Path | str, merge_followups: bool = True) -> dict:
                 kinds.append(kind)
             continue
         message = event.get("message") if isinstance(event.get("message"), dict) else {}
-        if event.get("type") != "assistant" or not message.get("usage") or message.get("model") == SYNTHETIC:
+        if event.get("type") != "assistant" or message.get("model") == SYNTHETIC:
             continue
         ident = message.get("id") or event.get("requestId")
-        usage = _usage(message["usage"])
+        if not isinstance(ident, (str, type(None))):
+            raise ValueError("unrecognized Claude Code message ID")
+        if not message.get("usage"):
+            missing_usage.add(ident)
+            continue
+        if not isinstance(message["usage"], dict):
+            raise ValueError("unrecognized Claude Code usage fields")
+        if not {"cache_read_input_tokens", "cache_creation_input_tokens"} <= message["usage"].keys():
+            incomplete = True
+        try:
+            usage = _usage(message["usage"])
+        except (ValueError, TypeError, OverflowError) as exc:
+            raise ValueError("invalid Claude Code token counts") from exc
         if ident in seen:
             if usage["out"] >= seen[ident]["out"]:
                 seen[ident].update(usage)
@@ -132,11 +144,10 @@ def read_transcript(path: Path | str, merge_followups: bool = True) -> dict:
         tasks[-1].append(usage)
         if ident:
             seen[ident] = usage
-        if message.get("model"):
-            models.add(str(message["model"]))
+        models.add(str(message.get("model") or "unknown"))
     kept = [(t, k) for t, k in zip(tasks, kinds) if t]
     return {"tasks": [t for t, _ in kept], "models": models, "typed_tasks": sum(k == "typed" for _, k in kept),
-            "merged_followups": merged}
+            "merged_followups": merged, "incomplete": incomplete or bool(missing_usage.difference(seen))}
 
 
 def tasks_from_transcript(path: Path | str) -> tuple[list[list[dict]], set[str]]:
@@ -456,13 +467,130 @@ def plus_minus_text(r: dict) -> str:
     return f"{s:.1f}% ± {u:.1f}"
 
 
+def report(path: Path | str, sent_tasks: Optional[int] = None) -> dict:
+    """Local usage plus separate comparisons. Only the grouping estimate uses the v4 calibration."""
+    info = read_transcript(path, merge_followups=sent_tasks is None)
+    calls = [c for task in info["tasks"] for c in task]
+    if not calls:
+        raise ValueError("no Claude Code usage found in this transcript")
+    if info["incomplete"]:
+        raise ValueError("incomplete transcript or missing usage fields. Totals and savings unknown")
+    totals = {k: sum(c[k] for c in calls) for k in ("inp", "cw", "cr", "out", "cw5m", "cw1h")}
+    n = len(info["tasks"])
+    models = sorted(info["models"])
+    result = {"format": FORMAT, "tasks": n, "judged_tasks": 0, "models": models,
+              "dollars": None, "plan": None, "notes": []}
+    if n == 1:
+        result["reason"] = "One task. No conversation reuse to estimate."
+    elif sent_tasks is not None and n != sent_tasks:
+        result["reason"] = "Task count differs from the saved run. No grouping estimate."
+    elif len(models) != 1 or models[0] not in TESTED_MODELS + ("claude-opus-5-5",):
+        result["reason"] = "Mixed, unknown or unsupported model prices. No grouping estimate."
+    else:
+        try:
+            result = estimate_v4(task_rows(info["tasks"]), models=models, typed_tasks=info["typed_tasks"],
+                                 merged_followups=info["merged_followups"], sent_tasks=sent_tasks)
+        except ValueError:
+            result["reason"] = "Insufficient usage for the calibrated grouping estimate."
+    unknown = totals["cw"] - totals["cw5m"] - totals["cw1h"]
+    result["usage"] = {"calls": len(calls), "input": totals["inp"], "output": totals["out"],
+                       "cache_read": totals["cr"], "cache_write": totals["cw"],
+                       "write_5m": totals["cw5m"], "write_1h": totals["cw1h"], "write_unknown": unknown}
+    if result["dollars"] and (sent_tasks is not None or info["typed_tasks"] < 2):
+        result["notes"].append("dependent tasks or an unusually hard first task can overstate reuse")
+    if unknown and result["dollars"]:
+        result["notes"].append("write lifetime missing for some tokens, priced as five-minute writes")
+    # Reprice only confirmed 5m writes. Cache expirations and an already-short default can erase this difference.
+    per_million = {"claude-opus-5-5": 4.0, "claude-sonnet-5-5": 2.0}
+    price = per_million.get(models[0]) if len(models) == 1 else None
+    result["cache_scenario"] = None
+    if price and totals["cw5m"]:
+        result["cache_scenario"] = {
+            "baseline": "Same cache hits, confirmed five-minute writes repriced at one hour",
+            "usd_per_million_input": price,
+            "extra_usd_at_1h": round(totals["cw5m"] * (USD_WRITE_1H - USD["cache_write"]) * price / 1e6, 8),
+        }
+    return result
+
+
 def render(result: dict) -> str:
+    lines = ["Synthetic example · no live usage or measured savings."] if result.get("demo") else []
     d, p = result["dollars"], result["plan"]
-    lines = [f"{result['tasks']} tasks in one conversation, against one fresh conversation per task.",
-             f"The first task costs the same either way, so {result['judged_tasks']} are counted.",
-             f"API dollars:  saved {plus_minus_text(d)}",
-             f"Plan usage:   saved {plus_minus_text(p)}  (plan weights fit after the fact)",
-             "The ± is a 90% range.",
-             "Tested on Claude Code helper chats (Sonnet 5.5)"]
+    if d:
+        judged = result['judged_tasks']
+        unit = "task" if judged == 1 else "tasks"
+        lines += [f"{result['tasks']} tasks in one conversation, against one fresh conversation per task.",
+                  f"Estimated grouping effect on {judged} {unit} after the first.",
+                  f"API dollars:  {plus_minus_text(d)} (list prices)",
+                  f"Plan usage:   {plus_minus_text(p)} (inferred weights, no quota reading)",
+                  "The ± is a 90% range. Negative savings mean higher cost.",
+                  "Tested on Claude Code helper chats (Sonnet 5.5)",
+                  "Already working in one chat? You already get that reuse."]
+        if d["low"] <= 0 <= d["high"]:
+            lines.append("The API range includes zero. Savings are inconclusive.")
+    else:
+        lines.append(result["reason"])
+    if result.get("usage"):
+        u = result["usage"]
+        lines += [f"Recorded · {u['calls']} calls · {u['input']:,} new input · {u['output']:,} output · "
+                  f"{u['cache_read']:,} cache reads",
+                  f"Cache writes · {u['write_5m']:,} at 5m · {u['write_1h']:,} at 1h · {u['write_unknown']:,} unknown TTL"]
+        if result.get("cache_scenario"):
+            extra = result["cache_scenario"]["extra_usd_at_1h"]
+            lines.append(f"Repricing only · 5m writes would cost ${extra:.5f} more at 1h with identical cache hits.")
+        lines.append("Startup and cache effects are unmeasured. Keep these comparisons separate.")
+    if "requested" in result:
+        settings, outcome = result["requested"], result["outcome"]
+        trim = "unknown" if settings["trim"] is None else "on" if settings["trim"] else "off"
+        lines.append(f"Requested · startup trim {trim} · cache {settings['cache'] or 'unknown'}")
+        if settings["cache"] == "5m":
+            usage = result.get("usage")
+            if usage and usage["write_1h"]:
+                lines.append("Warning · the transcript includes 1h writes despite the 5m request.")
+            elif not usage or not usage["write_5m"] or usage["write_unknown"]:
+                lines.append("The client did not confirm 5m for all writes. Check the recorded lifetimes.")
+        price = "unknown" if outcome["cli_usd"] is None else f"${outcome['cli_usd']:.4f}"
+        checks = "not run" if outcome["verified"] is None else f"{outcome['verified']} passed after any repairs"
+        lines.append(f"Claude Code list price · {price} · {outcome['failed']} failed · checks {checks}")
     lines += [f"Note: {n}." for n in result["notes"]]
+    return "\n".join(lines)
+
+
+def month(project: Path, since: float) -> dict:
+    """Whole top-level logs modified during the window. No extrapolation across sessions."""
+    from collections import Counter
+
+    from . import code
+
+    totals = Counter()
+    chats = skipped = estimated = losses = 0
+    for path in project.glob("*.jsonl"):
+        try:
+            if path.is_symlink() or not path.is_file() or path.stat().st_mtime < since:
+                continue
+            result = code.log_report(path)
+            if result["usage"] is None:
+                skipped += 1
+                continue
+        except (OSError, ValueError):
+            skipped += 1
+            continue
+        chats += 1
+        totals.update(result["usage"])
+        if result["dollars"]:
+            estimated += 1
+            losses += result["dollars"]["saving"] < 0
+    return {"scope": "Whole project conversations modified in the last 30 days, excluding subagent logs",
+            "conversations": chats, "skipped": skipped, "usage": dict(totals) if chats else None,
+            "grouping_estimates": estimated, "negative_estimates": losses}
+
+
+def render_month(r: dict) -> str:
+    lines = [r["scope"], f"{r['conversations']} readable · {r['skipped']} skipped"]
+    if r["usage"]:
+        u = r["usage"]
+        lines += [f"{u['calls']:,} calls · {u['input']:,} new input · {u['output']:,} output · "
+                  f"{u['cache_read']:,} cache reads · {u['cache_write']:,} cache writes",
+                  f"{r['grouping_estimates']} grouping estimates against fresh chats, "
+                  f"{r['negative_estimates']} negative. No combined savings estimate."]
     return "\n".join(lines)

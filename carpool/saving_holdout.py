@@ -28,14 +28,14 @@ from __future__ import annotations
 
 import hashlib
 
-import numpy as np
+import math
 
 CURRENCIES = ("total", "usd", "calls")
 COUNTS = ("calls", "uncached", "cache_read", "output")
 ARMS = ("carpool", "solo")
 METHODS = ("bootstrap", "randomization")
 MIN_PER_ARM = 2
-RATIO_GRID = tuple(float(x) for x in np.exp(np.linspace(np.log(0.02), np.log(5.0), 41)))   # Carpool cost over solo cost, 0.02 to 5
+RATIO_GRID = tuple(math.exp(math.log(0.02) + i * math.log(250) / 40) for i in range(41))   # Carpool cost over solo cost, 0.02 to 5
 BISECT_STEPS = 14
 MAX_PERMUTED_CELLS = 200_000_000
 
@@ -74,6 +74,8 @@ def session_cost(r: dict, currency: str) -> float:
 
 def _cells(records: list, currency: str) -> list:
     """Per-task costs by user and arm, for the users that have both arms."""
+    import numpy as np
+
     by: dict = {}
     for r in records:
         if r["arm"] not in ARMS:
@@ -98,6 +100,8 @@ def _randomization_range(cells: list, t: float, c: float, level: float, perms: i
     as much without Carpool; relabelling the sessions of each user (keeping the number of Carpool sessions of each user) then gives the exact
     distribution of z = (T - r C) / (T + r C), T and C the user-averaged arm means. The range is the set of r that a test of size 1 - level
     does not reject, with the same permutations for every r. Valid when the saving is the same fraction in every session."""
+    import numpy as np
+
     rng = np.random.default_rng(seed)
     y = np.concatenate([np.concatenate([a[1], a[0]]) for a in cells])
     is_c = np.concatenate([np.r_[np.zeros(len(a[1]), bool), np.ones(len(a[0]), bool)] for a in cells])
@@ -124,7 +128,9 @@ def _randomization_range(cells: list, t: float, c: float, level: float, perms: i
         count = int(np.sum(np.abs(z_stat(labels, r, y0)) >= z0 - 1e-12))
         return not _rejects(count, perms, level)
 
-    grid = sorted(set(RATIO_GRID) | {min(max(t / c, RATIO_GRID[0]), RATIO_GRID[-1])})
+    # Test the no-effect ratio directly. Grid interpolation can otherwise exclude zero
+    # even with identical costs when the two arm means round differently.
+    grid = sorted(set(RATIO_GRID) | {1.0, min(max(t / c, RATIO_GRID[0]), RATIO_GRID[-1])})
     ok = [accepted(r) for r in grid]
     if not any(ok):                          # the estimate lies beyond the grid (Carpool cost below 2% of solo): report the grid edge
         edge = 100.0 * (1.0 - grid[0 if t / c < grid[0] else -1])
@@ -152,6 +158,8 @@ def estimate_saving(records: list, currency: str = "total", level: float = 0.90,
     of the range, the u of (S +- u)%. ``method``: "randomization" (default: inversion of a randomization test, ``draws`` permutations, default 999;
     exact for any cost distribution when the saving is the same fraction in every session) or "bootstrap" (percentile bootstrap, ``draws``
     resamples, default 1000; undercovers on heavy-tailed costs, kept for comparison)."""
+    import numpy as np
+
     if not 0.0 < level < 1.0:
         raise ValueError("level must be strictly between 0 and 1")
     if method not in METHODS:
@@ -161,6 +169,8 @@ def estimate_saving(records: list, currency: str = "total", level: float = 0.90,
     c = float(np.mean([c[1].mean() for c in cells]))
     if c <= 0:
         raise ValueError("the solo arm has no cost")
+    if math.isclose(t, c, rel_tol=1e-14):
+        t = c  # Do not display a signed difference caused only by floating-point summation.
     s = 100.0 * (1.0 - t / c)
     if method == "randomization":
         lo, hi = _randomization_range(cells, t, c, level, 999 if draws is None else draws, seed)

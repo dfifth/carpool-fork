@@ -1,6 +1,8 @@
 # carpool docs
 
-Start with what you're trying to do. The [guides](guides/) walk through each workflow. The [reference](reference/) covers benchmark methods, datasets, and how savings are estimated.
+Run `carpool savings --latest` in an existing Claude Code project or `carpool code "explain how retries work"` for a live task that uses your account. Try `carpool savings --demo` offline first. The estimate compares later tasks with fresh chats. If you already use one chat, see the [local trial](guides/session-measurement.md#local-experiment) to compare settings on that same workflow.
+
+[Session measurement](guides/session-measurement.md) · [Reference](reference/)
 
 ## start here
 

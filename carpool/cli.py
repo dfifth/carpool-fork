@@ -117,24 +117,70 @@ def cmd_setup(a):
 
 
 def cmd_savings(a):
-    from . import code, savings
+    import time
+    from . import code, insights, savings
 
     try:
-        if a.log is not None and a.latest:
-            raise ValueError("give a log path or --latest, not both")
-        if a.log is None and not a.latest:
-            record = code.last_run()
-            if a.json:
-                print(json.dumps(code.chat_estimates(record), indent=1))
-            else:
-                print(code.savings_report(record))
-            return 0
-        path = code.latest_transcript(Path.cwd()) if a.latest else a.log
-        result = savings.estimate_transcript(path, sent_tasks=code.sent_tasks(path))
+        if sum((a.log is not None, a.latest, a.demo, a.month)) > 1:
+            raise ValueError("choose one log or one of --latest, --demo and --month, not both")
+        title = "Conversation report"
+        if a.month:
+            result = savings.month(code.project_dir(Path.cwd()), time.time() - 30 * 86400)
+            title, text = "Last 30 days", savings.render_month(result)
+        elif a.demo:
+            result = savings.report(Path(savings.__file__).parent / "data" / "savings-demo.jsonl")
+            result["demo"] = True
+            title, text = "Synthetic example", savings.render(result)
+        elif a.log is not None or a.latest:
+            result = code.log_report(code.latest_transcript(Path.cwd()) if a.latest else a.log)
+            text = savings.render(result)
+        else:
+            result = code.chat_estimates(code.last_run())
+            text = code.render_chats(result)
+        if a.html:
+            insights.write_new(a.html, insights.page(title, text, result))
     except (OSError, ValueError) as e:
         sys.exit(f"carpool savings: {e}")
-    print(json.dumps(result, indent=1) if a.json else savings.render(result))
+    print(json.dumps(result, indent=1) if a.json else text)
     return 0
+
+
+def cmd_local(a):
+    from . import insights
+
+    try:
+        data = insights.diagnostics()
+    except (OSError, ValueError) as e:
+        sys.exit(f"carpool {a.cmd}: {e}")
+    print(json.dumps(data, indent=1) if a.json else "\n".join(f"{k} · {v}" for k, v in data.items()))
+    if a.cmd == "doctor" and not a.json:
+        print("Run carpool savings --demo offline. Only live tasks require an authenticated Claude Code CLI.")
+        print("A 5m request is verified only by the recorded cache write lifetimes.")
+
+
+def cmd_experiment(a):
+    from . import experiment, insights
+
+    try:
+        if a.action == "start":
+            experiment.start(a.sessions)
+        elif a.action in ("stop", "delete"):
+            if a.action == "delete" and not a.yes:
+                raise ValueError("deleting trial data is permanent. Use delete --yes to confirm")
+            experiment.stop(delete=a.action == "delete")
+        elif a.action == "results":
+            data = (json.loads(a.from_file.read_text(encoding="utf-8")) if a.from_file else experiment.snapshot())
+            report = experiment.results(data)
+            text = experiment.render(report)
+            if a.export:
+                insights.write_new(a.export, json.dumps(data, indent=1))
+            if a.html:
+                insights.write_new(a.html, insights.page("Shared chat experiment", text, report))
+            print(json.dumps(report, indent=1) if a.json else text)
+            return
+        print(experiment.status())
+    except (OSError, ValueError) as exc:
+        sys.exit(f"carpool experiment: {exc}")
 
 
 def cmd_code(a):
@@ -145,21 +191,32 @@ def cmd_code(a):
     tasks = list(a.tasks)
     if not tasks and not a.file:
         # No tasks: the usual interactive Claude Code, through the keepalive relay.
-        batch_only = [f for f, on in (("--check", a.check), ("--cheap", a.cheap), ("--first-model", a.first_model),
+        batch_only = [f for f, on in (("--profile", a.profile), ("--check", a.check), ("--cheap", a.cheap), ("--first-model", a.first_model),
                                       ("--no-trim", a.no_trim), ("--long-cache", a.long_cache)) if on]
         if batch_only:
             sys.exit(f"carpool code: {', '.join(batch_only)} only apply when tasks are given")
         extra = code.trim_args(a.claude_args) if a.trim else list(a.claude_args)
+        if a.no_resends:
+            return keepalive.run(shlex.split(a.claude), extra, drop_thinking=not a.keep_thinking,
+                                 stop_after_s=0, keep_ttl=True)
         return keepalive.run(shlex.split(a.claude), extra, drop_thinking=not a.keep_thinking)
+    if a.no_resends:
+        sys.exit("carpool code: --no-resends applies only to interactive chats")
     if a.trim or a.keep_thinking:
         sys.exit("carpool code: --trim and --keep-thinking only apply to the interactive chat (no tasks); "
                  "with tasks the trim is on unless --no-trim")
     try:
         if a.file:
             tasks += code.read_tasks_file(Path(a.file).read_text(encoding="utf-8"))
+        if a.profile and (a.no_trim or a.cheap or a.first_model or a.long_cache):
+            raise ValueError("choose a profile or individual tuning flags")
+        if a.profile == "aggressive" and not a.check:
+            raise ValueError("the aggressive profile requires --check")
+        overrides = any(k in os.environ for k in (code.CACHE_5M, keepalive.TTL_ENV, "DISABLE_PROMPT_CACHING"))
         record = code.run(tasks, claude=shlex.split(a.claude), extra=a.claude_args, per_chat=a.max_per_chat,
-                          check=a.check, cheap=a.cheap, first_model=a.first_model, long_cache=a.long_cache,
-                          trim=not a.no_trim)
+                          check=a.check, cheap=a.cheap or a.profile == "aggressive", first_model=a.first_model,
+                          long_cache=a.long_cache, trim=not a.no_trim and a.profile != "safe",
+                          enroll=not a.profile and not overrides)
     except (OSError, ValueError) as e:
         sys.exit(f"carpool code: {e}")
     print("\n" + code.summary(record))
@@ -1025,7 +1082,35 @@ def main(argv=None):
     s.add_argument("--card", type=Path, help="write a 1200 × 630 PNG share card")
     s.set_defaults(fn=cmd_stats)
 
-    s = sub.add_parser("savings", help="how much one grouped session saved, from its own log (no second run)")
+    for name in ("install", "uninstall"):
+        s = sub.add_parser(name, help=f"{name} the optional Claude Code MCP entry and skill")
+        s.add_argument("--status-line", action="store_true", help="also manage the optional status line")
+        s.add_argument("--no-skill", action="store_true", help="use the plugin's skill instead")
+        s.set_defaults(fn=cmd_setup, agent=["claude"], remove=name == "uninstall", no_backup=False)
+    for name in ("doctor", "status"):
+        s = sub.add_parser(name, help="check the local Claude Code setup without calling Claude")
+        s.add_argument("--json", action="store_true")
+        s.set_defaults(fn=cmd_local)
+
+    s = sub.add_parser("experiment", help="opt in to a local comparison of default queues in this folder")
+    s.set_defaults(fn=cmd_experiment)
+    trials = s.add_subparsers(dest="action", required=True)
+    t = trials.add_parser("start", help="randomly assign upcoming default queues to client defaults or Carpool")
+    t.add_argument("--sessions", type=int, default=30, help="fixed enrollment target (4–500, default 30)")
+    trials.add_parser("status", help="show enrollment and assignment policy")
+    trials.add_parser("stop", help="stop enrolling sessions, keep results")
+    t = trials.add_parser("delete", help="erase this folder's trial data")
+    t.add_argument("--yes", action="store_true")
+    t = trials.add_parser("results", help="show both arms, including losses, missing costs and failed tasks")
+    t.add_argument("--json", action="store_true")
+    t.add_argument("--from-file", type=Path, help="recompute an exported trial offline")
+    t.add_argument("--export", type=Path, help="save counts for replication, no task text")
+    t.add_argument("--html", type=Path, help="write a standalone local report")
+
+    s = sub.add_parser("savings", help="show recorded usage and estimated reuse against fresh chats")
+    s.add_argument("--demo", action="store_true", help="read the offline synthetic example")
+    s.add_argument("--month", action="store_true", help="whole project logs modified in the past 30 days")
+    s.add_argument("--html", type=Path, help="write a standalone local report")
     s.add_argument("log", type=Path, nargs="?",
                    help="Claude Code transcript (JSONL) of the conversation that ran the tasks; for a subagent, its "
                         "subagents/agent-*.jsonl. Without it: the last `carpool code` run")
@@ -1033,22 +1118,22 @@ def main(argv=None):
     s.add_argument("--json", action="store_true", help="print the result as JSON")
     s.set_defaults(fn=cmd_savings)
 
-    s = sub.add_parser("code", help="Claude Code with Carpool's savings: tasks one after another in one "
-                                    "conversation, or (no tasks) your usual interactive chat",
-                       description="With tasks: run them one after another in one Claude Code conversation, with a "
-                                   "smaller start-up block and the 5-minute cache, then print the saving against one "
-                                   "new conversation per task (default: --permission-mode acceptEdits). With no "
-                                   "tasks: start your usual interactive Claude Code through the keepalive relay "
-                                   "(warm cache through breaks; old thinking left out when the cache has expired "
-                                   "anyway). Anything after -- goes to claude unchanged.")
+    s = sub.add_parser("code", help="queue Claude Code tasks or open an interactive session",
+                       description="Queued tasks share a conversation. By default Carpool trims startup, requests a "
+                                   "5-minute cache and estimates reuse against fresh chats. Claude Code runs in "
+                                   "acceptEdits mode unless overridden. Without tasks the interactive relay can "
+                                   "resend the last request to the provider while idle and incur charges. Use "
+                                   "--no-resends to disable them. Anything after -- goes to claude unchanged.")
+    s.add_argument("--profile", choices=["safe", "balanced", "aggressive"],
+                   help="queued tasks only. Safe keeps tools, balanced trims, aggressive adds checked low effort")
     s.add_argument("tasks", nargs="*", help="one task per argument; none for the interactive chat")
     s.add_argument("--file", help="tasks file: one per line, or separated by lines holding only ---")
     s.add_argument("--max-per-chat", type=int, default=12,
                    help="start a new conversation after this many tasks (default 12, the most tested)")
     s.add_argument("--claude", default="claude", help="the Claude Code command (default: claude)")
-    s.add_argument("--no-savings", action="store_true", help="do not print the saving at the end")
+    s.add_argument("--no-savings", action="store_true", help="skip the report at the end")
     s.add_argument("--long-cache", action="store_true",
-                   help="keep Claude Code's 1-hour prompt cache (default here: 5 minutes, which is listed cheaper)")
+                   help="leave cache duration to Claude Code (default here requests 5m)")
     s.add_argument("--check", metavar="CMD",
                    help="run CMD after each task; if it fails, ask Claude once to fix it, at normal settings")
     s.add_argument("--cheap", action="store_true",
@@ -1058,6 +1143,8 @@ def main(argv=None):
     s.add_argument("--no-trim", action="store_true",
                    help="with tasks: keep the full start-up block (by default four unused tools are left out and "
                         "skill descriptions are cut to 150 characters)")
+    s.add_argument("--no-resends", action="store_true",
+                   help="interactive only. Disable paid idle resends and leave cache duration to Claude Code")
     s.add_argument("--trim", action="store_true",
                    help="interactive chat: also use the smaller start-up block (turns off workflows, /loop timers, "
                         "review findings and the session list)")

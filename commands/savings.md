@@ -1,5 +1,5 @@
 ---
-description: Show how much this conversation saved by doing its tasks one after another in one chat
+description: Show recorded Claude Code usage and estimate reuse against fresh chats
 allowed-tools: Bash(carpool savings --latest)
 disable-model-invocation: true
 ---

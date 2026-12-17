@@ -31,7 +31,7 @@ def test_mcp_savings_reads_a_log_or_a_folder(tmp_path, monkeypatch):
     from tests.test_savings import subagent_log
     log = subagent_log(tmp_path / "agent-m.jsonl")
     r = call("carpool_savings", {"log": str(log)})["structuredContent"]
-    assert r["estimate"]["method"] == "v4" and "API dollars:  saved" in r["text"]
+    assert r["estimate"]["method"] == "v4" and "Estimated grouping effect" in r["text"]
     from carpool import code
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(tmp_path / "config"))
     (tmp_path / "repo").mkdir()

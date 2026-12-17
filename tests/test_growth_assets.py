@@ -165,7 +165,12 @@ def flat(text):
 def readme_problems(readme, own_arm, plugin):
     """The first screen (before '## start here') and the results section against the results files they quote."""
     exp, problems = expected(own_arm), []
-    top = flat(readme.split("## start here")[0])
+    opening = flat(readme.split("## start here")[0])
+    for phrase in ("carpool savings --demo", "carpool savings --latest", "carpool code", "one fresh chat per task",
+                   "already get that reuse", "synthetic", "local randomized experiment"):
+        if phrase not in opening:
+            problems.append(f"first screen missing {phrase!r}")
+    top = flat(readme.split("### public benchmark checks")[1].split("### live Claude Code subagent tests")[0])
     own, v2, v1, off = exp["bars"]
     claims = [
         f"One subagent per fix cost {off[2]:.1f}× as much as Claude Code doing the fixes itself.",
@@ -179,15 +184,15 @@ def readme_problems(readme, own_arm, plugin):
     ] + [f"${c:.4f}" for _, c, _ in exp["bars"]]
     for claim in claims:
         if claim not in top:
-            problems.append(f"first screen does not contain {claim!r}")
+            problems.append(f"benchmark section does not contain {claim!r}")
     # A saving is only ever quoted next to the comparison with Claude Code doing the issues itself.
     if pct(exp["vs_off"]) in top and "not delegating" not in top:
-        problems.append("first screen quotes the saving against one subagent per issue without the reference arm")
-    # Both install commands appear, in this order, before the CLI install.
+        problems.append("benchmark section quotes the saving against one subagent per issue without the reference arm")
+    # The offline CLI works without the plugin.
     body = readme.split("## start here")[1].split("## results")[0]
-    positions = [body.find(c) for c in INSTALL + ["uv tool install"]]
+    positions = [body.find(c) for c in ["uv tool install .", "carpool savings --demo"] + INSTALL]
     if -1 in positions or positions != sorted(positions):
-        problems.append("plugin install commands must come first and in order, before the CLI install")
+        problems.append("install commands must lead with the standalone CLI demo, then the optional plugin")
     # The results section: the three-arm table, both comparisons, and the plugin-alone caveat.
     results = flat(readme.split("### public benchmark checks")[1].split("### live Claude Code subagent tests")[0])
     rows = [f"| Issues resolved | {exp['resolved']}/{exp['attempts']} | {exp['resolved']}/{exp['attempts']} | "

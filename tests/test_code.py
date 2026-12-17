@@ -117,7 +117,7 @@ def test_tasks_run_one_after_another_in_one_conversation(box, capsys):
     assert [l.strip() for l in out.splitlines() if "at list price" in l] == [
         "done, $0.050 at list price", "done, $0.020 at list price", "done, $0.020 at list price"]
     assert "3 tasks: 3 done, 0 failed, in 1 conversation." in out
-    assert "3 tasks in one conversation" in out and "API dollars:  saved" in out and "% ± " in out
+    assert "3 tasks in one conversation" in out and "Estimated grouping effect" in out and "% ± " in out
     assert out.rstrip().splitlines()[-1].startswith("Note: ")  # models other than the tested one get a note
 
 
@@ -148,10 +148,11 @@ def test_latest_reads_the_newest_conversation_of_this_folder(box, capsys):
         main(["savings", str(newest), "--latest"])
 
 
-def test_one_task_is_plain_claude_code_and_saves_nothing(box, capsys):
+def test_one_task_can_change_settings_but_cannot_estimate_grouping(box, capsys):
     assert main(["code", "just one", "--claude", box["claude"]]) == 0
     out = capsys.readouterr().out
-    assert len(calls(box)) == 1 and "One task, so nothing was shared and nothing was saved." in out
+    assert len(calls(box)) == 1 and "One task. No conversation reuse to estimate." in out
+    assert "Requested · startup trim on · cache 5m" in out and "unmeasured" in out
 
 
 def test_a_new_conversation_every_max_per_chat_tasks(box, capsys):
@@ -176,7 +177,7 @@ def test_a_task_that_dies_before_its_conversation_is_saved_starts_the_next_one_a
     assert "--session-id" in c[0]["args"] and "--session-id" in c[1]["args"] and "--resume" in c[2]["args"]
     assert session_of(c[0]["args"]) != session_of(c[1]["args"]) == session_of(c[2]["args"])
     out = capsys.readouterr().out
-    assert "failed (exit 1)" in out and "2 tasks in one conversation" in out
+    assert "failed (exit 1)" in out and "Incomplete or changed run" in out
 
 
 def test_options_after_double_dash_go_to_claude(box, capsys):
@@ -241,7 +242,7 @@ def test_the_prompt_cache_is_kept_for_five_minutes_unless_asked_for_the_hour(box
     monkeypatch.setenv("FORCE_PROMPT_CACHING_5M", "1")
     main(["code", "c", "--claude", box["claude"], "--no-savings", "--long-cache"])
     assert calls(box)[-1]["cache_5m"] is None
-    assert json.loads((box["state"] / "last-code-run.json").read_text())["cache"] == "1h"
+    assert json.loads((box["state"] / "last-code-run.json").read_text())["cache"] == "client default"
 
 
 def test_a_passing_check_means_no_redo(box, capsys):
