@@ -413,12 +413,15 @@ class Relay:
                             captured.extend(chunk)
                         self.wfile.write(b"%x\r\n%s\r\n" % (len(chunk), chunk))
                         self.wfile.flush()
-                    self.wfile.write(b"0\r\n\r\n")
                     ctype = resp.headers.get("content-type", "")
-                if messages:
-                    relay.keep.response(started, self.path, headers, body, status, usage_of(ctype, bytes(captured)))
-                    if relay.drop is not None and started is not None:
-                        relay.drop.answered(body, started[0], status, applied_cleared(ctype, bytes(captured)))
+                    try:  # record the reply before the last chunk, so the client's next request comes after it
+                        if messages:
+                            relay.keep.response(started, self.path, headers, body, status,
+                                                usage_of(ctype, bytes(captured)))
+                            if relay.drop is not None and started is not None:
+                                relay.drop.answered(body, started[0], status, applied_cleared(ctype, bytes(captured)))
+                    finally:
+                        self.wfile.write(b"0\r\n\r\n")
 
             do_GET = do_POST = do_PUT = do_DELETE = do_PATCH = _any
 
