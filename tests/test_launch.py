@@ -95,6 +95,24 @@ def test_setup_no_backup_and_conflicts(temporary_agent_home):
     assert config.read_text() == custom
 
 
+def test_setup_no_skill_registers_the_tools_and_takes_back_only_our_own_skill(temporary_agent_home):
+    clients, command = temporary_agent_home
+    agent = clients["claude"]
+    skill = agent.skill / "carpool/SKILL.md"
+    assert main(["setup", "--agent", "claude"]) == 0 and skill.is_file()
+    # Plugin users: the plugin lists the same skill, so the user-level copy is listed twice in every chat.
+    assert main(["setup", "--agent", "claude", "--no-skill"]) == 0
+    assert not skill.exists()
+    assert json.loads(agent.config.read_text())["mcpServers"]["carpool"] == {"command": command}
+    custom = b"my own notes\n"
+    skill.write_bytes(custom)
+    assert main(["setup", "--agent", "claude", "--no-skill"]) == 0
+    assert skill.read_bytes() == custom
+    assert main(["setup", "--agent", "claude", "--no-skill", "--remove"]) == 0
+    assert "carpool" not in json.loads(agent.config.read_text()).get("mcpServers", {})
+    assert skill.read_bytes() == custom
+
+
 @pytest.mark.skipif(os.name == "nt", reason="automatic Claude status setup uses a POSIX shell")
 def test_setup_claude_status_line_is_opt_in_and_preserves_settings(temporary_agent_home, monkeypatch, tmp_path):
     import shlex

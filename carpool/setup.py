@@ -135,7 +135,7 @@ def claude_status_settings(before, remove):
     return (json.dumps(settings, ensure_ascii=False, indent=2) + "\n").encode(), True
 
 
-def configure_agent(name, agent, command, skill, remove, backup):
+def configure_agent(name, agent, command, skill, remove, backup, with_skill=True):
     path = agent.config
     if name == "opencode" and path.with_suffix(".jsonc").exists():
         raise ValueError("opencode.jsonc exists; register carpool in that file manually")
@@ -150,13 +150,19 @@ def configure_agent(name, agent, command, skill, remove, backup):
 
     skill_path = agent.skill / "carpool" / "SKILL.md"
     installed = read_config(skill_path)
+    if not with_skill:
+        # The Claude Code plugin brings the same skill: a second copy is listed in every chat. Take back only our own.
+        change_file(path, before, after, backup)
+        if installed == skill:
+            change_file(skill_path, installed, None, backup)
+        return
     if installed not in (None, skill):
         raise ValueError(f"{skill_path} already contains a different skill")
     change_file(path, before, after, backup)
     change_file(skill_path, installed, None if remove else skill, backup)
 
 
-def setup_agents(selected, remove=False, backup=True, *, status_line=False):
+def setup_agents(selected, remove=False, backup=True, *, status_line=False, skill=True):
     if status_line and selected != ["claude"]:
         raise ValueError("--status-line requires --agent claude")
     if status_line and os.name == "nt":
@@ -182,7 +188,7 @@ def setup_agents(selected, remove=False, backup=True, *, status_line=False):
     if not skill_file.is_file():
         # Editable installs keep the plugin's skill in its source directory.
         skill_file = Path(__file__).resolve().parents[1] / "skills/carpool/SKILL.md"
-    skill = skill_file.read_bytes()
+    skill_bytes = skill_file.read_bytes()
     failed = False
     for name in dict.fromkeys(names):
         try:
@@ -190,7 +196,7 @@ def setup_agents(selected, remove=False, backup=True, *, status_line=False):
                 status_path = known[name].skill.parent / "settings.json"
                 before = read_config(status_path)
                 after, status_owned = claude_status_settings(before, remove)
-            configure_agent(name, known[name], str(executable.absolute()), skill, remove, backup)
+            configure_agent(name, known[name], str(executable.absolute()), skill_bytes, remove, backup, skill)
             if status_line:
                 change_file(status_path, before, after, backup)
         except (OSError, ValueError) as exc:

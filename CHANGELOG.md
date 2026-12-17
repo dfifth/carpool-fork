@@ -2,8 +2,63 @@
 
 Changelog started 27 November 2026.
 
-## Unreleased
+## 0.4.0 — 17 Dec 2026
 
+- `carpool savings` now computes the fresh-chat cost from the log instead of multiplying a replay by a fitted
+  factor. That cost includes the extra calls a fresh chat spends looking around the code, read from the session's
+  own first task. Only the range's width is learned, from 63 paired sessions. The old factor failed on chats with a
+  small Claude Code start-up block (10 of 36 covered, `results/savings/r76-old-meter-checks.json`). In a registered
+  check on 16 helper sessions no meter had used, the new range held in 14 of 16 for dollars (±6.2 points) and 15 of
+  16 for plan usage (±9.6) (`results/savings/r79-v4-held-out.json`). Before the look-around was added it failed
+  twice. On 4 real Claude Opus 5.5 main chats it held in 1 of 4 (`results/savings/r78-opus-main-chats.json`). Its
+  earlier held-out pass, 27 of 30, was a scoring error: corrected, 14 of 30 (`results/savings/r77-v3-held-out.json`,
+  `correction`). On 3 new Claude Opus 5.5 main chats made by `carpool code` it held in 3 of 3 in a live check, but
+  about ±18 points wide (`results/savings/r80-opus-main-chats-v4.json`); the output says so, and also when the first
+  task looks much bigger than the rest, which can overstate the saving. It also prices 1-hour cache writes
+  at 2× input, joins typed replies under 4 words to the task before, and says when a log's setup is untested (model,
+  task count, start-up size, empty first cache, 1-hour writes, typed tasks). New MCP tool `carpool_savings` gives the
+  same result.
+- `carpool code` with tasks now also leaves four unused tools out of Claude Code's start-up block (Workflow,
+  ScheduleWakeup, ReportFindings, ListAgents) and cuts skill descriptions to 150 characters, through `--settings`.
+  Same model, effort and prompts. In 72 one-prompt sessions on 12 SWE-bench Verified issues (Claude Opus 5.5) this
+  cost 19.8% less per resolved issue (90% range 9.4% to 32.5%), with 17 of 24 resolved against 16 and none lost.
+  Python bug fixes only; about 1.8% projected for long human chats. `--no-trim` turns it off, and your own
+  `--settings` replaces it (`results/savings/r62-startup-trim.json`).
+- `carpool code` with no tasks opens your usual interactive Claude Code through the `carpool keepalive` relay: the
+  1-hour cache is kept warm through breaks of up to 4 hours by a no-output resend every 55 minutes. In the one live
+  check the resend read the whole chat at 55 minutes and the chat was still cached at 70 minutes; about $0.10 kept on
+  that break, estimated without a control run. The registered check failed: part of the chat was written again
+  anyway, which looks, after the fact, like Claude Code changing its own turn-2 request (`results/savings/r68-keepalive.json`). `--trim` adds the
+  smaller start-up block there (off by default, because it turns those four features off). `carpool keepalive`, the
+  same relay on its own, had no changelog line until now.
+- The relay also leaves old thinking out after a break the resends did not bridge (on by default; `--keep-thinking`
+  turns it off). Once the cache has expired, the chat is written again anyway; at that request the relay asks the
+  API to keep thinking only from that turn on, and keeps that starting turn afterwards so nothing extra is written. A
+  live three-turn check passed: 919 tokens left out, and every later request read the whole cache. That is under
+  1.5% of that chat's bill, so the saving is small. Dropping thinking did not change quality in 8 two-turn bug fixes
+  (8 of 8 resolved either way); that check failed its registered size rule because the thinking was about 3 times
+  smaller than planned (`results/savings/r72-thinking-drop.json`).
+- `carpool code` keeps Claude Code's prompt cache for 5 minutes instead of 1 hour (`FORCE_PROMPT_CACHING_5M=1`),
+  which is listed at 1.25× input instead of 2× and changes nothing the model sees. One real run confirmed the
+  setting; repriced saved one-task chats cost 21.0% to 26.2% less at list price. The plan-meter effect is unknown
+  and a gap of more than 5 minutes means a new cache write; `--long-cache` turns it off
+  (`results/savings/r59-cache-5m.json`).
+- `carpool code --check CMD`: runs the check before the first task and after each one; a failing check gets one fix
+  request in the same conversation, and the run stops if it still fails. `--cheap` (low effort first) and
+  `--first-model MODEL` make the first try cheaper and need `--check`. Tested offline with a fake Claude Code only.
+- `carpool setup --no-skill`: for plugin users, registers the MCP tools and status line without a second copy of the
+  skill, which Claude Code would otherwise list twice.
+- New `carpool code TASK ...`: sends coding tasks one after another to one Claude Code conversation (a new one every
+  12 tasks), then prints the saving against one new conversation per task. `carpool savings` with no argument reads
+  the last run, `--latest` the newest conversation of the current folder, and the plugin command `/carpool:savings`
+  shows it inside Claude Code. One task runs as plain Claude Code. The prompt hook stays quiet for these tasks. No
+  held-out test covers main conversations on Claude Opus 5.5 yet; the output says so (`results/savings/README.md`).
+- New `carpool savings LOG`: estimates, from one Claude Code transcript and with no second run, what giving a
+  helper its tasks in one conversation saved against one fresh helper per task, in API dollars and plan usage,
+  printed as S ± u (a 90% range). Held-out live test: 8 of 8 sessions on 4 new packages inside the range, ±5.5 points for dollars and
+  ±10.4 for plan usage. Tested only on Claude Sonnet 5.5 helpers doing 6 to 12 small bug fixes sent one at a time;
+  the plan weights were fit after the fact. Calls and total tokens still have no range
+  (`results/savings/README.md`).
 - A summary of a 33-round study of whether Carpool can tell a developer, from one session, how much that session
   saved (`bench/optimizer_lab/FINDINGS-session-savings.md`). The
   per-session goal was not met within its USD 20 live budget. The goal was a 90% range for the saving in dollars,

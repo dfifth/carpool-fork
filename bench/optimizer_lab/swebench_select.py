@@ -1,4 +1,4 @@
-"""Pick the SWE-bench Verified tasks for the public plugin test by a fixed rule (`PLAN-public-plugin-test.md`).
+"""Pick the SWE-bench Verified tasks for the public plugin test by a fixed rule.
 
 Rule: for each (repository, version) in `RULE`, the `SIZE` instances rated "<15 min fix" with the lowest instance IDs.
 Tasks of one version share an environment, so a helper that keeps its context can reuse what it read.

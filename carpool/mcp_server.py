@@ -5,6 +5,7 @@ Tools:
   carpool_verify   tasks + reply -> accepted answers, plus which tasks to redo and why
   carpool_run      tasks -> full pipeline through CARPOOL_BACKEND (e.g. claude-code, openai:gpt-x, ollama:qwen3)
   carpool_lookup   exact get/count over a .jsonl/.json/.csv file with a contract check — zero model calls
+  carpool_savings  what one conversation saved against one fresh conversation per task (a range), from its log
 
 Register:  claude mcp add carpool -- carpool-mcp
 """
@@ -99,6 +100,21 @@ TOOLS = [
 ]
 
 
+SAVINGS_TOOL = {
+    "name": "carpool_savings",
+    "description": (
+        "What a Claude Code conversation saved by doing several tasks in one chat instead of one fresh chat per "
+        "task, as a 90% range in API dollars and plan usage, read from its log. No model calls. With no arguments: "
+        "the last `carpool code` run. Give `log` (a conversation .jsonl) or `folder` (its newest conversation)."
+    ),
+    "inputSchema": {"type": "object", "additionalProperties": False,
+                    "properties": {"log": {"type": "string", "description": "path to a Claude Code conversation .jsonl"},
+                                   "folder": {"type": "string",
+                                              "description": "project folder; its newest conversation is used"}}},
+    "annotations": {"readOnlyHint": True, "openWorldHint": False},
+}
+
+
 SESSION_STATUS_TOOL = {
     "name": "carpool_session_status",
     "description": "Show token savings and quality from the operator-configured pair of local Carpool reports.",
@@ -189,7 +205,21 @@ def tool_lookup(args):
     return out
 
 
-HANDLERS = {"carpool_prompt": tool_prompt, "carpool_verify": tool_verify, "carpool_run": tool_run, "carpool_lookup": tool_lookup}
+def tool_savings(args):
+    from . import code, savings
+
+    if args.get("log") and args.get("folder"):
+        raise ValueError("give log or folder, not both")
+    if not args.get("log") and not args.get("folder"):
+        record = code.last_run()
+        return {"text": code.savings_report(record), "chats": code.chat_estimates(record)}
+    path = Path(args["log"]).expanduser() if args.get("log") else code.latest_transcript(Path(args["folder"]).expanduser())
+    result = savings.estimate_transcript(path, sent_tasks=code.sent_tasks(path))
+    return {"text": savings.render(result), "estimate": result}
+
+
+HANDLERS = {"carpool_prompt": tool_prompt, "carpool_verify": tool_verify, "carpool_run": tool_run, "carpool_lookup": tool_lookup,
+            "carpool_savings": tool_savings}
 
 
 def handle(msg: dict):
@@ -203,7 +233,7 @@ def handle(msg: dict):
     elif method == "ping":
         result = {}
     elif method == "tools/list":
-        result = {"tools": [*TOOLS, SESSION_STATUS_TOOL] if configured_report_dir() else TOOLS}
+        result = {"tools": [*TOOLS, SAVINGS_TOOL, SESSION_STATUS_TOOL] if configured_report_dir() else [*TOOLS, SAVINGS_TOOL]}
     elif method == "tools/call":
         p = msg.get("params", {})
         name = p.get("name")

@@ -57,8 +57,27 @@ To see your recorded tokens in the status line, install the CLI as well. With [u
 
 ```bash
 uv tool install git+https://github.com/nmayp/carpool.git
-carpool setup --agent claude --status-line
+carpool setup --agent claude --no-skill --status-line
 ```
+
+`--no-skill` is there because the plugin already brings the carpool skill; without it Claude Code lists the skill twice in every chat. If you skip the plugin, leave `--no-skill` out.
+
+With the CLI installed, `carpool code` runs Claude Code with Carpool's savings on. By default it changes neither the model, its effort nor your prompts.
+
+With tasks, it sends them one after another in one Claude Code conversation, so later tasks reuse what earlier ones read, and then prints the saving against one new conversation per task (see [how much one session saved](#how-much-one-session-saved)). `carpool savings` shows it again later. Two settings come with it:
+
+- **A smaller start-up block.** Four tools these runs don't use are left out and skill descriptions are cut to 150 characters. In 72 one-prompt sessions on 12 SWE-bench Verified issues this cost 19.8% less per resolved issue (90% range 9.4% to 32.5%), and 17 of 24 issues were resolved against 16, none lost ([`r62-startup-trim.json`](results/savings/r62-startup-trim.json)). `--no-trim` turns it off.
+- **The 5-minute prompt cache** instead of 1 hour, which is listed cheaper: 21% to 26% off the list-price bill of 7 saved one-task chats ([`r59-cache-5m.json`](results/savings/r59-cache-5m.json)). `--long-cache` turns it off.
+
+```bash
+carpool code "fix the login bug" "add a dark mode toggle" "update the README"
+carpool code --check "pytest -q" "fix the login bug" "add a dark mode toggle"
+carpool code
+```
+
+With no tasks, it opens your usual interactive Claude Code through a small relay on your computer. During a break the relay resends the last request with no output every 55 minutes, for up to 4 hours, so the 1-hour cache stays warm. In one live check the chat was still cached after a 70-minute break; about $0.10 kept on that break, estimated without a control run, and the registered check failed because part of the chat was written again anyway, which looks, after the fact, like Claude Code changing its own second request ([`r68-keepalive.json`](results/savings/r68-keepalive.json)). If a break was too long anyway, the relay leaves out old thinking when the chat is written again; a live check showed later turns still read the whole cache, but the saving is small, under 1.5% of that chat ([`r72-thinking-drop.json`](results/savings/r72-thinking-drop.json)). `--trim` adds the smaller start-up block here too; it is off by default because it turns off workflows, `/loop` timers, review findings and the session list. `--keep-thinking` turns the thinking part off.
+
+With `--check`, your check runs after every task, and a failing check is sent back to Claude once, in the same conversation, to fix. `--cheap` then tries each task at low effort first and redoes it at normal effort only if the check fails; it is opt-in and [not yet tested on real code](docs/guides/session-measurement.md#cheaper-first-tries).
 
 Start a new Claude Code session. Try an exact lookup, or give the agent several independent questions and ask it to group and verify them. You don't add a flag per call or per session.
 
@@ -131,7 +150,7 @@ The first version of the command sent the issues to the helper one at a time. Ag
 | Cost per resolved issue, at list price | $0.0527 | $0.0525 |
 | Helpers launched | 0 | 0 |
 
-Cost was 0.3% lower with the plugin (10th–90th percentile: 13.9% higher to 13.6% lower). In a pilot, adding "You may use subagents if that helps" did not change that. So the plugin changes nothing unless helpers are in play, and when they are, the 54.7% above is a saving against one helper per task, not against doing the tasks yourself. Grading used venvs, not the official Docker harness. In those venvs, the official fixes resolve all 24 issues and an empty change resolves none. [Results](bench/optimizer_lab/results/public-plugin-test.json) · [Plan and gate](bench/optimizer_lab/PLAN-public-plugin-test.md)
+Cost was 0.3% lower with the plugin (10th–90th percentile: 13.9% higher to 13.6% lower). In a pilot, adding "You may use subagents if that helps" did not change that. So the plugin changes nothing unless helpers are in play, and when they are, the 54.7% above is a saving against one helper per task, not against doing the tasks yourself. Grading used venvs, not the official Docker harness. In those venvs, the official fixes resolve all 24 issues and an empty change resolves none. [Results](bench/optimizer_lab/results/public-plugin-test.json)
 
 ### live Claude Code subagent tests
 
@@ -194,6 +213,12 @@ The separate Anthropic SDK benchmark used list-price cost per completed task.
 [SDK benchmark methods](docs/guides/DEV-TRAFFIC.md) · [Earlier benchmarks](docs/RESULTS.md) · [Full results index](results/README.md)
 
 </details>
+
+### how much one session saved
+
+`carpool savings LOG` reads one Claude Code transcript and estimates what doing its tasks in one conversation saved against one fresh conversation per task, with a 90% range, in API dollars and in plan usage. Nothing runs again: the fresh-chat cost is computed from the log, including the extra calls a fresh chat spends looking around the code, read from the session's own first task. Only the range's width is learned, from 63 paired sessions. In a registered check on 16 sessions no meter had used, the range held in 14 of 16 for dollars (±6.2 points, mean saving 56.7%) and 15 of 16 for plan usage (±9.6). Those were Claude Sonnet 5.5 helpers doing small bug fixes, and the plan weights were fit after the fact. One miss overstated the saving: its first task was just harder than the rest, and the output warns when a log looks like that. On 3 new main chats (Claude Opus 5.5, made by `carpool code`) it held in 3 of 3 in a live check, but wider: about ±18 points. The meter before this one failed its checks: an earlier pass (R77) turned out to be a scoring error, and on main chats it held in 1 of 4 and then 1 of 3. It is not a saving against doing the tasks yourself, which the public check above found cheaper. [What was tested and what failed](results/savings/README.md)
+
+`carpool code` makes such a conversation for you and prints its saving at the end; `carpool savings` with no argument shows the last run again, `/carpool:savings` shows it for the Claude Code chat you are in, and the MCP tool `carpool_savings` gives it to any MCP client. Those are main conversations, usually on Claude Opus 5.5, where the range held in its live check but is wider (above); the output says so. In a chat you type into, each message counts as a task (short replies like "ok go" join the one before). The saving is against one new chat per task; if you already type every task into one chat, you already get it.
 
 ## docs
 

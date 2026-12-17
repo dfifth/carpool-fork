@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "carpool-agents"
-version = "0.3.0"
+version = "0.4.0"
 description = "Trying to make LLM calls cheaper while preserving quality :)"
 readme = "docs/PYPI.md"
 license = "MIT"
@@ -35,7 +35,7 @@ packages = ["carpool", "carpool._skill"]
 package-dir = {"carpool._skill" = "skills/carpool"}
 
 [tool.setuptools.package-data]
-carpool = ["data/*.jsonl"]
+carpool = ["data/*.jsonl", "data/*.json"]
 "carpool._skill" = ["SKILL.md"]
 
 [tool.pytest.ini_options]

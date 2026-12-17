@@ -45,6 +45,10 @@ claude plugin marketplace add nmayp/carpool
 claude plugin install carpool@carpool
 ```
 
+If you also install the CLI, run `carpool setup --agent claude --no-skill --status-line`: the plugin already
+loads the carpool skill, and a second copy from setup would be listed in every chat (about 150 tokens). Setup with
+`--no-skill` registers the MCP tools and the status line, and removes a skill file it installed earlier.
+
 In Claude Code, run `/carpool:carpool` with a task that has several independent items. For example,
 `/carpool:carpool find which heading mentions the deadline in each of these three docs`. The plugin
 also loads the carpool skill and suggests it when a request looks like a fit for grouping.

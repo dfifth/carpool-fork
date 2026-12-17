@@ -6,7 +6,7 @@
   "on": "'/carpool:helper ' followed by the neutral prompt, with the v1 plugin (tasks sent one at a time)",
   "on2": "the same prompt as on, with the v2 plugin (every task in the helper's launch prompt)"
  },
- "gate": "on2 against off: the four conditions of PLAN-public-plugin-test.md on the bill, written in DIARY.md before the run (2026-12-10 11:14 UTC)",
+ "gate": "on2 against off: the four conditions in the gate of public-plugin-test.json, on the bill, written in DIARY.md before the run (2026-12-10 11:14 UTC)",
  "full_run": {
   "label": "live measurement: Claude Code sessions with and without the Carpool plugin on SWE-bench Verified issues, graded in venvs (not the official Docker harness)",
   "weights": {
