@@ -347,7 +347,8 @@ def _settings(args):
 def test_the_start_up_trim_is_passed_to_every_task_unless_turned_off_or_given_by_you(box, capsys):
     assert main(["code", "a", "b", "--claude", box["claude"]]) == 0
     c = calls(box)
-    assert [_settings(x["args"]) for x in c] == [[json.dumps(code.TRIM_SETTINGS, separators=(",", ":"))]] * 2
+    assert _settings(c[0]["args"]) == _settings(c[1]["args"])
+    assert "PostToolUse" in json.loads(_settings(c[0]["args"])[0])["hooks"]
     trim = json.loads(_settings(c[0]["args"])[0])
     assert sorted(trim["permissions"]["deny"]) == ["ListAgents", "ReportFindings", "ScheduleWakeup", "Workflow"]
     assert trim["skillListingMaxDescChars"] == 150

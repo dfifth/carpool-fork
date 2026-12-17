@@ -2,7 +2,7 @@
 
     carpool code "fix the login bug" "add a dark mode toggle" "update the README"
     carpool code --file tasks.txt -- --allowedTools Bash
-    carpool code                      # no tasks: your usual interactive Claude Code, through `carpool keepalive`
+    carpool code                      # no tasks: interactive Claude Code with a local usage report
 
 Each task is sent only after the previous one has finished, as its own message in the same conversation
 (`claude -p --session-id ID` for the first, `claude -p --resume ID` for the rest), so later tasks reuse what the
@@ -20,10 +20,8 @@ skill's description cut to 150 characters. Claude Code reads that start-up block
 passed as `--settings`, so your own settings files are not touched; if you pass `--settings` yourself, the trim is
 left out.
 
-With no tasks, `carpool code` starts your usual interactive Claude Code through the `carpool keepalive` relay: the
-cache is kept warm through breaks, and after a break too long to bridge, old thinking is left out of the re-write.
-The start-up trim is off there, because it turns off workflows, `/loop` timers, review findings and the session
-list; `--trim` turns it on.
+With no tasks, `carpool code` starts Claude Code directly. Startup tools remain available. Interactive
+`--keepalive` enables the optional relay with paid idle resends. Normal runs never schedule resends.
 
 `--check CMD` runs CMD (your tests, say) after each task. If it fails, Claude is asked once, in the same
 conversation and at normal settings, to fix the cause. `--cheap` (low effort) and `--first-model MODEL` make each
@@ -142,7 +140,8 @@ def claude_args(extra: Sequence[str]) -> list[str]:
     return list(extra)
 
 
-def trim_args(extra: Sequence[str], *, trim: bool = True, compact: bool = False) -> list[str]:
+def trim_args(extra: Sequence[str], *, trim: bool = True, compact: bool = False,
+              meter: Optional[Path] = None) -> list[str]:
     """Add per-session settings without modifying user files or overriding user-supplied settings."""
     if flag_value(extra, "--settings") is not None:
         if compact:
@@ -152,8 +151,9 @@ def trim_args(extra: Sequence[str], *, trim: bool = True, compact: bool = False)
     if compact:
         # Use the installed file, never import from the project being edited.
         script = Path(__file__).resolve().with_name("tool_output.py")
-        command = shlex.join([sys.executable, "-I", "-S", str(script)])
-        settings["hooks"] = {"PostToolUse": [{"matcher": "Bash|Grep", "hooks": [
+        command = shlex.join([sys.executable, "-I", "-S", str(script), *([str(meter)] if meter else [])])
+        matcher = "Bash|Grep|Edit|Write" if meter else "Bash|Grep"
+        settings["hooks"] = {"PostToolUse": [{"matcher": matcher, "hooks": [
             {"type": "command", "command": command, "timeout": 3}]}]}
     if not settings:
         return list(extra)
@@ -243,7 +243,7 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
         check: Optional[str] = None, cheap: bool = False, first_model: Optional[str] = None,
         long_cache: bool = False, check_timeout: float = CHECK_TIMEOUT,
         check_runner: Optional[Callable] = None, trim: bool = True, enroll: bool = False,
-        compact: bool = False) -> dict:
+        compact: bool = False, auto_meter: Optional[Path] = None) -> dict:
     """Send the tasks, one at a time, a new conversation every `per_chat` tasks. Returns the run record (no text)."""
     if not tasks:
         raise ValueError("no tasks given")
@@ -256,19 +256,20 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
     if first_model and flag_value(extra, "--model") is None:
         raise ValueError("--first-model needs your normal model after --, for the redo (e.g. -- --model opus)")
     trimmed = trim and flag_value(extra, "--settings") is None
-    extra = trim_args(extra, trim=trimmed, compact=compact)
+    plain = extra
+    extra = trim_args(plain, trim=trimmed, compact=compact, meter=auto_meter)
     out = out or sys.stdout
     env = dict(os.environ if env is None else env)
     env["CARPOOL_CODE"] = "1"  # Carpool's prompt hook stays quiet: the tasks are already split
     if long_cache:
         env.pop(CACHE_5M, None)
-    else:
+    elif "CLAUDE_CODE_PROMPT_CACHE_TTL" not in env and "DISABLE_PROMPT_CACHING" not in env:
         env.setdefault(CACHE_5M, "1")
     cwd = Path(cwd).resolve()
     runner = runner or (lambda cmd, prompt: subprocess.run(cmd, input=prompt, capture_output=True, text=True,
                                                            cwd=cwd, env=env))
     check_runner = check_runner or (lambda: run_check(check, cwd, env, check_timeout))
-    cache = "client default" if long_cache else "5m" if env[CACHE_5M] == "1" else "environment override"
+    cache = "client default" if long_cache else "5m" if env.get(CACHE_5M) == "1" else "environment override"
     record = {"format": FORMAT, "cwd": str(cwd), "cache": cache, "trim": trimmed, "compact": compact,
               "check": bool(check), "cheap": bool(cheap), "first_model": bool(first_model), "chats": []}
     n, total = 0, len(tasks)
@@ -312,6 +313,14 @@ def run(tasks: Sequence[str], *, claude: Sequence[str] = ("claude",), extra: Seq
                 env.pop(CACHE_5M, None)
                 record.update(trim=False, cache="client default")
             say(f"Local experiment · session {ticket[1] + 1} · {ticket[2]} · same task schedule")
+    if (auto_meter is not None and not ticket and not compact
+            and flag_value(plain, "--settings") is None):
+        from .automatic import FULL_TOOLS, LITERAL
+
+        compact = not any(LITERAL.search(t) for t in tasks)
+        trimmed = trimmed and not any(FULL_TOOLS.search(t) for t in tasks)
+        extra = trim_args(plain, trim=trimmed, compact=compact, meter=auto_meter)
+        record.update(trim=trimmed, compact=compact)
     started = time.monotonic()
     stop = False
     try:
@@ -473,5 +482,5 @@ def summary(record: dict) -> str:
     if record.get("trim"):
         line += " Smaller start-up block: on."
     if record.get("compact"):
-        line += " Requested tool output grouping. Savings from this hook are unmeasured."
+        line += " Tool grouping requested. Its dollar effect is unmeasured."
     return line

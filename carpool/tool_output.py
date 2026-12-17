@@ -1,6 +1,6 @@
-"""Opt-in Claude Code PostToolUse hook. Factor out repeated labels before the first cache write.
+"""Claude Code PostToolUse hook. Factor out repeated labels before the first cache write.
 
-Run directly with isolated Python. No tool execution, file access, model calls or history rewriting.
+Run directly with isolated Python. No tool execution, model calls or history rewriting. Optional counters contain no source text.
 Unrecognized shapes, small gains and failures leave the original result in place.
 """
 from __future__ import annotations
@@ -86,14 +86,75 @@ def replace(event):
     return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "updatedToolOutput": {**result, key: shorter}}}
 
 
+def _syntax(event):
+    """Parse only small, local files just written through Claude Code. Never execute the code."""
+    import ast
+    from pathlib import Path
+
+    name = (event.get("tool_input") or {}).get("file_path")
+    if not isinstance(name, str) or not name.endswith((".py", ".json")):
+        return None
+    root = Path.cwd().resolve()
+    path = Path(name)
+    if path.is_symlink() or not path.resolve().is_relative_to(root) or not path.is_file():
+        return None
+    with path.open("rb") as f:
+        raw = f.read(MAX_EVENT + 1)
+    if len(raw) > MAX_EVENT:
+        return None
+    try:
+        if path.suffix == ".py":
+            ast.parse(raw.decode("utf-8-sig"))
+        else:
+            json.loads(raw)
+    except (SyntaxError, json.JSONDecodeError) as exc:
+        # Never pass source, paths or non-sanitized parser errors into the conversation.
+        line = exc.lineno or 1
+        return f"The file just edited has a {path.suffix[1:]} syntax error near line {line}. Check it before finishing."
+    return ""
+
+
+def _count(path, kind, before, after):
+    import os
+
+    try:
+        fd = os.open(path, os.O_APPEND | os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0))
+        try:
+            os.write(fd, f"{kind} {before} {after}\n".encode("ascii"))
+        finally:
+            os.close(fd)
+    except OSError:
+        pass
+
+
+def process(event, meter):
+    if not isinstance(event, dict) or event.get("hook_event_name") != "PostToolUse":
+        return None
+    if meter and event.get("tool_name") in ("Edit", "Write"):
+        issue = _syntax(event)
+        if issue is not None:
+            _count(meter, 2, 1, int(bool(issue)))
+        if issue:
+            return {"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": issue}}
+        return None
+    answer = replace(event)
+    if meter and event.get("tool_name") in ("Grep", "Bash"):
+        key = "stdout" if event["tool_name"] == "Bash" else "content"
+        before = (event.get("tool_response") or {}).get(key)
+        if isinstance(before, str):
+            after = answer["hookSpecificOutput"]["updatedToolOutput"][key] if answer else before
+            _count(meter, 1, len(before.encode()), len(after.encode()))
+    return answer
+
+
 def main():
     try:
         data = sys.stdin.buffer.read(MAX_EVENT + 1)
         if len(data) <= MAX_EVENT:
-            answer = replace(json.loads(data))
+            answer = process(json.loads(data), sys.argv[1] if len(sys.argv) == 2 else None)
             if answer is not None:
                 print(json.dumps(answer, allow_nan=False, separators=(",", ":")))
-    except (ValueError, RecursionError, OSError):
+    except (ValueError, RecursionError, OSError, TypeError, AttributeError, RuntimeError):
         pass  # An empty successful hook response keeps the original output.
 
 
