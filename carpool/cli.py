@@ -195,7 +195,10 @@ def cmd_code(a):
                                       ("--no-trim", a.no_trim), ("--long-cache", a.long_cache)) if on]
         if batch_only:
             sys.exit(f"carpool code: {', '.join(batch_only)} only apply when tasks are given")
-        extra = code.trim_args(a.claude_args) if a.trim else list(a.claude_args)
+        try:
+            extra = code.trim_args(a.claude_args, trim=a.trim, compact=a.compact_output)
+        except ValueError as exc:
+            sys.exit(f"carpool code: {exc}")
         if a.no_resends:
             return keepalive.run(shlex.split(a.claude), extra, drop_thinking=not a.keep_thinking,
                                  stop_after_s=0, keep_ttl=True)
@@ -216,7 +219,7 @@ def cmd_code(a):
         record = code.run(tasks, claude=shlex.split(a.claude), extra=a.claude_args, per_chat=a.max_per_chat,
                           check=a.check, cheap=a.cheap or a.profile == "aggressive", first_model=a.first_model,
                           long_cache=a.long_cache, trim=not a.no_trim and a.profile != "safe",
-                          enroll=not a.profile and not overrides)
+                          enroll=not a.profile and not overrides, compact=a.compact_output)
     except (OSError, ValueError) as e:
         sys.exit(f"carpool code: {e}")
     print("\n" + code.summary(record))
@@ -1140,6 +1143,10 @@ def main(argv=None):
                    help="first try of each task at low effort (needs --check: a failed check is redone normally)")
     s.add_argument("--first-model", metavar="MODEL",
                    help="first try of each task on MODEL; the redo uses your --model after -- (needs --check)")
+    s.add_argument("--compact-output", action="store_true",
+                   help="experimental Claude Code hook. Group repeated paths in verbose pytest, cargo test and "
+                        "numbered search results. Keeps test IDs and matches but changes formatting. "
+                        "Omit for literal output. Excludes this queue from local experiments.")
     s.add_argument("--no-trim", action="store_true",
                    help="with tasks: keep the full start-up block (by default four unused tools are left out and "
                         "skill descriptions are cut to 150 characters)")
